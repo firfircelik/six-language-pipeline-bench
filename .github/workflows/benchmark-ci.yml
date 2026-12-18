@@ -39,7 +39,7 @@ jobs:
         uses: dtolnay/rust-toolchain@1.100.1
 
       - name: Set up Temurin JDK 25.0.5+2 and Maven
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25.0.5+2"

@@ -15,6 +15,10 @@ target/
 impl/dotnet/artifacts/
 impl/dotnet/obj/
 impl/go/bin/
+!impl/rust/bin/
+!impl/rust/bin/rsdata
+!impl/java/bin/
+!impl/java/bin/javadata
 impl/go/godatalab
 tools/bin/
 /workspace/toolchains/

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# launcher: BENCH_PROFILE=default -> system allocator build (target/sysalloc); otherwise tuned = mimalloc build (target/release)
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ "${BENCH_PROFILE:-tuned}" == "default" ]]; then exec "$HERE/target/sysalloc/release/rsdata" "$@"; fi
+exec "$HERE/target/release/rsdata" "$@"

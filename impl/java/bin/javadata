@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# launcher: JVM flags per worker count; toolchain from /workspace/toolchains (override with JAVA_HOME)
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+JH="${JAVA_HOME:-/workspace/toolchains/jdk}"
+W=1; prev=""; for a in "$@"; do [[ "$prev" == "--workers" ]] && W="$a"; prev="$a"; done
+# BENCH_PROFILE=default: JVM defaults, no GC flags and no -Xmx/-Xms (heap limit from JVM_XMX only if a memory cap sets it).
+# otherwise (tuned = current production config): ParallelGC, Xms256m, Xmx 6g.
+if [[ "${BENCH_PROFILE:-tuned}" == "default" ]]; then
+  GCFLAGS=(); [[ -n "${JVM_XMX:-}" ]] && GCFLAGS=("-Xmx${JVM_XMX}")
+else
+  GCFLAGS=(-XX:+UseParallelGC -Xms256m "-Xmx${JVM_XMX:-6g}")
+fi
+exec "$JH/bin/java" "${GCFLAGS[@]}" -XX:ActiveProcessorCount="$W" -XX:-UsePerfData \
+  --enable-native-access=ALL-UNNAMED \
+  -cp "$HERE/target/classes:$HERE/target/lib/*" javadata.Main "$@"
