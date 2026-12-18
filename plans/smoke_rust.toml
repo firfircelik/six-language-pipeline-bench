@@ -1,0 +1,12 @@
+name = "smoke_rust"
+dataset = "gharchive"
+raw_dir = "data/raw_smoke"        # 2 of 12 hours; plumbing check only, NOT a result
+seed = 20261214
+reps = 2
+workers = [1, 8]
+stages = ["etl", "ds", "table", "version"]
+verify_all = true
+ref_dir = "reference/gharchive/python-ref-hours10-11"
+
+[labels.rust]
+impl = "rust"

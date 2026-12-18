@@ -1,0 +1,7 @@
+
+## Dataset finding: duplicate event ids in upstream GH Archive hourly files (checked 2026-12-17)
+The DuckDB oracle refused the scale48 input with `oracle requires clean input (bad=0, dups=5)`. Checked directly:
+- `data/scale/2025-09-04-15.json.gz` is byte-identical to a fresh download of `https://data.gharchive.org/2025-09-04-15.json.gz` (sha256 2715a02d4b76f961c3f10890c1ca8665e34e122df89517b073330ed0fb4f2afb for both; upstream ETag f241d214bb30266adef2d8cecf2b492a equals the MD5 of the download).
+- The file has 165,968 lines and 5 ids that appear twice: 54259754938, 54259755435, 54259755605, 54259755686, 54259756077. Each pair is byte-identical (exact repeats, not conflicting records). So the duplicates are in the upstream file, not introduced by download or by the fault injector.
+- The 168-hour scale set has more upstream duplicates, all byte-identical pairs, each local file byte-identical to a fresh upstream download: 2025-09-05-12 (1), 2025-09-05-15 (3), 2025-09-06-23 (1), 2025-09-08-14 (1), 2025-09-09-15 (1), 2025-09-09-23 (1). Total 8 more duplicate rows.
+- Consequence: the DuckDB oracle and the clickhouse-local oracle keep their strict clean-input rule and cannot build a reference for scale48 or scale168. Per owner decision (2026-12-17), those cells are verified against the Python production reference. The implementations deduplicate by id, so the lake output is well defined.

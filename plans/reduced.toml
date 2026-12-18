@@ -1,0 +1,17 @@
+name = "reduced"
+dataset = "gharchive"
+raw_dir = "data/raw"
+seed = 20261214
+reps = 5
+workers = [1, 8]
+stages = ["etl", "ds", "table"]
+verify_all = false                # first rep of every cell is verified, the rest are same binary same inputs
+aa = ["python-A", "python-B"]
+ratios = [["go", "python-A"]]
+
+[labels.go]
+impl = "go"
+[labels.python-A]
+impl = "python"
+[labels.python-B]
+impl = "python"

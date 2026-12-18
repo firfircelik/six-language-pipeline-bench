@@ -1,0 +1,52 @@
+{
+ "label": "MAIN stress",
+ "finished": "2026-12-18T01:42:23+0300",
+ "runs": 148,
+ "by_cell": {
+  "scale12": {
+   "ok": 7
+  },
+  "oversub_w16": {
+   "ok": 7
+  },
+  "oversub_w32": {
+   "ok": 7
+  },
+  "faults_1pct": {
+   "ok": 4,
+   "invalid_output": 2,
+   "driver_error": 1
+  },
+  "faults_10pct": {
+   "invalid_output": 2,
+   "ok": 4,
+   "crash(exit=1)": 1
+  },
+  "skew_hot": {
+   "ok": 7
+  },
+  "scale48": {
+   "ok": 7
+  },
+  "repeated12h": {
+   "ok": 70
+  },
+  "scale168": {
+   "ok": 5,
+   "timeout": 2
+  },
+  "memcap2G": {
+   "crash(exit=1)": 4,
+   "crash(exit=-6)": 2,
+   "ok": 3,
+   "timeout": 1,
+   "crash(exit=2)": 1
+  },
+  "memcap4G": {
+   "crash(exit=-6)": 4,
+   "ok": 4,
+   "crash(exit=1)": 2,
+   "crash(exit=2)": 1
+  }
+ }
+}

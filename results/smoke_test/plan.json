@@ -1,0 +1,37 @@
+{
+ "name": "smoke",
+ "dataset": "gharchive",
+ "raw_dir": "data/raw_smoke",
+ "seed": 20261214,
+ "reps": 2,
+ "workers": [
+  1,
+  8
+ ],
+ "stages": [
+  "etl"
+ ],
+ "verify_all": true,
+ "ref_dir": "reference/gharchive/python-ref-hours10-11",
+ "aa": [
+  "python-A",
+  "python-B"
+ ],
+ "ratios": [
+  [
+   "go",
+   "python-A"
+  ]
+ ],
+ "labels": {
+  "go": {
+   "impl": "go"
+  },
+  "python-A": {
+   "impl": "python"
+  },
+  "python-B": {
+   "impl": "python"
+  }
+ }
+}

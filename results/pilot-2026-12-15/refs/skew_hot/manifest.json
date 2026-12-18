@@ -1,0 +1,1710 @@
+{
+ "tables": {
+  "bronze/events": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "type",
+     "string"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "actor_id",
+     "int64"
+    ],
+    [
+     "actor_login",
+     "string"
+    ],
+    [
+     "repo_id",
+     "int64"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "org_login",
+     "string"
+    ],
+    [
+     "public",
+     "bool"
+    ],
+    [
+     "payload",
+     "string"
+    ]
+   ],
+   "rows": 2197350,
+   "partitions": {
+    "dt=2025-09-03/hour=00": {
+     "rows": 148622,
+     "sum": 15264684952928572880,
+     "xor": 3803617771066155690
+    },
+    "dt=2025-09-03/hour=01": {
+     "rows": 158995,
+     "sum": 5341546319262938233,
+     "xor": 3967064459037892575
+    },
+    "dt=2025-09-03/hour=02": {
+     "rows": 146301,
+     "sum": 3314968858233273526,
+     "xor": 17840250549470327380
+    },
+    "dt=2025-09-03/hour=03": {
+     "rows": 145498,
+     "sum": 10698735025252271274,
+     "xor": 2738542405202277690
+    },
+    "dt=2025-09-03/hour=04": {
+     "rows": 148992,
+     "sum": 2167314086782264844,
+     "xor": 9677186383797889434
+    },
+    "dt=2025-09-03/hour=05": {
+     "rows": 153180,
+     "sum": 6933387605060510919,
+     "xor": 16855280471613954749
+    },
+    "dt=2025-09-03/hour=06": {
+     "rows": 159745,
+     "sum": 6619447250669028442,
+     "xor": 15805471412498214914
+    },
+    "dt=2025-09-03/hour=07": {
+     "rows": 161799,
+     "sum": 7332438557115345541,
+     "xor": 1895885404957370501
+    },
+    "dt=2025-09-03/hour=08": {
+     "rows": 486303,
+     "sum": 10435684652338815014,
+     "xor": 18382113116351575686
+    },
+    "dt=2025-09-03/hour=09": {
+     "rows": 163687,
+     "sum": 3276454982576501987,
+     "xor": 375017423089489493
+    },
+    "dt=2025-09-03/hour=10": {
+     "rows": 163756,
+     "sum": 10882667762879205594,
+     "xor": 11977491433485320426
+    },
+    "dt=2025-09-03/hour=11": {
+     "rows": 160472,
+     "sum": 11342041485429159958,
+     "xor": 16946583877146553820
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 1375651169980130132,
+   "xor": 14689172513633180766,
+   "payload_sample": {
+    "n": 22910,
+    "sum": 9654122775760392083
+   }
+  },
+  "silver/events": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "type",
+     "string"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "actor_login",
+     "string"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "org_login",
+     "string"
+    ],
+    [
+     "action",
+     "string"
+    ]
+   ],
+   "rows": 2197350,
+   "partitions": {
+    "dt=2025-09-03/hour=00": {
+     "rows": 148622,
+     "sum": 9372234581989558654,
+     "xor": 14240074230917233606
+    },
+    "dt=2025-09-03/hour=01": {
+     "rows": 158995,
+     "sum": 1262412156100375227,
+     "xor": 6721115025665358925
+    },
+    "dt=2025-09-03/hour=02": {
+     "rows": 146301,
+     "sum": 8416686688709870049,
+     "xor": 8611716785700435489
+    },
+    "dt=2025-09-03/hour=03": {
+     "rows": 145498,
+     "sum": 1085871048882999659,
+     "xor": 9818999312054930321
+    },
+    "dt=2025-09-03/hour=04": {
+     "rows": 148992,
+     "sum": 10375934345174793503,
+     "xor": 951559713301741557
+    },
+    "dt=2025-09-03/hour=05": {
+     "rows": 153180,
+     "sum": 5904137275717982744,
+     "xor": 8217273907466230670
+    },
+    "dt=2025-09-03/hour=06": {
+     "rows": 159745,
+     "sum": 12939636871569842248,
+     "xor": 8301514424520667426
+    },
+    "dt=2025-09-03/hour=07": {
+     "rows": 161799,
+     "sum": 9308005660607210051,
+     "xor": 10205334605412087333
+    },
+    "dt=2025-09-03/hour=08": {
+     "rows": 486303,
+     "sum": 6471525962613163517,
+     "xor": 9607642032557145393
+    },
+    "dt=2025-09-03/hour=09": {
+     "rows": 163687,
+     "sum": 15011931697061137642,
+     "xor": 6683745950098209292
+    },
+    "dt=2025-09-03/hour=10": {
+     "rows": 163756,
+     "sum": 11722618918640430857,
+     "xor": 5913893036919501359
+    },
+    "dt=2025-09-03/hour=11": {
+     "rows": 160472,
+     "sum": 16258816344146108604,
+     "xor": 2031894217688754376
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 15896091182665714675,
+   "xor": 8143567871756764317
+  },
+  "silver/pull_requests": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "action",
+     "string"
+    ],
+    [
+     "number",
+     "int64"
+    ],
+    [
+     "merged",
+     "bool"
+    ],
+    [
+     "additions",
+     "int64"
+    ],
+    [
+     "deletions",
+     "int64"
+    ],
+    [
+     "changed_files",
+     "int64"
+    ],
+    [
+     "commits",
+     "int64"
+    ],
+    [
+     "comments",
+     "int64"
+    ],
+    [
+     "review_comments",
+     "int64"
+    ],
+    [
+     "pr_created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "pr_closed_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "draft",
+     "bool"
+    ],
+    [
+     "author_association",
+     "string"
+    ]
+   ],
+   "rows": 160696,
+   "partitions": {
+    "dt=2025-09-03/hour=00": {
+     "rows": 10984,
+     "sum": 15720918223555575751,
+     "xor": 15161601127232799163
+    },
+    "dt=2025-09-03/hour=01": {
+     "rows": 9936,
+     "sum": 14145804062741444840,
+     "xor": 1542787514166313072
+    },
+    "dt=2025-09-03/hour=02": {
+     "rows": 10106,
+     "sum": 4085801226273419521,
+     "xor": 4424760364606897467
+    },
+    "dt=2025-09-03/hour=03": {
+     "rows": 9578,
+     "sum": 13361609148112340835,
+     "xor": 9833452793157722439
+    },
+    "dt=2025-09-03/hour=04": {
+     "rows": 10328,
+     "sum": 7676044442237470461,
+     "xor": 9514834315255019339
+    },
+    "dt=2025-09-03/hour=05": {
+     "rows": 11234,
+     "sum": 5890763878575734337,
+     "xor": 13984680767203837081
+    },
+    "dt=2025-09-03/hour=06": {
+     "rows": 10677,
+     "sum": 5484860486654863590,
+     "xor": 7278091731024918088
+    },
+    "dt=2025-09-03/hour=07": {
+     "rows": 10956,
+     "sum": 13370304406520979082,
+     "xor": 10370368480033805342
+    },
+    "dt=2025-09-03/hour=08": {
+     "rows": 38472,
+     "sum": 3581156638323944014,
+     "xor": 9482492957564341292
+    },
+    "dt=2025-09-03/hour=09": {
+     "rows": 13151,
+     "sum": 3174766682174597700,
+     "xor": 17467570751013546276
+    },
+    "dt=2025-09-03/hour=10": {
+     "rows": 13106,
+     "sum": 484306583976855530,
+     "xor": 3144625602884327176
+    },
+    "dt=2025-09-03/hour=11": {
+     "rows": 12168,
+     "sum": 18055520272202089188,
+     "xor": 620498424840220234
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 12798135682801556769,
+   "xor": 10100990126724419705
+  },
+  "gold/repo_activity": {
+   "schema": [
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "push",
+     "int64"
+    ],
+    [
+     "pr",
+     "int64"
+    ],
+    [
+     "issues",
+     "int64"
+    ],
+    [
+     "comment",
+     "int64"
+    ],
+    [
+     "watch",
+     "int64"
+    ],
+    [
+     "fork",
+     "int64"
+    ],
+    [
+     "total",
+     "int64"
+    ]
+   ],
+   "rows": 512322,
+   "partitions": {
+    "_": {
+     "rows": 512322,
+     "sum": 9674944655264010792,
+     "xor": 11410430779782894584
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 9674944655264010792,
+   "xor": 11410430779782894584
+  },
+  "gold/minute_rates": {
+   "schema": [
+    [
+     "minute",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "events",
+     "int64"
+    ]
+   ],
+   "rows": 720,
+   "partitions": {
+    "_": {
+     "rows": 720,
+     "sum": 9193750864541645504,
+     "xor": 6323544200816147714
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 9193750864541645504,
+   "xor": 6323544200816147714
+  },
+  "gold/pr_features": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "merged",
+     "bool"
+    ],
+    [
+     "additions",
+     "int64"
+    ],
+    [
+     "deletions",
+     "int64"
+    ],
+    [
+     "changed_files",
+     "int64"
+    ],
+    [
+     "commits",
+     "int64"
+    ],
+    [
+     "comments",
+     "int64"
+    ],
+    [
+     "review_comments",
+     "int64"
+    ],
+    [
+     "hours_open",
+     "float64"
+    ],
+    [
+     "hour",
+     "int32"
+    ],
+    [
+     "repo_events",
+     "int64"
+    ],
+    [
+     "is_member",
+     "bool"
+    ],
+    [
+     "draft",
+     "bool"
+    ]
+   ],
+   "rows": 77902,
+   "partitions": {
+    "_": {
+     "rows": 77902,
+     "sum": 3944428957360658664,
+     "xor": 7264637657698896186
+    }
+   },
+   "errors": [],
+   "float_cols": [
+    "hours_open"
+   ],
+   "sum": 3944428957360658664,
+   "xor": 7264637657698896186
+  }
+ },
+ "dq": {
+  "dt=2025-09-03/hour=00": {
+   "file": "2025-09-03-0.json.gz",
+   "key": "dt=2025-09-03/hour=00",
+   "sha256": "70191ebb3b2e63aa03c2b61b291d89fa12c5f26b7984c42eb5071365c8e5fe2a",
+   "bytes": 80285683,
+   "lines_in": 148622,
+   "rows_ok": 148622,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 115845,
+   "pr_events": 10984,
+   "pr_closed": 5280,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "IssuesEvent": 3678,
+    "PushEvent": 95361,
+    "CreateEvent": 16476,
+    "PullRequestEvent": 10984,
+    "ReleaseEvent": 1056,
+    "DeleteEvent": 3916,
+    "IssueCommentEvent": 5627,
+    "WatchEvent": 4037,
+    "ForkEvent": 1158,
+    "PullRequestReviewCommentEvent": 2473,
+    "PullRequestReviewEvent": 2752,
+    "CommitCommentEvent": 130,
+    "GollumEvent": 133,
+    "MemberEvent": 459,
+    "PublicEvent": 382
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=01": {
+   "file": "2025-09-03-1.json.gz",
+   "key": "dt=2025-09-03/hour=01",
+   "sha256": "00d2f6dd989da1c2826939b8b8a0ede87039610f12aec30d9930782da2d5426f",
+   "bytes": 71222830,
+   "lines_in": 158995,
+   "rows_ok": 158995,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 129948,
+   "pr_events": 9936,
+   "pr_closed": 4800,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 110894,
+    "IssueCommentEvent": 4799,
+    "IssuesEvent": 2683,
+    "CreateEvent": 15405,
+    "DeleteEvent": 3259,
+    "PullRequestEvent": 9936,
+    "CommitCommentEvent": 103,
+    "PullRequestReviewEvent": 2320,
+    "ForkEvent": 1138,
+    "PullRequestReviewCommentEvent": 1896,
+    "PublicEvent": 419,
+    "WatchEvent": 4863,
+    "ReleaseEvent": 775,
+    "MemberEvent": 396,
+    "GollumEvent": 109
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=02": {
+   "file": "2025-09-03-2.json.gz",
+   "key": "dt=2025-09-03/hour=02",
+   "sha256": "0860b7f27ba5b127288020b6fbd8f924244a19bd484fe3c268b8def439ec9fe1",
+   "bytes": 71948108,
+   "lines_in": 146301,
+   "rows_ok": 146301,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 117255,
+   "pr_events": 10106,
+   "pr_closed": 4886,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 94123,
+    "PullRequestEvent": 10106,
+    "CreateEvent": 15941,
+    "WatchEvent": 6509,
+    "DeleteEvent": 3413,
+    "IssuesEvent": 2698,
+    "IssueCommentEvent": 5373,
+    "PublicEvent": 500,
+    "ForkEvent": 1474,
+    "PullRequestReviewEvent": 2507,
+    "MemberEvent": 492,
+    "ReleaseEvent": 821,
+    "PullRequestReviewCommentEvent": 2094,
+    "CommitCommentEvent": 119,
+    "GollumEvent": 131
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=03": {
+   "file": "2025-09-03-3.json.gz",
+   "key": "dt=2025-09-03/hour=03",
+   "sha256": "09a35a328fcf3580600991015737292b4d1e188a19f4313978fa87277386ad45",
+   "bytes": 68431993,
+   "lines_in": 145498,
+   "rows_ok": 145498,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 112930,
+   "pr_events": 9578,
+   "pr_closed": 4586,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PullRequestReviewCommentEvent": 1760,
+    "PushEvent": 91696,
+    "DeleteEvent": 5047,
+    "PullRequestEvent": 9578,
+    "WatchEvent": 6048,
+    "CreateEvent": 16189,
+    "IssueCommentEvent": 4606,
+    "GollumEvent": 119,
+    "MemberEvent": 396,
+    "ForkEvent": 1508,
+    "PullRequestReviewEvent": 2233,
+    "ReleaseEvent": 1823,
+    "PublicEvent": 457,
+    "IssuesEvent": 3921,
+    "CommitCommentEvent": 117
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=04": {
+   "file": "2025-09-03-4.json.gz",
+   "key": "dt=2025-09-03/hour=04",
+   "sha256": "943a5d496d4d57f1dbd3cca3cf5a2db02bef23d061936c2f0e544723b78fcfae",
+   "bytes": 76140957,
+   "lines_in": 148992,
+   "rows_ok": 148992,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 120153,
+   "pr_events": 10328,
+   "pr_closed": 4868,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 91851,
+    "CreateEvent": 17902,
+    "IssuesEvent": 7426,
+    "IssueCommentEvent": 4854,
+    "DeleteEvent": 3540,
+    "PullRequestEvent": 10328,
+    "WatchEvent": 4771,
+    "ReleaseEvent": 825,
+    "ForkEvent": 1211,
+    "PullRequestReviewEvent": 3008,
+    "CommitCommentEvent": 145,
+    "PullRequestReviewCommentEvent": 2102,
+    "PublicEvent": 485,
+    "MemberEvent": 444,
+    "GollumEvent": 100
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=05": {
+   "file": "2025-09-03-5.json.gz",
+   "key": "dt=2025-09-03/hour=05",
+   "sha256": "48796fcb7ac50360c6684e41be1150a30bbb28a84e6302d36b8e8e382c121202",
+   "bytes": 87567827,
+   "lines_in": 153180,
+   "rows_ok": 153180,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 122426,
+   "pr_events": 11234,
+   "pr_closed": 5621,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "IssuesEvent": 4191,
+    "PushEvent": 93619,
+    "PullRequestEvent": 11234,
+    "CreateEvent": 18536,
+    "DeleteEvent": 4671,
+    "ReleaseEvent": 810,
+    "WatchEvent": 5402,
+    "IssueCommentEvent": 6508,
+    "ForkEvent": 1293,
+    "PullRequestReviewEvent": 3485,
+    "MemberEvent": 456,
+    "PullRequestReviewCommentEvent": 2335,
+    "GollumEvent": 117,
+    "CommitCommentEvent": 103,
+    "PublicEvent": 420
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=06": {
+   "file": "2025-09-03-6.json.gz",
+   "key": "dt=2025-09-03/hour=06",
+   "sha256": "fee572c498c1a1dbc367847d0549c43f67031745d6af3dd5112d4d3082d31b73",
+   "bytes": 83484608,
+   "lines_in": 159745,
+   "rows_ok": 159745,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 124442,
+   "pr_events": 10677,
+   "pr_closed": 5247,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 96441,
+    "IssueCommentEvent": 5834,
+    "PullRequestReviewEvent": 3540,
+    "WatchEvent": 6297,
+    "IssuesEvent": 6587,
+    "CreateEvent": 20842,
+    "PullRequestEvent": 10677,
+    "PublicEvent": 410,
+    "ReleaseEvent": 770,
+    "DeleteEvent": 3441,
+    "ForkEvent": 1522,
+    "PullRequestReviewCommentEvent": 2691,
+    "MemberEvent": 436,
+    "CommitCommentEvent": 109,
+    "GollumEvent": 148
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=07": {
+   "file": "2025-09-03-7.json.gz",
+   "key": "dt=2025-09-03/hour=07",
+   "sha256": "580a0aa57eccc3038994917ab2940df2989f0ef21e8cecfbc89d582f4fb37597",
+   "bytes": 93728866,
+   "lines_in": 161799,
+   "rows_ok": 161799,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 122095,
+   "pr_events": 10956,
+   "pr_closed": 5398,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "IssueCommentEvent": 6676,
+    "PushEvent": 91303,
+    "IssuesEvent": 12284,
+    "CreateEvent": 19065,
+    "PullRequestReviewEvent": 4312,
+    "PublicEvent": 481,
+    "PullRequestEvent": 10956,
+    "WatchEvent": 6388,
+    "ForkEvent": 1504,
+    "ReleaseEvent": 746,
+    "DeleteEvent": 3858,
+    "PullRequestReviewCommentEvent": 3352,
+    "MemberEvent": 543,
+    "CommitCommentEvent": 165,
+    "GollumEvent": 166
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=08": {
+   "file": "2025-09-03-8.json.gz",
+   "key": "dt=2025-09-03/hour=08",
+   "sha256": "7dfa1bfe0c8fe2b278318ac8c887b7c15fb44e0a7b8ec8677f023f2b8df3d810",
+   "bytes": 370876433,
+   "lines_in": 486303,
+   "rows_ok": 486303,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 351291,
+   "pr_events": 38472,
+   "pr_closed": 18987,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 279090,
+    "PullRequestReviewEvent": 15408,
+    "ReleaseEvent": 2811,
+    "WatchEvent": 19749,
+    "IssuesEvent": 18237,
+    "CreateEvent": 59277,
+    "IssueCommentEvent": 20883,
+    "ForkEvent": 4860,
+    "PullRequestEvent": 38472,
+    "PullRequestReviewCommentEvent": 9885,
+    "DeleteEvent": 13614,
+    "PublicEvent": 1461,
+    "CommitCommentEvent": 387,
+    "MemberEvent": 1650,
+    "GollumEvent": 519
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=09": {
+   "file": "2025-09-03-9.json.gz",
+   "key": "dt=2025-09-03/hour=09",
+   "sha256": "98130166beccd5164f9a7e1ea3cb764a9ef17e62f14bc8ea8c56cc96d4732b97",
+   "bytes": 97705172,
+   "lines_in": 163687,
+   "rows_ok": 163687,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 119015,
+   "pr_events": 13151,
+   "pr_closed": 6135,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PullRequestReviewCommentEvent": 3792,
+    "PushEvent": 94537,
+    "CreateEvent": 20688,
+    "WatchEvent": 6619,
+    "ReleaseEvent": 1110,
+    "PublicEvent": 499,
+    "ForkEvent": 1419,
+    "DeleteEvent": 4299,
+    "PullRequestReviewEvent": 5280,
+    "IssueCommentEvent": 7666,
+    "IssuesEvent": 3753,
+    "PullRequestEvent": 13151,
+    "GollumEvent": 178,
+    "MemberEvent": 543,
+    "CommitCommentEvent": 153
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=10": {
+   "file": "2025-09-03-10.json.gz",
+   "key": "dt=2025-09-03/hour=10",
+   "sha256": "c910db02f7ebb7ba41c63582916145330c7a7af384e2ec76cb341c7029999cc4",
+   "bytes": 96146290,
+   "lines_in": 163756,
+   "rows_ok": 163756,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 121668,
+   "pr_events": 13106,
+   "pr_closed": 6007,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 98010,
+    "IssueCommentEvent": 7471,
+    "CreateEvent": 20779,
+    "PullRequestEvent": 13106,
+    "DeleteEvent": 4072,
+    "ForkEvent": 1391,
+    "IssuesEvent": 2732,
+    "WatchEvent": 5224,
+    "PullRequestReviewEvent": 5007,
+    "ReleaseEvent": 972,
+    "PullRequestReviewCommentEvent": 3587,
+    "MemberEvent": 564,
+    "PublicEvent": 565,
+    "CommitCommentEvent": 111,
+    "GollumEvent": 165
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  },
+  "dt=2025-09-03/hour=11": {
+   "file": "2025-09-03-11.json.gz",
+   "key": "dt=2025-09-03/hour=11",
+   "sha256": "6703e020722bb0c6b83997a34fdd3de84fd7a55b33b0d7ae710c6305ea988f7d",
+   "bytes": 92790383,
+   "lines_in": 160472,
+   "rows_ok": 160472,
+   "dup_in_file": 0,
+   "quarantined": {},
+   "empty_actor_or_repo": 0,
+   "org_null": 117820,
+   "pr_events": 12168,
+   "pr_closed": 6087,
+   "pr_closed_missing_features": 0,
+   "pr_ok": true,
+   "type_counts": {
+    "PullRequestReviewCommentEvent": 3906,
+    "PushEvent": 95952,
+    "IssueCommentEvent": 7227,
+    "WatchEvent": 5194,
+    "PullRequestEvent": 12168,
+    "CreateEvent": 20283,
+    "PublicEvent": 537,
+    "PullRequestReviewEvent": 5164,
+    "IssuesEvent": 3061,
+    "DeleteEvent": 3962,
+    "ReleaseEvent": 853,
+    "ForkEvent": 1341,
+    "CommitCommentEvent": 136,
+    "GollumEvent": 161,
+    "MemberEvent": 527
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  }
+ },
+ "state": {
+  "watermark": "2025-09-03T12:00:00Z",
+  "pr_schema_baseline": [
+   "_links",
+   "active_lock_reason",
+   "additions",
+   "assignee",
+   "assignees",
+   "author_association",
+   "auto_merge",
+   "base",
+   "body",
+   "changed_files",
+   "closed_at",
+   "comments",
+   "comments_url",
+   "commits",
+   "commits_url",
+   "created_at",
+   "deletions",
+   "diff_url",
+   "draft",
+   "head",
+   "html_url",
+   "id",
+   "issue_url",
+   "labels",
+   "locked",
+   "maintainer_can_modify",
+   "merge_commit_sha",
+   "mergeable",
+   "mergeable_state",
+   "merged",
+   "merged_at",
+   "merged_by",
+   "milestone",
+   "node_id",
+   "number",
+   "patch_url",
+   "rebaseable",
+   "requested_reviewers",
+   "requested_teams",
+   "review_comment_url",
+   "review_comments",
+   "review_comments_url",
+   "state",
+   "statuses_url",
+   "title",
+   "updated_at",
+   "url",
+   "user"
+  ],
+  "loaded": {
+   "2025-09-03-0.json.gz": {
+    "sha256": "70191ebb3b2e63aa03c2b61b291d89fa12c5f26b7984c42eb5071365c8e5fe2a",
+    "rows_ok": 148622,
+    "pr_ok": true
+   },
+   "2025-09-03-1.json.gz": {
+    "sha256": "00d2f6dd989da1c2826939b8b8a0ede87039610f12aec30d9930782da2d5426f",
+    "rows_ok": 158995,
+    "pr_ok": true
+   },
+   "2025-09-03-2.json.gz": {
+    "sha256": "0860b7f27ba5b127288020b6fbd8f924244a19bd484fe3c268b8def439ec9fe1",
+    "rows_ok": 146301,
+    "pr_ok": true
+   },
+   "2025-09-03-3.json.gz": {
+    "sha256": "09a35a328fcf3580600991015737292b4d1e188a19f4313978fa87277386ad45",
+    "rows_ok": 145498,
+    "pr_ok": true
+   },
+   "2025-09-03-4.json.gz": {
+    "sha256": "943a5d496d4d57f1dbd3cca3cf5a2db02bef23d061936c2f0e544723b78fcfae",
+    "rows_ok": 148992,
+    "pr_ok": true
+   },
+   "2025-09-03-5.json.gz": {
+    "sha256": "48796fcb7ac50360c6684e41be1150a30bbb28a84e6302d36b8e8e382c121202",
+    "rows_ok": 153180,
+    "pr_ok": true
+   },
+   "2025-09-03-6.json.gz": {
+    "sha256": "fee572c498c1a1dbc367847d0549c43f67031745d6af3dd5112d4d3082d31b73",
+    "rows_ok": 159745,
+    "pr_ok": true
+   },
+   "2025-09-03-7.json.gz": {
+    "sha256": "580a0aa57eccc3038994917ab2940df2989f0ef21e8cecfbc89d582f4fb37597",
+    "rows_ok": 161799,
+    "pr_ok": true
+   },
+   "2025-09-03-8.json.gz": {
+    "sha256": "7dfa1bfe0c8fe2b278318ac8c887b7c15fb44e0a7b8ec8677f023f2b8df3d810",
+    "rows_ok": 486303,
+    "pr_ok": true
+   },
+   "2025-09-03-9.json.gz": {
+    "sha256": "98130166beccd5164f9a7e1ea3cb764a9ef17e62f14bc8ea8c56cc96d4732b97",
+    "rows_ok": 163687,
+    "pr_ok": true
+   },
+   "2025-09-03-10.json.gz": {
+    "sha256": "c910db02f7ebb7ba41c63582916145330c7a7af384e2ec76cb341c7029999cc4",
+    "rows_ok": 163756,
+    "pr_ok": true
+   },
+   "2025-09-03-11.json.gz": {
+    "sha256": "6703e020722bb0c6b83997a34fdd3de84fd7a55b33b0d7ae710c6305ea988f7d",
+    "rows_ok": 160472,
+    "pr_ok": true
+   }
+  }
+ },
+ "lake": "/workspace/go-data-lab/scratch/pilot-2026-12-15/ref_skew_hot",
+ "quarantine": {}
+}

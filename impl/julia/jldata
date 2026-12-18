@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# launcher: Julia 1.13.5 from /workspace/toolchains, project pinned by Manifest.toml; threads = workers
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export JULIA_DEPOT_PATH="${JULIA_DEPOT_PATH:-/workspace/toolchains/julia-depot}"
+W=1; prev=""; for a in "$@"; do [[ "$prev" == "--workers" ]] && W="$a"; prev="$a"; done
+HEAP=(); [[ -n "${JULIA_HEAP_HINT:-}" ]] && HEAP=("--heap-size-hint=${JULIA_HEAP_HINT}")
+exec /workspace/toolchains/julia/bin/julia "${HEAP[@]}" --project="$HERE" --startup-file=no --threads="$W" "$HERE/main.jl" "$@"

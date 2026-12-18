@@ -1,0 +1,70 @@
+[impl]
+name = "dotnet"
+lang = "dotnet"
+track = "production = language-native"   # BCL (System.Text.Json, System.IO.Compression) + ParquetSharp (managed API over the Apache Arrow C++ parquet writer, native libParquetSharpNative.so via P/Invoke)
+runtime = ".NET 11.0.101 SDK / runtime (framework-dependent, JIT, TieredPGO default), ServerGC, non-concurrent GC, DOTNET_PROCESSOR_COUNT = workers"
+
+[build]
+cmd = ["bash", "-c", "source /workspace/toolchains/env.sh && cd {root}/impl/dotnet && nice -n 19 dotnet build -c Release -o artifacts -v q"]
+
+[stage.version]
+cmd = ["{root}/impl/dotnet/dotdata", "version"]
+[stage.etl]
+cmd = ["{root}/impl/dotnet/dotdata", "etl", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/dotnet/dotdata", "ds", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/dotnet/dotdata", "iceberg", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/dotnet/artifacts", "impl/dotnet/dotdata"]   # the .NET runtime itself (/workspace/toolchains/dotnet) is NOT in this number; artifacts includes the 41 MB native ParquetSharp library
+[loc]
+globs = ["impl/dotnet/*.cs"]
+exclude = []
+
+[[lib]]
+name = "ParquetSharp"
+version = "26.0.0"
+role = "Parquet write (zstd 3, 65,536-row groups, UTC micros timestamps) and read, low-level column API"
+engine = "Apache Arrow C++ parquet (native, P/Invoke)"
+track = "production"
+license = "MIT"
+note = "chosen over Parquet.Net 6.1.0 (pure managed, fine, but a research hint says ~3.7x slower zstd writes and it was UNVERIFIED that isAdjustedToUTC is set exactly as pyarrow reads it); ParquetSharp wraps the same C++ code family as pyarrow so timestamp/logical types are the reference implementation"
+[[lib]]
+name = "System.Text.Json (Utf8JsonReader)"
+version = "BCL of .NET 11.0.101"
+role = "streaming JSON tokenizer over raw bytes; payload kept verbatim from TokenStartIndex/BytesConsumed offsets; state/report JSON"
+engine = ".NET BCL (managed)"
+track = "language-native"
+license = "MIT"
+note = "no NuGet package needed; strict by default (no NaN/Infinity, no comments, no trailing commas, leading zeros rejected); a separate strict UTF-8 pre-check rejects surrogates/overlongs"
+[[lib]]
+name = "System.IO.Compression.GZipStream"
+version = "BCL of .NET 11.0.101"
+role = "gzip read"
+engine = ".NET BCL (zlib-ng native)"
+track = "language-native"
+license = "MIT"
+note = ""
+[[lib]]
+name = "hand-written float64 DS"
+version = "n/a"
+role = "Householder QR OLS, Cholesky Newton logit, Lloyd k-means, MAD, ranks (same definitions as SEMANTICS 4)"
+engine = "C# (JIT)"
+track = "language-native"
+license = "n/a"
+note = "ML.NET / MathNet not used (hand-written per task, same definitions as the other rows); Math.Log1p does not exist in .NET so log1p uses log(u)*x/(u-1) with u = 1+x"
+
+[[lib]]
+name = "EngineeredWood.Iceberg"
+version = "0.4.0"
+role = "Iceberg metadata, manifest/manifest-list write, filesystem catalog (table stage only)"
+engine = "EngineeredWood (managed .NET)"
+track = "production"
+license = "Apache-2.0"
+note = "Experimental, pre-1.0: labelled RISKY. Its Avro manifests lack field-id attributes and avro.codec; AvroFix.cs adds them to the file header after commit. Not the SQLite SQL catalog used by the other rows (Hadoop-style filesystem catalog)."

@@ -1,0 +1,239 @@
+# Dataset descriptor: everything dataset-specific that contract, verifier and harness read.
+# A new dataset (Wikipedia, OpenAlex) = a new directory datasets/<name>/ with the same keys.
+[dataset]
+name = "gharchive"
+title = "GH Archive hourly public GitHub events"
+input_glob = "*.json.gz"            # files in --raw
+input_manifest = "results/data_manifest.json"
+partition_layout = "dt={date}/hour={hour}"
+stages = ["etl", "ds", "table"]     # generic stage names; "table" = open table format (Iceberg)
+canonical_dir = "data/canonical"    # frozen input for ds/table stages (gold produced by the reference)
+aux_dir = "data/canonical/aux"      # frozen auxiliary inputs (k-means initial centers)
+
+# Tables the verifier hashes. path is relative to --lake. partitioned tables are hashed per partition.
+[[table]]
+name = "bronze/events"
+partitioned = true
+key = "id"
+hash_exclude = ["payload"]          # payload checked by a deterministic canonical-JSON sample instead
+payload_column = "payload"
+payload_sample_mod = 97             # rows with id % 97 == 0
+  [[table.column]]
+  name = "id"
+  type = "int64"
+  [[table.column]]
+  name = "type"
+  type = "string"
+  [[table.column]]
+  name = "created_at"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "actor_id"
+  type = "int64"
+  [[table.column]]
+  name = "actor_login"
+  type = "string"
+  [[table.column]]
+  name = "repo_id"
+  type = "int64"
+  [[table.column]]
+  name = "repo_name"
+  type = "string"
+  [[table.column]]
+  name = "org_login"
+  type = "string"
+  [[table.column]]
+  name = "public"
+  type = "bool"
+  [[table.column]]
+  name = "payload"
+  type = "string"
+
+[[table]]
+name = "silver/events"
+partitioned = true
+key = "id"
+  [[table.column]]
+  name = "id"
+  type = "int64"
+  [[table.column]]
+  name = "type"
+  type = "string"
+  [[table.column]]
+  name = "created_at"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "actor_login"
+  type = "string"
+  [[table.column]]
+  name = "repo_name"
+  type = "string"
+  [[table.column]]
+  name = "org_login"
+  type = "string"
+  [[table.column]]
+  name = "action"
+  type = "string"
+
+[[table]]
+name = "silver/pull_requests"
+partitioned = true
+key = "id"
+  [[table.column]]
+  name = "id"
+  type = "int64"
+  [[table.column]]
+  name = "created_at"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "repo_name"
+  type = "string"
+  [[table.column]]
+  name = "action"
+  type = "string"
+  [[table.column]]
+  name = "number"
+  type = "int64"
+  [[table.column]]
+  name = "merged"
+  type = "bool"
+  [[table.column]]
+  name = "additions"
+  type = "int64"
+  [[table.column]]
+  name = "deletions"
+  type = "int64"
+  [[table.column]]
+  name = "changed_files"
+  type = "int64"
+  [[table.column]]
+  name = "commits"
+  type = "int64"
+  [[table.column]]
+  name = "comments"
+  type = "int64"
+  [[table.column]]
+  name = "review_comments"
+  type = "int64"
+  [[table.column]]
+  name = "pr_created_at"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "pr_closed_at"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "draft"
+  type = "bool"
+  [[table.column]]
+  name = "author_association"
+  type = "string"
+
+[[table]]
+name = "gold/repo_activity"
+partitioned = false
+key = "repo_name"
+  [[table.column]]
+  name = "repo_name"
+  type = "string"
+  [[table.column]]
+  name = "push"
+  type = "int64"
+  [[table.column]]
+  name = "pr"
+  type = "int64"
+  [[table.column]]
+  name = "issues"
+  type = "int64"
+  [[table.column]]
+  name = "comment"
+  type = "int64"
+  [[table.column]]
+  name = "watch"
+  type = "int64"
+  [[table.column]]
+  name = "fork"
+  type = "int64"
+  [[table.column]]
+  name = "total"
+  type = "int64"
+
+[[table]]
+name = "gold/minute_rates"
+partitioned = false
+key = "minute"
+  [[table.column]]
+  name = "minute"
+  type = "timestamp[us, tz=UTC]"
+  [[table.column]]
+  name = "events"
+  type = "int64"
+
+[[table]]
+name = "gold/pr_features"
+partitioned = false
+key = "id"
+  [[table.column]]
+  name = "id"
+  type = "int64"
+  [[table.column]]
+  name = "repo_name"
+  type = "string"
+  [[table.column]]
+  name = "merged"
+  type = "bool"
+  [[table.column]]
+  name = "additions"
+  type = "int64"
+  [[table.column]]
+  name = "deletions"
+  type = "int64"
+  [[table.column]]
+  name = "changed_files"
+  type = "int64"
+  [[table.column]]
+  name = "commits"
+  type = "int64"
+  [[table.column]]
+  name = "comments"
+  type = "int64"
+  [[table.column]]
+  name = "review_comments"
+  type = "int64"
+  [[table.column]]
+  name = "hours_open"
+  type = "float64"
+  [[table.column]]
+  name = "hour"
+  type = "int32"
+  [[table.column]]
+  name = "repo_events"
+  type = "int64"
+  [[table.column]]
+  name = "is_member"
+  type = "bool"
+  [[table.column]]
+  name = "draft"
+  type = "bool"
+
+[dq]
+dir = "_dq"                         # per-partition report: _dq/<partition>/dq.json
+state_file = "_state.json"
+compare_fields = ["file", "key", "sha256", "bytes", "lines_in", "rows_ok", "dup_in_file", "quarantined", "empty_actor_or_repo",
+                  "org_null", "pr_events", "pr_closed", "pr_closed_missing_features", "pr_ok", "type_counts",
+                  "pull_request_keys", "pr_keys_added_vs_baseline", "pr_keys_removed_vs_baseline", "checks"]
+state_compare = ["watermark", "pr_schema_baseline"]
+
+[ds]
+checker = "ds_checks"               # module in datasets/gharchive/ providing check(candidate_dir, reference_dir, canonical_dir) -> list
+oracle = "ds_oracle"
+output_files = ["ds.json", "kmeans_labels.csv"]
+params = { kmeans_k = 5, kmeans_iters = 50, logit_gradient_inf_tol = 1e-7, test_modulus = 5, min_repo_events = 20, mad_threshold = 3.5 }
+
+[oracle]
+etl = "oracle_duckdb"               # module in datasets/gharchive/ providing build_manifest(raw_dir, out_dir)
+
+[iceberg]
+namespace = "gold"
+table = "pr_features"
+source = "gold/pr_features"
+new_column = { name = "draft", type = "bool" }

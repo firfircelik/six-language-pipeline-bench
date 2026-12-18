@@ -1,0 +1,17 @@
+name = "full"
+dataset = "gharchive"
+raw_dir = "data/raw"
+seed = 20261214
+reps = 10
+workers = [1, 8]
+stages = ["etl", "ds", "table", "version"]
+verify_all = false
+aa = ["python-A", "python-B"]
+ratios = [["go", "python-A"]]
+
+[labels.go]
+impl = "go"
+[labels.python-A]
+impl = "python"
+[labels.python-B]
+impl = "python"

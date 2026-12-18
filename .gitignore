@@ -1,0 +1,50 @@
+# ---- data and scratch (large, reproducible via scripts/fetch_data.sh) ----
+data/
+scratch/
+lake/
+
+# ---- Python environments and caches ----
+**/.venv*/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- build outputs and toolchains ----
+target/
+**/target/
+impl/dotnet/artifacts/
+impl/dotnet/obj/
+impl/go/bin/
+impl/go/godatalab
+tools/bin/
+/workspace/toolchains/
+
+# ---- large binaries and libraries ----
+*.so
+*.dll
+*.dylib
+*.jar
+*.a
+*.o
+*.exe
+*.pdb
+
+# ---- generated lakes and probe outputs (multi-GB) ----
+results/audit/probe_out/
+
+# ---- runtime leftovers ----
+*.pid
+*.tmp
+nohup.out
+
+# ---- local article drafts stay tracked; editor/OS noise ----
+.DS_Store
+*.swp
+
+# ---- excluded from the public repository ----
+research/
+archive/
+bin/
+artifacts/
+.webhook_secret
+**/.webhook_secret

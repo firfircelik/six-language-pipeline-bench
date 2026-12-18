@@ -1,0 +1,2012 @@
+2026-12-17T02:27:40+0300 START main_full.toml
+python-B version w1 block0 wall=1.65s cpu=1.5s steal=0.001 verified=True
+rust version w1 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w1 block0 wall=9.71s cpu=9.7s steal=0.000 verified=True
+java version w1 block0 wall=0.47s cpu=0.5s steal=0.000 verified=True
+python-A version w1 block0 wall=1.53s cpu=1.5s steal=0.000 verified=True
+python-native version w1 block0 wall=0.14s cpu=0.1s steal=0.000 verified=True
+go version w1 block0 wall=0.02s cpu=0.0s steal=0.000 verified=True
+dotnet version w1 block0 wall=0.07s cpu=0.1s steal=0.000 verified=True
+go version w1 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w1 block1 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-native version w1 block1 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-A version w1 block1 wall=1.46s cpu=1.5s steal=0.000 verified=True
+rust version w1 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w1 block1 wall=1.45s cpu=1.4s steal=0.000 verified=True
+java version w1 block1 wall=0.45s cpu=0.5s steal=0.000 verified=True
+julia version w1 block1 wall=9.88s cpu=9.9s steal=0.000 verified=True
+python-A version w1 block2 wall=1.46s cpu=1.5s steal=0.000 verified=True
+java version w1 block2 wall=0.45s cpu=0.5s steal=0.000 verified=True
+python-B version w1 block2 wall=1.44s cpu=1.4s steal=0.000 verified=True
+go version w1 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w1 block2 wall=0.14s cpu=0.1s steal=0.000 verified=True
+rust version w1 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w1 block2 wall=9.65s cpu=9.6s steal=0.000 verified=True
+dotnet version w1 block2 wall=0.06s cpu=0.1s steal=0.000 verified=True
+go version w1 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w1 block3 wall=9.85s cpu=9.9s steal=0.000 verified=True
+dotnet version w1 block3 wall=0.07s cpu=0.1s steal=0.000 verified=True
+java version w1 block3 wall=0.46s cpu=0.5s steal=0.000 verified=True
+python-B version w1 block3 wall=1.48s cpu=1.5s steal=0.000 verified=True
+python-A version w1 block3 wall=1.46s cpu=1.5s steal=0.000 verified=True
+rust version w1 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w1 block3 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-A version w1 block4 wall=1.48s cpu=1.5s steal=0.000 verified=True
+julia version w1 block4 wall=9.89s cpu=9.9s steal=0.000 verified=True
+go version w1 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w1 block4 wall=0.06s cpu=0.1s steal=0.000 verified=True
+java version w1 block4 wall=0.46s cpu=0.5s steal=0.000 verified=True
+python-native version w1 block4 wall=0.14s cpu=0.1s steal=0.000 verified=True
+rust version w1 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w1 block4 wall=1.50s cpu=1.5s steal=0.000 verified=True
+rust version w1 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+go version w1 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w1 block5 wall=1.52s cpu=1.5s steal=0.000 verified=True
+python-native version w1 block5 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-A version w1 block5 wall=1.46s cpu=1.5s steal=0.000 verified=True
+julia version w1 block5 wall=9.69s cpu=9.7s steal=0.000 verified=True
+java version w1 block5 wall=0.46s cpu=0.5s steal=0.000 verified=True
+dotnet version w1 block5 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-native version w1 block6 wall=0.13s cpu=0.1s steal=0.000 verified=True
+python-B version w1 block6 wall=1.46s cpu=1.5s steal=0.000 verified=True
+java version w1 block6 wall=0.45s cpu=0.5s steal=0.000 verified=True
+julia version w1 block6 wall=9.73s cpu=9.7s steal=0.000 verified=True
+rust version w1 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w1 block6 wall=1.47s cpu=1.5s steal=0.000 verified=True
+go version w1 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w1 block6 wall=0.06s cpu=0.1s steal=0.000 verified=True
+dotnet version w1 block7 wall=0.06s cpu=0.1s steal=0.000 verified=True
+rust version w1 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w1 block7 wall=9.72s cpu=9.7s steal=0.000 verified=True
+go version w1 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w1 block7 wall=0.14s cpu=0.1s steal=0.000 verified=True
+java version w1 block7 wall=0.46s cpu=0.5s steal=0.000 verified=True
+python-B version w1 block7 wall=1.46s cpu=1.5s steal=0.000 verified=True
+python-A version w1 block7 wall=1.48s cpu=1.5s steal=0.000 verified=True
+go version w1 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w1 block8 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-B version w1 block8 wall=1.46s cpu=1.5s steal=0.000 verified=True
+python-A version w1 block8 wall=1.45s cpu=1.5s steal=0.000 verified=True
+julia version w1 block8 wall=9.77s cpu=9.8s steal=0.000 verified=True
+java version w1 block8 wall=0.48s cpu=0.5s steal=0.000 verified=True
+dotnet version w1 block8 wall=0.06s cpu=0.1s steal=0.000 verified=True
+rust version w1 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+java version w1 block9 wall=0.45s cpu=0.5s steal=0.000 verified=True
+python-native version w1 block9 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-B version w1 block9 wall=1.44s cpu=1.4s steal=0.001 verified=True
+julia version w1 block9 wall=9.63s cpu=9.6s steal=0.000 verified=True
+go version w1 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w1 block9 wall=1.46s cpu=1.5s steal=0.000 verified=True
+dotnet version w1 block9 wall=0.06s cpu=0.1s steal=0.000 verified=True
+rust version w1 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w2 block0 wall=0.14s cpu=0.2s steal=0.000 verified=True
+go version w2 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+rust version w2 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w2 block0 wall=1.44s cpu=1.7s steal=0.000 verified=True
+dotnet version w2 block0 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-A version w2 block0 wall=1.47s cpu=1.7s steal=0.000 verified=True
+java version w2 block0 wall=0.28s cpu=0.4s steal=0.000 verified=True
+julia version w2 block0 wall=9.82s cpu=9.9s steal=0.000 verified=True
+python-B version w2 block1 wall=1.44s cpu=1.7s steal=0.000 verified=True
+dotnet version w2 block1 wall=0.06s cpu=0.1s steal=0.000 verified=True
+rust version w2 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w2 block1 wall=1.45s cpu=1.7s steal=0.000 verified=True
+java version w2 block1 wall=0.24s cpu=0.4s steal=0.000 verified=True
+python-native version w2 block1 wall=0.14s cpu=0.2s steal=0.000 verified=True
+go version w2 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w2 block1 wall=9.61s cpu=9.7s steal=0.000 verified=True
+rust version w2 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w2 block2 wall=1.43s cpu=1.7s steal=0.000 verified=True
+dotnet version w2 block2 wall=0.06s cpu=0.1s steal=0.000 verified=True
+julia version w2 block2 wall=102.26s cpu=102.4s steal=0.000 verified=True
+java version w2 block2 wall=0.25s cpu=0.4s steal=0.000 verified=True
+go version w2 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w2 block2 wall=0.16s cpu=0.3s steal=0.000 verified=True
+python-B version w2 block2 wall=1.90s cpu=2.1s steal=0.000 verified=True
+dotnet version w2 block3 wall=0.08s cpu=0.1s steal=0.000 verified=True
+rust version w2 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w2 block3 wall=1.64s cpu=1.8s steal=0.000 verified=True
+java version w2 block3 wall=0.23s cpu=0.4s steal=0.000 verified=True
+python-A version w2 block3 wall=1.45s cpu=1.7s steal=0.000 verified=True
+julia version w2 block3 wall=9.93s cpu=10.0s steal=0.000 verified=True
+python-native version w2 block3 wall=0.14s cpu=0.2s steal=0.000 verified=True
+go version w2 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+go version w2 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w2 block4 wall=0.15s cpu=0.3s steal=0.000 verified=True
+java version w2 block4 wall=0.24s cpu=0.4s steal=0.000 verified=True
+rust version w2 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w2 block4 wall=9.71s cpu=9.8s steal=0.000 verified=True
+python-B version w2 block4 wall=1.51s cpu=1.7s steal=0.000 verified=True
+dotnet version w2 block4 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-A version w2 block4 wall=1.57s cpu=1.8s steal=0.001 verified=True
+python-A version w2 block5 wall=3.50s cpu=3.4s steal=0.001 verified=True
+java version w2 block5 wall=0.30s cpu=0.5s steal=0.000 verified=True
+python-native version w2 block5 wall=0.17s cpu=0.3s steal=0.000 verified=True
+python-B version w2 block5 wall=1.65s cpu=1.9s steal=0.000 verified=True
+rust version w2 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w2 block5 wall=12.66s cpu=12.8s steal=0.000 verified=True
+dotnet version w2 block5 wall=0.08s cpu=0.1s steal=0.000 verified=True
+go version w2 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w2 block6 wall=0.15s cpu=0.3s steal=0.000 verified=True
+dotnet version w2 block6 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-A version w2 block6 wall=1.52s cpu=1.7s steal=0.000 verified=True
+python-B version w2 block6 wall=1.44s cpu=1.7s steal=0.000 verified=True
+julia version w2 block6 wall=10.03s cpu=10.1s steal=0.000 verified=True
+java version w2 block6 wall=0.25s cpu=0.4s steal=0.000 verified=True
+rust version w2 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+go version w2 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+java version w2 block7 wall=0.25s cpu=0.4s steal=0.000 verified=True
+dotnet version w2 block7 wall=0.06s cpu=0.1s steal=0.000 verified=True
+rust version w2 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w2 block7 wall=1.44s cpu=1.7s steal=0.000 verified=True
+go version w2 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w2 block7 wall=1.66s cpu=1.9s steal=0.000 verified=True
+python-native version w2 block7 wall=0.16s cpu=0.3s steal=0.000 verified=True
+julia version w2 block7 wall=10.87s cpu=11.0s steal=0.000 verified=True
+python-B version w2 block8 wall=1.61s cpu=1.8s steal=0.000 verified=True
+python-A version w2 block8 wall=1.55s cpu=1.8s steal=0.000 verified=True
+java version w2 block8 wall=0.29s cpu=0.5s steal=0.000 verified=True
+rust version w2 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+go version w2 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w2 block8 wall=10.04s cpu=10.1s steal=0.000 verified=True
+dotnet version w2 block8 wall=0.07s cpu=0.1s steal=0.000 verified=True
+python-native version w2 block8 wall=0.14s cpu=0.2s steal=0.000 verified=True
+rust version w2 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w2 block9 wall=0.06s cpu=0.1s steal=0.000 verified=True
+go version w2 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w2 block9 wall=0.14s cpu=0.2s steal=0.009 verified=True
+julia version w2 block9 wall=9.82s cpu=9.9s steal=0.000 verified=True
+python-B version w2 block9 wall=1.53s cpu=1.8s steal=0.000 verified=True
+python-A version w2 block9 wall=1.50s cpu=1.7s steal=0.000 verified=True
+java version w2 block9 wall=0.27s cpu=0.5s steal=0.000 verified=True
+python-A version w4 block0 wall=1.50s cpu=2.2s steal=0.000 verified=True
+python-B version w4 block0 wall=1.51s cpu=2.2s steal=0.000 verified=True
+dotnet version w4 block0 wall=0.06s cpu=0.1s steal=0.000 verified=True
+julia version w4 block0 wall=9.74s cpu=10.1s steal=0.000 verified=True
+java version w4 block0 wall=0.22s cpu=0.4s steal=0.000 verified=True
+go version w4 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+rust version w4 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w4 block0 wall=0.14s cpu=0.4s steal=0.000 verified=True
+go version w4 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w4 block1 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-A version w4 block1 wall=1.43s cpu=2.1s steal=0.000 verified=True
+java version w4 block1 wall=0.22s cpu=0.4s steal=0.000 verified=True
+rust version w4 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w4 block1 wall=1.43s cpu=2.1s steal=0.000 verified=True
+python-native version w4 block1 wall=0.14s cpu=0.4s steal=0.000 verified=True
+julia version w4 block1 wall=10.68s cpu=11.0s steal=0.000 verified=True
+go version w4 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w4 block2 wall=1.55s cpu=2.2s steal=0.000 verified=True
+dotnet version w4 block2 wall=0.07s cpu=0.1s steal=0.000 verified=True
+python-B version w4 block2 wall=1.50s cpu=2.2s steal=0.001 verified=True
+java version w4 block2 wall=0.22s cpu=0.5s steal=0.000 verified=True
+julia version w4 block2 wall=10.91s cpu=11.2s steal=0.000 verified=True
+python-native version w4 block2 wall=0.15s cpu=0.5s steal=0.000 verified=True
+rust version w4 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+rust version w4 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w4 block3 wall=10.41s cpu=10.7s steal=0.000 verified=True
+python-A version w4 block3 wall=1.53s cpu=2.2s steal=0.000 verified=True
+python-native version w4 block3 wall=0.14s cpu=0.4s steal=0.000 verified=True
+python-B version w4 block3 wall=1.96s cpu=2.6s steal=0.000 verified=True
+go version w4 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+java version w4 block3 wall=0.31s cpu=0.6s steal=0.000 verified=True
+dotnet version w4 block3 wall=0.08s cpu=0.1s steal=0.000 verified=True
+julia version w4 block4 wall=10.06s cpu=10.4s steal=0.000 verified=True
+java version w4 block4 wall=0.22s cpu=0.4s steal=0.000 verified=True
+python-B version w4 block4 wall=1.46s cpu=2.1s steal=0.000 verified=True
+python-A version w4 block4 wall=1.48s cpu=2.2s steal=0.000 verified=True
+rust version w4 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w4 block4 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-native version w4 block4 wall=0.14s cpu=0.4s steal=0.000 verified=True
+go version w4 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w4 block5 wall=0.07s cpu=0.1s steal=0.000 verified=True
+julia version w4 block5 wall=11.94s cpu=12.3s steal=0.000 verified=True
+go version w4 block5 wall=0.71s cpu=0.7s steal=0.000 verified=True
+python-A version w4 block5 wall=92.68s cpu=363.2s steal=0.000 verified=True
+python-B version w4 block5 wall=1.84s cpu=2.4s steal=0.000 verified=True
+java version w4 block5 wall=0.24s cpu=0.5s steal=0.000 verified=True
+python-native version w4 block5 wall=0.15s cpu=0.5s steal=0.000 verified=True
+rust version w4 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w4 block6 wall=1.50s cpu=2.2s steal=0.000 verified=True
+rust version w4 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+java version w4 block6 wall=0.23s cpu=0.5s steal=0.000 verified=True
+python-B version w4 block6 wall=1.57s cpu=2.2s steal=0.000 verified=True
+go version w4 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w4 block6 wall=0.08s cpu=0.1s steal=0.000 verified=True
+julia version w4 block6 wall=10.45s cpu=10.7s steal=0.000 verified=True
+python-native version w4 block6 wall=0.15s cpu=0.4s steal=0.000 verified=True
+python-native version w4 block7 wall=0.14s cpu=0.4s steal=0.000 verified=True
+go version w4 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w4 block7 wall=1.61s cpu=2.2s steal=0.000 verified=True
+java version w4 block7 wall=0.23s cpu=0.5s steal=0.000 verified=True
+dotnet version w4 block7 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-B version w4 block7 wall=1.43s cpu=2.1s steal=0.000 verified=True
+rust version w4 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w4 block7 wall=10.28s cpu=10.6s steal=0.000 verified=True
+python-native version w4 block8 wall=0.16s cpu=0.5s steal=0.000 verified=True
+julia version w4 block8 wall=16.43s cpu=16.3s steal=0.000 verified=True
+rust version w4 block8 wall=0.02s cpu=0.0s steal=0.000 verified=True
+go version w4 block8 wall=0.02s cpu=0.0s steal=0.000 verified=True
+python-B version w4 block8 wall=1.87s cpu=2.4s steal=0.000 verified=True
+dotnet version w4 block8 wall=0.10s cpu=0.1s steal=0.000 verified=True
+python-A version w4 block8 wall=1.55s cpu=2.2s steal=0.000 verified=True
+java version w4 block8 wall=0.28s cpu=0.5s steal=0.000 verified=True
+go version w4 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w4 block9 wall=1.44s cpu=2.1s steal=0.000 verified=True
+julia version w4 block9 wall=10.35s cpu=10.7s steal=0.000 verified=True
+python-native version w4 block9 wall=0.15s cpu=0.5s steal=0.000 verified=True
+rust version w4 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w4 block9 wall=1.44s cpu=2.1s steal=0.000 verified=True
+dotnet version w4 block9 wall=0.06s cpu=0.1s steal=0.000 verified=True
+java version w4 block9 wall=0.21s cpu=0.4s steal=0.000 verified=True
+python-native version w8 block0 wall=0.14s cpu=0.8s steal=0.000 verified=True
+python-B version w8 block0 wall=1.46s cpu=3.0s steal=0.000 verified=True
+rust version w8 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w8 block0 wall=1.45s cpu=3.0s steal=0.000 verified=True
+java version w8 block0 wall=0.22s cpu=0.5s steal=0.000 verified=True
+go version w8 block0 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block0 wall=0.06s cpu=0.1s steal=0.000 verified=True
+julia version w8 block0 wall=10.01s cpu=10.8s steal=0.000 verified=True
+python-native version w8 block1 wall=0.14s cpu=0.9s steal=0.000 verified=True
+java version w8 block1 wall=0.22s cpu=0.4s steal=0.000 verified=True
+python-A version w8 block1 wall=1.52s cpu=3.1s steal=0.001 verified=True
+rust version w8 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w8 block1 wall=9.81s cpu=10.6s steal=0.000 verified=True
+python-B version w8 block1 wall=1.48s cpu=3.0s steal=0.000 verified=True
+dotnet version w8 block1 wall=0.06s cpu=0.1s steal=0.000 verified=True
+go version w8 block1 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w8 block2 wall=1.48s cpu=3.0s steal=0.000 verified=True
+python-A version w8 block2 wall=1.46s cpu=3.0s steal=0.000 verified=True
+rust version w8 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w8 block2 wall=9.76s cpu=10.5s steal=0.000 verified=True
+dotnet version w8 block2 wall=0.06s cpu=0.1s steal=0.000 verified=True
+java version w8 block2 wall=0.21s cpu=0.4s steal=0.000 verified=True
+python-native version w8 block2 wall=0.13s cpu=0.8s steal=0.000 verified=True
+go version w8 block2 wall=0.01s cpu=0.0s steal=0.000 verified=True
+go version w8 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block3 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-B version w8 block3 wall=1.43s cpu=3.0s steal=0.000 verified=True
+python-native version w8 block3 wall=0.14s cpu=0.8s steal=0.000 verified=True
+rust version w8 block3 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w8 block3 wall=9.71s cpu=10.5s steal=0.000 verified=True
+python-A version w8 block3 wall=1.45s cpu=3.0s steal=0.000 verified=True
+java version w8 block3 wall=0.21s cpu=0.4s steal=0.000 verified=True
+python-A version w8 block4 wall=1.46s cpu=3.0s steal=0.000 verified=True
+julia version w8 block4 wall=10.25s cpu=11.0s steal=0.000 verified=True
+go version w8 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block4 wall=0.07s cpu=0.1s steal=0.000 verified=True
+java version w8 block4 wall=0.24s cpu=0.5s steal=0.000 verified=True
+python-B version w8 block4 wall=1.59s cpu=3.0s steal=0.000 verified=True
+rust version w8 block4 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w8 block4 wall=0.23s cpu=0.9s steal=0.000 verified=True
+python-native version w8 block5 wall=0.14s cpu=0.8s steal=0.000 verified=True
+julia version w8 block5 wall=10.61s cpu=11.3s steal=0.000 verified=True
+go version w8 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block5 wall=0.07s cpu=0.1s steal=0.000 verified=True
+python-A version w8 block5 wall=1.65s cpu=3.0s steal=0.001 verified=True
+java version w8 block5 wall=0.23s cpu=0.5s steal=0.000 verified=True
+python-B version w8 block5 wall=1.55s cpu=2.9s steal=0.000 verified=True
+rust version w8 block5 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block6 wall=0.07s cpu=0.1s steal=0.000 verified=True
+go version w8 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w8 block6 wall=0.15s cpu=0.8s steal=0.000 verified=True
+python-B version w8 block6 wall=1.59s cpu=3.0s steal=0.000 verified=True
+julia version w8 block6 wall=10.10s cpu=10.8s steal=0.000 verified=True
+java version w8 block6 wall=0.22s cpu=0.5s steal=0.000 verified=True
+rust version w8 block6 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-A version w8 block6 wall=1.56s cpu=2.9s steal=0.000 verified=True
+go version w8 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-B version w8 block7 wall=1.51s cpu=2.9s steal=0.000 verified=True
+java version w8 block7 wall=0.22s cpu=0.4s steal=0.000 verified=True
+python-native version w8 block7 wall=0.14s cpu=0.8s steal=0.000 verified=True
+rust version w8 block7 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block7 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-A version w8 block7 wall=1.50s cpu=2.8s steal=0.000 verified=True
+julia version w8 block7 wall=10.67s cpu=11.3s steal=0.000 verified=True
+python-B version w8 block8 wall=1.52s cpu=2.9s steal=0.000 verified=True
+go version w8 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+dotnet version w8 block8 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-native version w8 block8 wall=0.14s cpu=0.8s steal=0.000 verified=True
+python-A version w8 block8 wall=1.47s cpu=2.8s steal=0.000 verified=True
+java version w8 block8 wall=0.21s cpu=0.4s steal=0.000 verified=True
+rust version w8 block8 wall=0.01s cpu=0.0s steal=0.000 verified=True
+julia version w8 block8 wall=9.98s cpu=10.7s steal=0.000 verified=True
+go version w8 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+java version w8 block9 wall=0.22s cpu=0.4s steal=0.000 verified=True
+julia version w8 block9 wall=9.73s cpu=10.4s steal=0.000 verified=True
+rust version w8 block9 wall=0.01s cpu=0.0s steal=0.000 verified=True
+python-native version w8 block9 wall=0.14s cpu=0.7s steal=0.000 verified=True
+python-A version w8 block9 wall=1.53s cpu=2.9s steal=0.000 verified=True
+python-B version w8 block9 wall=1.53s cpu=2.9s steal=0.000 verified=True
+dotnet version w8 block9 wall=0.06s cpu=0.1s steal=0.000 verified=True
+python-native etl w1 block0 wall=153.41s cpu=152.8s steal=0.000 verified=True
+python-A etl w1 block0 wall=93.88s cpu=93.7s steal=0.000 verified=True
+go etl w1 block0 wall=98.46s cpu=97.9s steal=0.000 verified=True
+java etl w1 block0 wall=72.82s cpu=72.6s steal=0.000 verified=True
+julia etl w1 block0 wall=203.68s cpu=203.6s steal=0.000 verified=True
+python-B etl w1 block0 wall=92.34s cpu=92.2s steal=0.000 verified=True
+rust etl w1 block0 wall=57.94s cpu=57.3s steal=0.000 verified=True
+dotnet etl w1 block0 wall=61.59s cpu=61.0s steal=0.000 verified=True
+python-A etl w1 block1 wall=93.23s cpu=93.1s steal=0.000 verified=True
+java etl w1 block1 wall=71.70s cpu=71.4s steal=0.000 verified=True
+python-native etl w1 block1 wall=148.81s cpu=148.7s steal=0.000 verified=True
+rust etl w1 block1 wall=57.90s cpu=57.4s steal=0.000 verified=True
+julia etl w1 block1 wall=200.99s cpu=200.6s steal=0.000 verified=True
+go etl w1 block1 wall=97.26s cpu=96.7s steal=0.000 verified=True
+dotnet etl w1 block1 wall=60.16s cpu=59.6s steal=0.000 verified=True
+python-B etl w1 block1 wall=92.54s cpu=92.4s steal=0.000 verified=True
+dotnet etl w1 block2 wall=62.08s cpu=61.5s steal=0.000 verified=True
+go etl w1 block2 wall=98.06s cpu=97.6s steal=0.000 verified=True
+rust etl w1 block2 wall=58.74s cpu=58.2s steal=0.000 verified=True
+python-native etl w1 block2 wall=150.49s cpu=150.4s steal=0.000 verified=True
+julia etl w1 block2 wall=209.36s cpu=209.2s steal=0.000 verified=True
+java etl w1 block2 wall=73.15s cpu=72.8s steal=0.000 verified=True
+python-A etl w1 block2 wall=93.83s cpu=93.7s steal=0.000 verified=True
+python-B etl w1 block2 wall=93.61s cpu=93.5s steal=0.000 verified=True
+python-B etl w1 block3 wall=94.29s cpu=94.2s steal=0.000 verified=True
+python-native etl w1 block3 wall=151.31s cpu=151.3s steal=0.000 verified=True
+rust etl w1 block3 wall=59.29s cpu=58.7s steal=0.000 verified=True
+dotnet etl w1 block3 wall=63.72s cpu=63.1s steal=0.000 verified=True
+go etl w1 block3 wall=98.08s cpu=97.5s steal=0.000 verified=True
+python-A etl w1 block3 wall=93.32s cpu=93.2s steal=0.000 verified=True
+julia etl w1 block3 wall=209.24s cpu=209.0s steal=0.000 verified=True
+java etl w1 block3 wall=74.11s cpu=73.7s steal=0.000 verified=True
+python-native etl w1 block4 wall=152.14s cpu=152.0s steal=0.000 verified=True
+java etl w1 block4 wall=74.16s cpu=73.8s steal=0.000 verified=True
+julia etl w1 block4 wall=208.18s cpu=208.0s steal=0.000 verified=True
+python-B etl w1 block4 wall=94.10s cpu=94.0s steal=0.000 verified=True
+dotnet etl w1 block4 wall=61.99s cpu=61.5s steal=0.000 verified=True
+python-A etl w1 block4 wall=92.98s cpu=92.9s steal=0.000 verified=True
+rust etl w1 block4 wall=58.21s cpu=57.6s steal=0.000 verified=True
+go etl w1 block4 wall=98.12s cpu=97.6s steal=0.000 verified=True
+python-native etl w1 block5 wall=150.38s cpu=150.3s steal=0.000 verified=True
+dotnet etl w1 block5 wall=61.11s cpu=60.6s steal=0.000 verified=True
+python-A etl w1 block5 wall=92.66s cpu=92.6s steal=0.000 verified=True
+go etl w1 block5 wall=97.63s cpu=97.1s steal=0.000 verified=True
+rust etl w1 block5 wall=58.12s cpu=57.6s steal=0.000 verified=True
+julia etl w1 block5 wall=203.48s cpu=203.3s steal=0.000 verified=True
+java etl w1 block5 wall=73.01s cpu=72.6s steal=0.000 verified=True
+python-B etl w1 block5 wall=93.89s cpu=93.8s steal=0.000 verified=True
+python-native etl w1 block6 wall=150.10s cpu=150.0s steal=0.000 verified=True
+python-A etl w1 block6 wall=93.94s cpu=93.8s steal=0.000 verified=True
+julia etl w1 block6 wall=206.51s cpu=206.4s steal=0.000 verified=True
+rust etl w1 block6 wall=57.95s cpu=57.4s steal=0.000 verified=True
+dotnet etl w1 block6 wall=61.43s cpu=60.9s steal=0.000 verified=True
+python-B etl w1 block6 wall=93.54s cpu=93.4s steal=0.000 verified=True
+java etl w1 block6 wall=72.34s cpu=72.1s steal=0.000 verified=True
+go etl w1 block6 wall=97.81s cpu=97.3s steal=0.000 verified=True
+go etl w1 block7 wall=98.36s cpu=97.9s steal=0.000 verified=True
+python-native etl w1 block7 wall=150.25s cpu=150.2s steal=0.000 verified=True
+rust etl w1 block7 wall=58.55s cpu=58.0s steal=0.000 verified=True
+dotnet etl w1 block7 wall=63.87s cpu=63.3s steal=0.000 verified=True
+java etl w1 block7 wall=72.34s cpu=72.1s steal=0.000 verified=True
+python-A etl w1 block7 wall=93.14s cpu=93.0s steal=0.000 verified=True
+python-B etl w1 block7 wall=92.39s cpu=92.3s steal=0.000 verified=True
+julia etl w1 block7 wall=207.97s cpu=207.8s steal=0.000 verified=True
+java etl w1 block8 wall=73.32s cpu=72.9s steal=0.000 verified=True
+go etl w1 block8 wall=98.29s cpu=97.8s steal=0.000 verified=True
+python-A etl w1 block8 wall=94.75s cpu=94.6s steal=0.000 verified=True
+rust etl w1 block8 wall=58.74s cpu=58.3s steal=0.000 verified=True
+julia etl w1 block8 wall=207.03s cpu=206.9s steal=0.000 verified=True
+python-B etl w1 block8 wall=93.90s cpu=93.8s steal=0.000 verified=True
+dotnet etl w1 block8 wall=59.88s cpu=59.3s steal=0.000 verified=True
+python-native etl w1 block8 wall=148.83s cpu=148.8s steal=0.000 verified=True
+dotnet etl w1 block9 wall=61.38s cpu=60.9s steal=0.000 verified=True
+rust etl w1 block9 wall=58.35s cpu=57.8s steal=0.000 verified=True
+python-A etl w1 block9 wall=93.95s cpu=93.8s steal=0.000 verified=True
+java etl w1 block9 wall=73.18s cpu=72.9s steal=0.000 verified=True
+julia etl w1 block9 wall=206.88s cpu=206.7s steal=0.000 verified=True
+python-native etl w1 block9 wall=149.99s cpu=149.9s steal=0.000 verified=True
+python-B etl w1 block9 wall=94.09s cpu=94.0s steal=0.000 verified=True
+go etl w1 block9 wall=98.64s cpu=98.0s steal=0.000 verified=True
+julia etl w2 block0 wall=129.86s cpu=215.3s steal=0.000 verified=True
+rust etl w2 block0 wall=31.80s cpu=60.6s steal=0.000 verified=True
+dotnet etl w2 block0 wall=34.62s cpu=61.6s steal=0.000 verified=True
+python-A etl w2 block0 wall=49.40s cpu=96.9s steal=0.000 verified=True
+go etl w2 block0 wall=51.48s cpu=98.5s steal=0.000 verified=True
+python-B etl w2 block0 wall=49.81s cpu=95.8s steal=0.000 verified=True
+java etl w2 block0 wall=40.30s cpu=76.2s steal=0.000 verified=True
+python-native etl w2 block0 wall=84.68s cpu=157.7s steal=0.000 verified=True
+go etl w2 block1 wall=51.42s cpu=98.1s steal=0.000 verified=True
+python-B etl w2 block1 wall=48.39s cpu=94.1s steal=0.000 verified=True
+python-A etl w2 block1 wall=48.25s cpu=93.9s steal=0.000 verified=True
+julia etl w2 block1 wall=129.17s cpu=214.2s steal=0.000 verified=True
+dotnet etl w2 block1 wall=33.97s cpu=59.9s steal=0.000 verified=True
+python-native etl w2 block1 wall=81.77s cpu=153.1s steal=0.000 verified=True
+rust etl w2 block1 wall=30.48s cpu=58.2s steal=0.000 verified=True
+java etl w2 block1 wall=38.66s cpu=74.2s steal=0.000 verified=True
+python-B etl w2 block2 wall=48.36s cpu=93.6s steal=0.000 verified=True
+java etl w2 block2 wall=38.60s cpu=73.7s steal=0.000 verified=True
+go etl w2 block2 wall=50.44s cpu=97.1s steal=0.000 verified=True
+python-A etl w2 block2 wall=47.84s cpu=93.2s steal=0.000 verified=True
+python-native etl w2 block2 wall=81.31s cpu=150.1s steal=0.000 verified=True
+julia etl w2 block2 wall=125.61s cpu=210.4s steal=0.000 verified=True
+rust etl w2 block2 wall=29.93s cpu=57.0s steal=0.000 verified=True
+dotnet etl w2 block2 wall=33.35s cpu=59.5s steal=0.000 verified=True
+python-A etl w2 block3 wall=47.75s cpu=94.1s steal=0.000 verified=True
+rust etl w2 block3 wall=29.96s cpu=57.1s steal=0.000 verified=True
+python-native etl w2 block3 wall=82.40s cpu=152.2s steal=0.000 verified=True
+go etl w2 block3 wall=50.81s cpu=97.4s steal=0.000 verified=True
+java etl w2 block3 wall=39.23s cpu=75.9s steal=0.000 verified=True
+dotnet etl w2 block3 wall=33.49s cpu=59.5s steal=0.000 verified=True
+python-B etl w2 block3 wall=48.04s cpu=93.3s steal=0.000 verified=True
+julia etl w2 block3 wall=125.04s cpu=209.1s steal=0.000 verified=True
+python-native etl w2 block4 wall=80.67s cpu=150.1s steal=0.000 verified=True
+java etl w2 block4 wall=39.45s cpu=74.3s steal=0.000 verified=True
+go etl w2 block4 wall=51.28s cpu=98.1s steal=0.000 verified=True
+python-A etl w2 block4 wall=48.16s cpu=94.1s steal=0.000 verified=True
+rust etl w2 block4 wall=30.12s cpu=57.5s steal=0.000 verified=True
+python-B etl w2 block4 wall=47.54s cpu=92.8s steal=0.000 verified=True
+julia etl w2 block4 wall=128.73s cpu=214.5s steal=0.000 verified=True
+dotnet etl w2 block4 wall=32.83s cpu=58.2s steal=0.000 verified=True
+java etl w2 block5 wall=38.60s cpu=73.3s steal=0.000 verified=True
+dotnet etl w2 block5 wall=33.80s cpu=60.1s steal=0.000 verified=True
+python-native etl w2 block5 wall=82.20s cpu=152.0s steal=0.000 verified=True
+go etl w2 block5 wall=51.08s cpu=97.3s steal=0.000 verified=True
+rust etl w2 block5 wall=30.53s cpu=58.1s steal=0.000 verified=True
+julia etl w2 block5 wall=125.47s cpu=208.6s steal=0.000 verified=True
+python-A etl w2 block5 wall=48.68s cpu=94.8s steal=0.000 verified=True
+python-B etl w2 block5 wall=48.27s cpu=94.1s steal=0.000 verified=True
+rust etl w2 block6 wall=29.95s cpu=57.2s steal=0.000 verified=True
+dotnet etl w2 block6 wall=33.82s cpu=60.4s steal=0.000 verified=True
+python-native etl w2 block6 wall=80.79s cpu=150.4s steal=0.000 verified=True
+julia etl w2 block6 wall=128.48s cpu=213.4s steal=0.000 verified=True
+python-B etl w2 block6 wall=49.34s cpu=95.1s steal=0.000 verified=True
+go etl w2 block6 wall=50.68s cpu=96.7s steal=0.000 verified=True
+java etl w2 block6 wall=39.31s cpu=75.5s steal=0.000 verified=True
+python-A etl w2 block6 wall=48.34s cpu=94.1s steal=0.000 verified=True
+rust etl w2 block7 wall=30.14s cpu=57.7s steal=0.000 verified=True
+python-native etl w2 block7 wall=81.82s cpu=151.4s steal=0.000 verified=True
+java etl w2 block7 wall=38.86s cpu=74.1s steal=0.000 verified=True
+go etl w2 block7 wall=51.16s cpu=97.8s steal=0.000 verified=True
+julia etl w2 block7 wall=130.20s cpu=218.0s steal=0.000 verified=True
+python-A etl w2 block7 wall=47.53s cpu=93.3s steal=0.000 verified=True
+python-B etl w2 block7 wall=47.39s cpu=92.8s steal=0.000 verified=True
+dotnet etl w2 block7 wall=34.38s cpu=61.3s steal=0.000 verified=True
+python-native etl w2 block8 wall=81.61s cpu=151.1s steal=0.000 verified=True
+java etl w2 block8 wall=37.95s cpu=73.0s steal=0.000 verified=True
+python-B etl w2 block8 wall=49.04s cpu=94.5s steal=0.000 verified=True
+python-A etl w2 block8 wall=48.73s cpu=95.0s steal=0.000 verified=True
+julia etl w2 block8 wall=129.11s cpu=215.0s steal=0.000 verified=True
+dotnet etl w2 block8 wall=33.60s cpu=59.8s steal=0.000 verified=True
+go etl w2 block8 wall=51.17s cpu=97.9s steal=0.000 verified=True
+rust etl w2 block8 wall=29.97s cpu=57.3s steal=0.000 verified=True
+dotnet etl w2 block9 wall=33.84s cpu=60.0s steal=0.000 verified=True
+python-B etl w2 block9 wall=48.39s cpu=93.8s steal=0.000 verified=True
+python-native etl w2 block9 wall=80.43s cpu=150.2s steal=0.000 verified=True
+julia etl w2 block9 wall=126.20s cpu=210.7s steal=0.000 verified=True
+java etl w2 block9 wall=39.16s cpu=75.5s steal=0.000 verified=True
+rust etl w2 block9 wall=30.11s cpu=57.7s steal=0.000 verified=True
+python-A etl w2 block9 wall=48.70s cpu=95.0s steal=0.000 verified=True
+go etl w2 block9 wall=50.78s cpu=96.5s steal=0.000 verified=True
+python-B etl w4 block0 wall=26.11s cpu=97.8s steal=0.000 verified=True
+python-A etl w4 block0 wall=26.02s cpu=97.4s steal=0.000 verified=True
+dotnet etl w4 block0 wall=19.52s cpu=65.3s steal=0.000 verified=True
+rust etl w4 block0 wall=15.81s cpu=58.1s steal=0.000 verified=True
+python-native etl w4 block0 wall=46.04s cpu=153.2s steal=0.000 verified=True
+go etl w4 block0 wall=27.20s cpu=97.4s steal=0.000 verified=True
+java etl w4 block0 wall=22.27s cpu=79.7s steal=0.000 verified=True
+julia etl w4 block0 wall=87.11s cpu=234.3s steal=0.000 verified=True
+go etl w4 block1 wall=27.60s cpu=97.5s steal=0.000 verified=True
+java etl w4 block1 wall=21.73s cpu=77.1s steal=0.000 verified=True
+dotnet etl w4 block1 wall=18.83s cpu=62.8s steal=0.000 verified=True
+rust etl w4 block1 wall=15.80s cpu=57.9s steal=0.000 verified=True
+python-A etl w4 block1 wall=25.55s cpu=96.3s steal=0.000 verified=True
+julia etl w4 block1 wall=86.58s cpu=232.5s steal=0.000 verified=True
+python-native etl w4 block1 wall=48.39s cpu=156.5s steal=0.000 verified=True
+python-B etl w4 block1 wall=26.26s cpu=99.0s steal=0.000 verified=True
+dotnet etl w4 block2 wall=19.30s cpu=64.4s steal=0.000 verified=True
+java etl w4 block2 wall=22.16s cpu=79.2s steal=0.000 verified=True
+python-A etl w4 block2 wall=26.08s cpu=97.7s steal=0.000 verified=True
+go etl w4 block2 wall=27.60s cpu=98.2s steal=0.000 verified=True
+python-native etl w4 block2 wall=46.41s cpu=153.6s steal=0.000 verified=True
+julia etl w4 block2 wall=85.23s cpu=229.0s steal=0.000 verified=True
+python-B etl w4 block2 wall=25.99s cpu=97.8s steal=0.000 verified=True
+rust etl w4 block2 wall=15.93s cpu=58.4s steal=0.000 verified=True
+python-native etl w4 block3 wall=47.04s cpu=153.2s steal=0.000 verified=True
+julia etl w4 block3 wall=88.12s cpu=236.9s steal=0.000 verified=True
+java etl w4 block3 wall=21.57s cpu=77.8s steal=0.000 verified=True
+dotnet etl w4 block3 wall=19.52s cpu=65.6s steal=0.000 verified=True
+python-B etl w4 block3 wall=26.27s cpu=98.0s steal=0.000 verified=True
+rust etl w4 block3 wall=16.35s cpu=58.6s steal=0.000 verified=True
+go etl w4 block3 wall=28.49s cpu=100.2s steal=0.000 verified=True
+python-A etl w4 block3 wall=26.51s cpu=99.3s steal=0.000 verified=True
+java etl w4 block4 wall=22.30s cpu=79.8s steal=0.000 verified=True
+python-B etl w4 block4 wall=26.30s cpu=99.1s steal=0.000 verified=True
+julia etl w4 block4 wall=88.22s cpu=233.9s steal=0.000 verified=True
+rust etl w4 block4 wall=16.64s cpu=59.4s steal=0.000 verified=True
+python-A etl w4 block4 wall=26.34s cpu=97.7s steal=0.000 verified=True
+dotnet etl w4 block4 wall=19.24s cpu=64.4s steal=0.000 verified=True
+python-native etl w4 block4 wall=47.17s cpu=153.1s steal=0.000 verified=True
+go etl w4 block4 wall=27.51s cpu=98.0s steal=0.000 verified=True
+python-B etl w4 block5 wall=25.73s cpu=95.6s steal=0.000 verified=True
+python-native etl w4 block5 wall=48.20s cpu=153.5s steal=0.000 verified=True
+python-A etl w4 block5 wall=25.94s cpu=95.3s steal=0.000 verified=True
+dotnet etl w4 block5 wall=19.28s cpu=64.4s steal=0.000 verified=True
+java etl w4 block5 wall=21.34s cpu=76.4s steal=0.000 verified=True
+rust etl w4 block5 wall=15.62s cpu=56.7s steal=0.000 verified=True
+go etl w4 block5 wall=27.10s cpu=97.3s steal=0.000 verified=True
+julia etl w4 block5 wall=87.08s cpu=236.1s steal=0.000 verified=True
+rust etl w4 block6 wall=16.63s cpu=59.9s steal=0.000 verified=True
+java etl w4 block6 wall=21.65s cpu=77.8s steal=0.000 verified=True
+python-A etl w4 block6 wall=25.82s cpu=97.4s steal=0.000 verified=True
+python-native etl w4 block6 wall=46.47s cpu=153.0s steal=0.000 verified=True
+go etl w4 block6 wall=27.74s cpu=98.2s steal=0.000 verified=True
+python-B etl w4 block6 wall=25.67s cpu=96.0s steal=0.000 verified=True
+julia etl w4 block6 wall=83.80s cpu=225.8s steal=0.000 verified=True
+dotnet etl w4 block6 wall=19.29s cpu=64.2s steal=0.000 verified=True
+python-native etl w4 block7 wall=46.71s cpu=153.1s steal=0.000 verified=True
+python-A etl w4 block7 wall=26.24s cpu=97.0s steal=0.000 verified=True
+go etl w4 block7 wall=27.52s cpu=97.2s steal=0.000 verified=True
+julia etl w4 block7 wall=85.75s cpu=231.6s steal=0.000 verified=True
+rust etl w4 block7 wall=15.87s cpu=57.2s steal=0.000 verified=True
+python-B etl w4 block7 wall=25.80s cpu=96.1s steal=0.000 verified=True
+java etl w4 block7 wall=21.25s cpu=77.5s steal=0.000 verified=True
+dotnet etl w4 block7 wall=18.90s cpu=63.0s steal=0.000 verified=True
+dotnet etl w4 block8 wall=19.18s cpu=63.4s steal=0.000 verified=True
+python-native etl w4 block8 wall=46.10s cpu=152.6s steal=0.000 verified=True
+python-B etl w4 block8 wall=25.89s cpu=96.2s steal=0.000 verified=True
+julia etl w4 block8 wall=86.08s cpu=232.6s steal=0.000 verified=True
+rust etl w4 block8 wall=16.42s cpu=59.9s steal=0.000 verified=True
+python-A etl w4 block8 wall=25.58s cpu=96.8s steal=0.000 verified=True
+java etl w4 block8 wall=22.01s cpu=79.1s steal=0.000 verified=True
+go etl w4 block8 wall=27.47s cpu=97.9s steal=0.000 verified=True
+dotnet etl w4 block9 wall=19.47s cpu=65.2s steal=0.000 verified=True
+go etl w4 block9 wall=27.26s cpu=97.5s steal=0.000 verified=True
+python-native etl w4 block9 wall=47.83s cpu=155.2s steal=0.000 verified=True
+julia etl w4 block9 wall=85.42s cpu=229.1s steal=0.000 verified=True
+java etl w4 block9 wall=21.40s cpu=76.2s steal=0.000 verified=True
+python-A etl w4 block9 wall=25.91s cpu=95.8s steal=0.000 verified=True
+python-B etl w4 block9 wall=25.27s cpu=95.8s steal=0.000 verified=True
+rust etl w4 block9 wall=16.09s cpu=58.0s steal=0.000 verified=True
+rust etl w8 block0 wall=11.60s cpu=63.5s steal=0.000 verified=True
+julia etl w8 block0 wall=69.96s cpu=258.4s steal=0.000 verified=True
+java etl w8 block0 wall=16.40s cpu=82.5s steal=0.000 verified=True
+dotnet etl w8 block0 wall=15.14s cpu=75.0s steal=0.000 verified=True
+python-B etl w8 block0 wall=18.77s cpu=101.9s steal=0.000 verified=True
+python-A etl w8 block0 wall=19.21s cpu=101.5s steal=0.000 verified=True
+go etl w8 block0 wall=19.83s cpu=100.4s steal=0.000 verified=True
+python-native etl w8 block0 wall=35.91s cpu=157.7s steal=0.000 verified=True
+dotnet etl w8 block1 wall=14.41s cpu=73.0s steal=0.000 verified=True
+go etl w8 block1 wall=19.10s cpu=101.8s steal=0.000 verified=True
+python-A etl w8 block1 wall=17.65s cpu=102.1s steal=0.000 verified=True
+rust etl w8 block1 wall=11.04s cpu=59.2s steal=0.000 verified=True
+java etl w8 block1 wall=15.96s cpu=83.2s steal=0.000 verified=True
+julia etl w8 block1 wall=72.69s cpu=267.2s steal=0.000 verified=True
+python-B etl w8 block1 wall=17.70s cpu=100.6s steal=0.000 verified=True
+python-native etl w8 block1 wall=36.90s cpu=156.8s steal=0.000 verified=True
+rust etl w8 block2 wall=11.26s cpu=60.0s steal=0.000 verified=True
+go etl w8 block2 wall=19.24s cpu=101.1s steal=0.000 verified=True
+julia etl w8 block2 wall=75.61s cpu=271.2s steal=0.000 verified=True
+python-B etl w8 block2 wall=18.23s cpu=103.8s steal=0.000 verified=True
+python-native etl w8 block2 wall=34.71s cpu=158.3s steal=0.000 verified=True
+python-A etl w8 block2 wall=18.97s cpu=101.6s steal=0.000 verified=True
+dotnet etl w8 block2 wall=14.26s cpu=71.9s steal=0.000 verified=True
+java etl w8 block2 wall=16.49s cpu=86.7s steal=0.000 verified=True
+dotnet etl w8 block3 wall=15.46s cpu=76.7s steal=0.000 verified=True
+python-A etl w8 block3 wall=19.10s cpu=103.0s steal=0.000 verified=True
+julia etl w8 block3 wall=77.30s cpu=275.9s steal=0.000 verified=True
+python-native etl w8 block3 wall=37.32s cpu=162.2s steal=0.000 verified=True
+rust etl w8 block3 wall=11.34s cpu=60.6s steal=0.000 verified=True
+go etl w8 block3 wall=18.77s cpu=99.9s steal=0.000 verified=True
+java etl w8 block3 wall=15.39s cpu=84.8s steal=0.000 verified=True
+python-B etl w8 block3 wall=18.78s cpu=102.2s steal=0.000 verified=True
+python-B etl w8 block4 wall=17.75s cpu=101.8s steal=0.000 verified=True
+julia etl w8 block4 wall=71.98s cpu=263.5s steal=0.000 verified=True
+python-native etl w8 block4 wall=36.83s cpu=159.8s steal=0.000 verified=True
+rust etl w8 block4 wall=11.11s cpu=59.2s steal=0.000 verified=True
+python-A etl w8 block4 wall=17.07s cpu=99.0s steal=0.000 verified=True
+java etl w8 block4 wall=14.95s cpu=83.6s steal=0.000 verified=True
+go etl w8 block4 wall=19.83s cpu=99.7s steal=0.000 verified=True
+dotnet etl w8 block4 wall=12.86s cpu=72.7s steal=0.000 verified=True
+rust etl w8 block5 wall=11.19s cpu=59.6s steal=0.000 verified=True
+go etl w8 block5 wall=18.87s cpu=100.3s steal=0.000 verified=True
+java etl w8 block5 wall=15.71s cpu=83.8s steal=0.000 verified=True
+python-A etl w8 block5 wall=19.40s cpu=102.9s steal=0.000 verified=True
+julia etl w8 block5 wall=75.26s cpu=266.6s steal=0.000 verified=True
+python-B etl w8 block5 wall=18.83s cpu=102.4s steal=0.000 verified=True
+python-native etl w8 block5 wall=35.86s cpu=156.8s steal=0.000 verified=True
+dotnet etl w8 block5 wall=14.46s cpu=72.4s steal=0.000 verified=True
+rust etl w8 block6 wall=11.69s cpu=60.4s steal=0.000 verified=True
+java etl w8 block6 wall=15.11s cpu=84.1s steal=0.000 verified=True
+python-B etl w8 block6 wall=17.48s cpu=100.9s steal=0.000 verified=True
+dotnet etl w8 block6 wall=12.82s cpu=71.4s steal=0.000 verified=True
+python-native etl w8 block6 wall=36.60s cpu=158.0s steal=0.000 verified=True
+python-A etl w8 block6 wall=17.79s cpu=101.3s steal=0.000 verified=True
+go etl w8 block6 wall=19.53s cpu=102.1s steal=0.000 verified=True
+julia etl w8 block6 wall=74.84s cpu=263.8s steal=0.000 verified=True
+dotnet etl w8 block7 wall=12.90s cpu=72.6s steal=0.000 verified=True
+go etl w8 block7 wall=19.14s cpu=100.7s steal=0.000 verified=True
+python-A etl w8 block7 wall=17.75s cpu=101.6s steal=0.000 verified=True
+python-B etl w8 block7 wall=19.15s cpu=101.0s steal=0.000 verified=True
+java etl w8 block7 wall=15.36s cpu=85.5s steal=0.000 verified=True
+rust etl w8 block7 wall=10.90s cpu=58.4s steal=0.000 verified=True
+python-native etl w8 block7 wall=34.39s cpu=155.6s steal=0.000 verified=True
+julia etl w8 block7 wall=73.35s cpu=259.5s steal=0.000 verified=True
+rust etl w8 block8 wall=12.09s cpu=61.8s steal=0.000 verified=True
+go etl w8 block8 wall=20.22s cpu=101.5s steal=0.000 verified=True
+julia etl w8 block8 wall=74.73s cpu=265.4s steal=0.000 verified=True
+python-A etl w8 block8 wall=19.38s cpu=103.9s steal=0.000 verified=True
+dotnet etl w8 block8 wall=12.99s cpu=72.5s steal=0.000 verified=True
+python-native etl w8 block8 wall=34.66s cpu=157.9s steal=0.000 verified=True
+java etl w8 block8 wall=15.17s cpu=84.5s steal=0.000 verified=True
+python-B etl w8 block8 wall=19.46s cpu=103.9s steal=0.000 verified=True
+python-B etl w8 block9 wall=17.99s cpu=102.2s steal=0.000 verified=True
+dotnet etl w8 block9 wall=13.08s cpu=72.9s steal=0.000 verified=True
+go etl w8 block9 wall=19.45s cpu=102.4s steal=0.000 verified=True
+python-native etl w8 block9 wall=36.77s cpu=160.4s steal=0.000 verified=True
+java etl w8 block9 wall=15.85s cpu=84.9s steal=0.000 verified=True
+rust etl w8 block9 wall=11.67s cpu=62.2s steal=0.000 verified=True
+python-A etl w8 block9 wall=17.53s cpu=103.5s steal=0.000 verified=True
+julia etl w8 block9 wall=74.95s cpu=270.7s steal=0.000 verified=True
+dotnet ds w1 block0 wall=0.78s cpu=0.8s steal=0.000 verified=True
+java ds w1 block0 wall=3.62s cpu=3.6s steal=0.000 verified=True
+go ds w1 block0 wall=0.42s cpu=0.4s steal=0.000 verified=True
+julia ds w1 block0 wall=19.33s cpu=19.3s steal=0.000 verified=True
+rust ds w1 block0 wall=0.26s cpu=0.3s steal=0.000 verified=True
+python-native ds w1 block0 wall=7.42s cpu=7.4s steal=0.000 verified=True
+python-A ds w1 block0 wall=1.57s cpu=1.3s steal=0.000 verified=True
+python-B ds w1 block0 wall=1.19s cpu=1.2s steal=0.001 verified=True
+rust ds w1 block1 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-B ds w1 block1 wall=1.20s cpu=1.2s steal=0.000 verified=True
+julia ds w1 block1 wall=19.23s cpu=19.2s steal=0.000 verified=True
+go ds w1 block1 wall=0.38s cpu=0.4s steal=0.000 verified=True
+python-native ds w1 block1 wall=7.19s cpu=7.2s steal=0.000 verified=True
+dotnet ds w1 block1 wall=0.68s cpu=0.7s steal=0.000 verified=True
+java ds w1 block1 wall=3.49s cpu=3.5s steal=0.000 verified=True
+python-A ds w1 block1 wall=1.15s cpu=1.2s steal=0.000 verified=True
+dotnet ds w1 block2 wall=0.71s cpu=0.7s steal=0.000 verified=True
+python-native ds w1 block2 wall=7.33s cpu=7.3s steal=0.000 verified=True
+python-A ds w1 block2 wall=1.22s cpu=1.2s steal=0.000 verified=True
+python-B ds w1 block2 wall=1.18s cpu=1.2s steal=0.000 verified=True
+go ds w1 block2 wall=0.37s cpu=0.4s steal=0.000 verified=True
+julia ds w1 block2 wall=19.19s cpu=19.2s steal=0.000 verified=True
+rust ds w1 block2 wall=0.22s cpu=0.2s steal=0.000 verified=True
+java ds w1 block2 wall=3.38s cpu=3.4s steal=0.000 verified=True
+rust ds w1 block3 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native ds w1 block3 wall=7.29s cpu=7.3s steal=0.000 verified=True
+java ds w1 block3 wall=3.26s cpu=3.3s steal=0.000 verified=True
+julia ds w1 block3 wall=19.36s cpu=19.4s steal=0.000 verified=True
+python-B ds w1 block3 wall=1.28s cpu=1.3s steal=0.001 verified=True
+go ds w1 block3 wall=0.39s cpu=0.4s steal=0.000 verified=True
+dotnet ds w1 block3 wall=0.68s cpu=0.7s steal=0.000 verified=True
+python-A ds w1 block3 wall=1.17s cpu=1.2s steal=0.000 verified=True
+julia ds w1 block4 wall=19.15s cpu=19.2s steal=0.000 verified=True
+java ds w1 block4 wall=3.35s cpu=3.3s steal=0.000 verified=True
+python-native ds w1 block4 wall=7.20s cpu=7.2s steal=0.000 verified=True
+go ds w1 block4 wall=0.39s cpu=0.4s steal=0.000 verified=True
+dotnet ds w1 block4 wall=0.69s cpu=0.7s steal=0.000 verified=True
+rust ds w1 block4 wall=0.25s cpu=0.3s steal=0.000 verified=True
+python-B ds w1 block4 wall=1.18s cpu=1.2s steal=0.000 verified=True
+python-A ds w1 block4 wall=1.18s cpu=1.2s steal=0.000 verified=True
+go ds w1 block5 wall=0.38s cpu=0.4s steal=0.000 verified=True
+dotnet ds w1 block5 wall=0.71s cpu=0.7s steal=0.000 verified=True
+julia ds w1 block5 wall=19.25s cpu=19.2s steal=0.000 verified=True
+python-native ds w1 block5 wall=7.26s cpu=7.3s steal=0.000 verified=True
+python-B ds w1 block5 wall=1.18s cpu=1.2s steal=0.000 verified=True
+java ds w1 block5 wall=3.60s cpu=3.6s steal=0.000 verified=True
+python-A ds w1 block5 wall=1.15s cpu=1.1s steal=0.000 verified=True
+rust ds w1 block5 wall=0.20s cpu=0.2s steal=0.000 verified=True
+rust ds w1 block6 wall=0.20s cpu=0.2s steal=0.000 verified=True
+go ds w1 block6 wall=0.38s cpu=0.4s steal=0.000 verified=True
+python-A ds w1 block6 wall=1.17s cpu=1.2s steal=0.000 verified=True
+java ds w1 block6 wall=3.49s cpu=3.5s steal=0.000 verified=True
+python-native ds w1 block6 wall=7.19s cpu=7.2s steal=0.000 verified=True
+python-B ds w1 block6 wall=1.19s cpu=1.2s steal=0.000 verified=True
+dotnet ds w1 block6 wall=0.68s cpu=0.7s steal=0.000 verified=True
+julia ds w1 block6 wall=19.34s cpu=19.3s steal=0.000 verified=True
+julia ds w1 block7 wall=19.51s cpu=19.5s steal=0.000 verified=True
+rust ds w1 block7 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native ds w1 block7 wall=7.39s cpu=7.4s steal=0.000 verified=True
+go ds w1 block7 wall=0.38s cpu=0.4s steal=0.000 verified=True
+java ds w1 block7 wall=3.53s cpu=3.5s steal=0.000 verified=True
+python-A ds w1 block7 wall=1.19s cpu=1.2s steal=0.000 verified=True
+dotnet ds w1 block7 wall=0.68s cpu=0.7s steal=0.000 verified=True
+python-B ds w1 block7 wall=1.20s cpu=1.2s steal=0.000 verified=True
+python-B ds w1 block8 wall=1.17s cpu=1.2s steal=0.001 verified=True
+java ds w1 block8 wall=3.43s cpu=3.4s steal=0.000 verified=True
+julia ds w1 block8 wall=19.62s cpu=19.6s steal=0.000 verified=True
+python-A ds w1 block8 wall=1.21s cpu=1.2s steal=0.000 verified=True
+go ds w1 block8 wall=0.39s cpu=0.4s steal=0.000 verified=True
+dotnet ds w1 block8 wall=0.69s cpu=0.7s steal=0.000 verified=True
+python-native ds w1 block8 wall=7.22s cpu=7.2s steal=0.000 verified=True
+rust ds w1 block8 wall=0.21s cpu=0.2s steal=0.000 verified=True
+go ds w1 block9 wall=0.39s cpu=0.4s steal=0.000 verified=True
+python-A ds w1 block9 wall=1.16s cpu=1.2s steal=0.000 verified=True
+java ds w1 block9 wall=3.31s cpu=3.3s steal=0.000 verified=True
+dotnet ds w1 block9 wall=0.70s cpu=0.7s steal=0.000 verified=True
+python-native ds w1 block9 wall=7.23s cpu=7.2s steal=0.000 verified=True
+rust ds w1 block9 wall=0.22s cpu=0.2s steal=0.000 verified=True
+julia ds w1 block9 wall=19.21s cpu=19.2s steal=0.000 verified=True
+python-B ds w1 block9 wall=1.21s cpu=1.2s steal=0.001 verified=True
+go ds w2 block0 wall=0.34s cpu=0.4s steal=0.000 verified=True
+dotnet ds w2 block0 wall=0.73s cpu=0.8s steal=0.000 verified=True
+java ds w2 block0 wall=1.97s cpu=3.6s steal=0.000 verified=True
+python-native ds w2 block0 wall=7.23s cpu=7.4s steal=0.000 verified=True
+python-A ds w2 block0 wall=1.27s cpu=1.7s steal=0.001 verified=True
+julia ds w2 block0 wall=18.65s cpu=19.6s steal=0.000 verified=True
+python-B ds w2 block0 wall=1.28s cpu=1.7s steal=0.000 verified=True
+rust ds w2 block0 wall=0.25s cpu=0.2s steal=0.000 verified=True
+python-B ds w2 block1 wall=1.20s cpu=1.6s steal=0.001 verified=True
+go ds w2 block1 wall=0.35s cpu=0.4s steal=0.000 verified=True
+rust ds w2 block1 wall=0.24s cpu=0.2s steal=0.000 verified=True
+python-A ds w2 block1 wall=1.33s cpu=1.8s steal=0.000 verified=True
+python-native ds w2 block1 wall=7.12s cpu=7.3s steal=0.000 verified=True
+dotnet ds w2 block1 wall=0.72s cpu=0.8s steal=0.000 verified=True
+julia ds w2 block1 wall=18.82s cpu=19.7s steal=0.000 verified=True
+java ds w2 block1 wall=1.84s cpu=3.4s steal=0.001 verified=True
+python-A ds w2 block2 wall=1.20s cpu=1.6s steal=0.000 verified=True
+python-native ds w2 block2 wall=7.49s cpu=7.6s steal=0.000 verified=True
+dotnet ds w2 block2 wall=0.71s cpu=0.7s steal=0.002 verified=True
+go ds w2 block2 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-B ds w2 block2 wall=1.24s cpu=1.7s steal=0.000 verified=True
+java ds w2 block2 wall=1.98s cpu=3.7s steal=0.000 verified=True
+rust ds w2 block2 wall=0.26s cpu=0.3s steal=0.000 verified=True
+julia ds w2 block2 wall=19.18s cpu=20.1s steal=0.000 verified=True
+go ds w2 block3 wall=0.35s cpu=0.4s steal=0.000 verified=True
+rust ds w2 block3 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-A ds w2 block3 wall=1.25s cpu=1.7s steal=0.000 verified=True
+python-B ds w2 block3 wall=1.29s cpu=1.7s steal=0.000 verified=True
+python-native ds w2 block3 wall=7.32s cpu=7.5s steal=0.000 verified=True
+julia ds w2 block3 wall=18.95s cpu=19.9s steal=0.000 verified=True
+dotnet ds w2 block3 wall=0.73s cpu=0.8s steal=0.000 verified=True
+java ds w2 block3 wall=1.87s cpu=3.4s steal=0.000 verified=True
+python-B ds w2 block4 wall=1.41s cpu=1.9s steal=0.000 verified=True
+dotnet ds w2 block4 wall=0.73s cpu=0.8s steal=0.000 verified=True
+python-native ds w2 block4 wall=7.36s cpu=7.5s steal=0.000 verified=True
+java ds w2 block4 wall=1.94s cpu=3.5s steal=0.000 verified=True
+python-A ds w2 block4 wall=1.34s cpu=1.8s steal=0.000 verified=True
+rust ds w2 block4 wall=0.21s cpu=0.2s steal=0.000 verified=True
+go ds w2 block4 wall=0.36s cpu=0.4s steal=0.000 verified=True
+julia ds w2 block4 wall=18.98s cpu=19.9s steal=0.000 verified=True
+rust ds w2 block5 wall=0.20s cpu=0.2s steal=0.000 verified=True
+dotnet ds w2 block5 wall=0.73s cpu=0.8s steal=0.000 verified=True
+java ds w2 block5 wall=1.85s cpu=3.3s steal=0.000 verified=True
+python-B ds w2 block5 wall=1.39s cpu=1.9s steal=0.000 verified=True
+python-native ds w2 block5 wall=7.18s cpu=7.3s steal=0.000 verified=True
+python-A ds w2 block5 wall=1.29s cpu=1.7s steal=0.000 verified=True
+julia ds w2 block5 wall=19.02s cpu=20.0s steal=0.000 verified=True
+go ds w2 block5 wall=0.35s cpu=0.4s steal=0.000 verified=True
+python-native ds w2 block6 wall=7.20s cpu=7.3s steal=0.000 verified=True
+dotnet ds w2 block6 wall=0.70s cpu=0.7s steal=0.000 verified=True
+python-A ds w2 block6 wall=1.32s cpu=1.7s steal=0.000 verified=True
+go ds w2 block6 wall=0.35s cpu=0.4s steal=0.000 verified=True
+python-B ds w2 block6 wall=1.22s cpu=1.6s steal=0.000 verified=True
+rust ds w2 block6 wall=0.22s cpu=0.2s steal=0.000 verified=True
+java ds w2 block6 wall=1.76s cpu=3.2s steal=0.000 verified=True
+julia ds w2 block6 wall=18.80s cpu=19.7s steal=0.000 verified=True
+go ds w2 block7 wall=0.34s cpu=0.4s steal=0.000 verified=True
+dotnet ds w2 block7 wall=0.71s cpu=0.7s steal=0.000 verified=True
+rust ds w2 block7 wall=0.23s cpu=0.2s steal=0.000 verified=True
+python-B ds w2 block7 wall=1.20s cpu=1.6s steal=0.000 verified=True
+python-native ds w2 block7 wall=7.14s cpu=7.3s steal=0.000 verified=True
+java ds w2 block7 wall=1.86s cpu=3.4s steal=0.001 verified=True
+python-A ds w2 block7 wall=1.21s cpu=1.6s steal=0.000 verified=True
+julia ds w2 block7 wall=18.95s cpu=19.9s steal=0.000 verified=True
+python-B ds w2 block8 wall=1.42s cpu=1.9s steal=0.000 verified=True
+python-native ds w2 block8 wall=7.35s cpu=7.5s steal=0.000 verified=True
+dotnet ds w2 block8 wall=0.70s cpu=0.7s steal=0.000 verified=True
+go ds w2 block8 wall=0.35s cpu=0.4s steal=0.000 verified=True
+rust ds w2 block8 wall=0.21s cpu=0.2s steal=0.000 verified=True
+java ds w2 block8 wall=1.91s cpu=3.5s steal=0.000 verified=True
+python-A ds w2 block8 wall=1.27s cpu=1.7s steal=0.000 verified=True
+julia ds w2 block8 wall=19.02s cpu=20.0s steal=0.000 verified=True
+python-A ds w2 block9 wall=1.22s cpu=1.6s steal=0.000 verified=True
+python-B ds w2 block9 wall=1.21s cpu=1.6s steal=0.000 verified=True
+julia ds w2 block9 wall=18.97s cpu=19.9s steal=0.000 verified=True
+python-native ds w2 block9 wall=7.13s cpu=7.3s steal=0.000 verified=True
+go ds w2 block9 wall=0.34s cpu=0.4s steal=0.000 verified=True
+rust ds w2 block9 wall=0.25s cpu=0.2s steal=0.000 verified=True
+dotnet ds w2 block9 wall=0.72s cpu=0.8s steal=0.000 verified=True
+java ds w2 block9 wall=1.77s cpu=3.3s steal=0.000 verified=True
+dotnet ds w4 block0 wall=0.73s cpu=0.8s steal=0.000 verified=True
+java ds w4 block0 wall=1.71s cpu=4.1s steal=0.000 verified=True
+rust ds w4 block0 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-A ds w4 block0 wall=1.38s cpu=2.8s steal=0.000 verified=True
+go ds w4 block0 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w4 block0 wall=1.39s cpu=2.9s steal=0.000 verified=True
+julia ds w4 block0 wall=18.89s cpu=21.1s steal=0.000 verified=True
+python-native ds w4 block0 wall=7.22s cpu=7.6s steal=0.000 verified=True
+julia ds w4 block1 wall=18.53s cpu=20.6s steal=0.000 verified=True
+dotnet ds w4 block1 wall=0.69s cpu=0.8s steal=0.000 verified=True
+java ds w4 block1 wall=1.68s cpu=4.1s steal=0.000 verified=True
+go ds w4 block1 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w4 block1 wall=1.33s cpu=2.8s steal=0.000 verified=True
+rust ds w4 block1 wall=0.21s cpu=0.2s steal=0.000 verified=True
+python-native ds w4 block1 wall=7.10s cpu=7.5s steal=0.000 verified=True
+python-A ds w4 block1 wall=1.34s cpu=2.8s steal=0.001 verified=True
+rust ds w4 block2 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-B ds w4 block2 wall=1.29s cpu=2.6s steal=0.000 verified=True
+java ds w4 block2 wall=1.68s cpu=4.1s steal=0.000 verified=True
+dotnet ds w4 block2 wall=0.68s cpu=0.7s steal=0.000 verified=True
+go ds w4 block2 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-A ds w4 block2 wall=1.40s cpu=2.8s steal=0.001 verified=True
+julia ds w4 block2 wall=18.46s cpu=20.6s steal=0.000 verified=True
+python-native ds w4 block2 wall=7.18s cpu=7.6s steal=0.000 verified=True
+java ds w4 block3 wall=1.74s cpu=4.1s steal=0.000 verified=True
+julia ds w4 block3 wall=18.54s cpu=20.7s steal=0.000 verified=True
+python-A ds w4 block3 wall=1.29s cpu=2.6s steal=0.000 verified=True
+go ds w4 block3 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-native ds w4 block3 wall=7.25s cpu=7.6s steal=0.000 verified=True
+rust ds w4 block3 wall=0.20s cpu=0.2s steal=0.000 verified=True
+python-B ds w4 block3 wall=1.32s cpu=2.7s steal=0.000 verified=True
+dotnet ds w4 block3 wall=0.69s cpu=0.8s steal=0.000 verified=True
+python-B ds w4 block4 wall=1.28s cpu=2.6s steal=0.001 verified=True
+python-native ds w4 block4 wall=7.19s cpu=7.6s steal=0.000 verified=True
+dotnet ds w4 block4 wall=0.70s cpu=0.8s steal=0.000 verified=True
+python-A ds w4 block4 wall=1.27s cpu=2.5s steal=0.001 verified=True
+rust ds w4 block4 wall=0.21s cpu=0.2s steal=0.000 verified=True
+julia ds w4 block4 wall=18.63s cpu=20.8s steal=0.000 verified=True
+java ds w4 block4 wall=1.80s cpu=4.2s steal=0.001 verified=True
+go ds w4 block4 wall=0.32s cpu=0.4s steal=0.000 verified=True
+julia ds w4 block5 wall=18.66s cpu=20.8s steal=0.000 verified=True
+java ds w4 block5 wall=1.72s cpu=4.0s steal=0.000 verified=True
+rust ds w4 block5 wall=0.20s cpu=0.2s steal=0.000 verified=True
+go ds w4 block5 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-A ds w4 block5 wall=1.32s cpu=2.7s steal=0.000 verified=True
+dotnet ds w4 block5 wall=0.71s cpu=0.8s steal=0.000 verified=True
+python-B ds w4 block5 wall=1.34s cpu=2.7s steal=0.000 verified=True
+python-native ds w4 block5 wall=7.23s cpu=7.6s steal=0.000 verified=True
+python-A ds w4 block6 wall=1.35s cpu=2.7s steal=0.000 verified=True
+rust ds w4 block6 wall=0.21s cpu=0.2s steal=0.000 verified=True
+julia ds w4 block6 wall=18.73s cpu=20.9s steal=0.000 verified=True
+python-native ds w4 block6 wall=7.13s cpu=7.5s steal=0.000 verified=True
+java ds w4 block6 wall=1.75s cpu=4.0s steal=0.000 verified=True
+go ds w4 block6 wall=0.33s cpu=0.4s steal=0.000 verified=True
+dotnet ds w4 block6 wall=0.71s cpu=0.8s steal=0.000 verified=True
+python-B ds w4 block6 wall=1.33s cpu=2.7s steal=0.000 verified=True
+dotnet ds w4 block7 wall=0.71s cpu=0.8s steal=0.000 verified=True
+python-A ds w4 block7 wall=1.33s cpu=2.7s steal=0.000 verified=True
+java ds w4 block7 wall=1.72s cpu=4.2s steal=0.000 verified=True
+go ds w4 block7 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w4 block7 wall=1.30s cpu=2.6s steal=0.000 verified=True
+python-native ds w4 block7 wall=7.28s cpu=7.7s steal=0.000 verified=True
+rust ds w4 block7 wall=0.21s cpu=0.2s steal=0.000 verified=True
+julia ds w4 block7 wall=18.70s cpu=20.9s steal=0.000 verified=True
+julia ds w4 block8 wall=18.63s cpu=20.7s steal=0.000 verified=True
+python-A ds w4 block8 wall=1.29s cpu=2.5s steal=0.000 verified=True
+dotnet ds w4 block8 wall=0.73s cpu=0.8s steal=0.000 verified=True
+python-B ds w4 block8 wall=1.34s cpu=2.7s steal=0.000 verified=True
+rust ds w4 block8 wall=0.19s cpu=0.2s steal=0.000 verified=True
+go ds w4 block8 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-native ds w4 block8 wall=7.26s cpu=7.7s steal=0.000 verified=True
+java ds w4 block8 wall=1.86s cpu=4.2s steal=0.000 verified=True
+julia ds w4 block9 wall=18.53s cpu=20.7s steal=0.000 verified=True
+dotnet ds w4 block9 wall=0.67s cpu=0.7s steal=0.000 verified=True
+java ds w4 block9 wall=1.69s cpu=4.1s steal=0.000 verified=True
+python-B ds w4 block9 wall=1.32s cpu=2.7s steal=0.000 verified=True
+rust ds w4 block9 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native ds w4 block9 wall=7.18s cpu=7.5s steal=0.000 verified=True
+go ds w4 block9 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-A ds w4 block9 wall=1.30s cpu=2.6s steal=0.001 verified=True
+python-native ds w8 block0 wall=7.28s cpu=8.1s steal=0.000 verified=True
+java ds w8 block0 wall=1.74s cpu=4.2s steal=0.000 verified=True
+python-A ds w8 block0 wall=1.35s cpu=4.5s steal=0.001 verified=True
+rust ds w8 block0 wall=0.19s cpu=0.2s steal=0.000 verified=True
+julia ds w8 block0 wall=18.89s cpu=23.2s steal=0.000 verified=True
+go ds w8 block0 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block0 wall=1.41s cpu=4.9s steal=0.000 verified=True
+dotnet ds w8 block0 wall=0.67s cpu=0.7s steal=0.000 verified=True
+julia ds w8 block1 wall=19.56s cpu=23.7s steal=0.000 verified=True
+python-A ds w8 block1 wall=1.41s cpu=4.4s steal=0.000 verified=True
+rust ds w8 block1 wall=0.25s cpu=0.3s steal=0.000 verified=True
+python-native ds w8 block1 wall=7.29s cpu=8.2s steal=0.000 verified=True
+go ds w8 block1 wall=0.34s cpu=0.4s steal=0.000 verified=True
+java ds w8 block1 wall=1.74s cpu=4.1s steal=0.000 verified=True
+dotnet ds w8 block1 wall=0.69s cpu=0.8s steal=0.000 verified=True
+python-B ds w8 block1 wall=1.43s cpu=4.8s steal=0.000 verified=True
+python-A ds w8 block2 wall=1.60s cpu=5.7s steal=0.000 verified=True
+go ds w8 block2 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block2 wall=1.48s cpu=5.2s steal=0.000 verified=True
+julia ds w8 block2 wall=18.77s cpu=23.3s steal=0.000 verified=True
+java ds w8 block2 wall=2.18s cpu=5.3s steal=0.000 verified=True
+python-native ds w8 block2 wall=7.21s cpu=8.0s steal=0.000 verified=True
+dotnet ds w8 block2 wall=0.68s cpu=0.7s steal=0.000 verified=True
+rust ds w8 block2 wall=0.27s cpu=0.3s steal=0.000 verified=True
+rust ds w8 block3 wall=0.24s cpu=0.2s steal=0.000 verified=True
+go ds w8 block3 wall=0.32s cpu=0.4s steal=0.000 verified=True
+julia ds w8 block3 wall=18.56s cpu=22.7s steal=0.000 verified=True
+python-A ds w8 block3 wall=1.42s cpu=4.8s steal=0.001 verified=True
+java ds w8 block3 wall=1.75s cpu=4.2s steal=0.000 verified=True
+python-B ds w8 block3 wall=1.36s cpu=4.3s steal=0.000 verified=True
+dotnet ds w8 block3 wall=0.72s cpu=0.9s steal=0.000 verified=True
+python-native ds w8 block3 wall=7.12s cpu=7.9s steal=0.000 verified=True
+rust ds w8 block4 wall=0.23s cpu=0.2s steal=0.000 verified=True
+dotnet ds w8 block4 wall=0.70s cpu=0.8s steal=0.000 verified=True
+julia ds w8 block4 wall=18.82s cpu=23.1s steal=0.000 verified=True
+python-native ds w8 block4 wall=7.15s cpu=7.9s steal=0.000 verified=True
+java ds w8 block4 wall=1.78s cpu=4.4s steal=0.000 verified=True
+python-A ds w8 block4 wall=1.47s cpu=5.2s steal=0.000 verified=True
+go ds w8 block4 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block4 wall=1.45s cpu=4.7s steal=0.000 verified=True
+go ds w8 block5 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block5 wall=1.46s cpu=4.7s steal=0.000 verified=True
+julia ds w8 block5 wall=18.62s cpu=22.9s steal=0.000 verified=True
+dotnet ds w8 block5 wall=0.70s cpu=0.8s steal=0.000 verified=True
+java ds w8 block5 wall=1.75s cpu=4.2s steal=0.000 verified=True
+python-native ds w8 block5 wall=7.09s cpu=8.0s steal=0.000 verified=True
+python-A ds w8 block5 wall=1.31s cpu=4.4s steal=0.000 verified=True
+rust ds w8 block5 wall=0.25s cpu=0.2s steal=0.000 verified=True
+dotnet ds w8 block6 wall=0.68s cpu=0.8s steal=0.000 verified=True
+rust ds w8 block6 wall=0.24s cpu=0.2s steal=0.005 verified=True
+python-A ds w8 block6 wall=1.54s cpu=5.5s steal=0.000 verified=True
+python-native ds w8 block6 wall=7.25s cpu=8.1s steal=0.000 verified=True
+python-B ds w8 block6 wall=1.29s cpu=4.4s steal=0.000 verified=True
+java ds w8 block6 wall=1.70s cpu=4.3s steal=0.000 verified=True
+go ds w8 block6 wall=0.32s cpu=0.4s steal=0.000 verified=True
+julia ds w8 block6 wall=18.63s cpu=23.7s steal=0.000 verified=True
+java ds w8 block7 wall=2.23s cpu=5.1s steal=0.000 verified=True
+dotnet ds w8 block7 wall=0.68s cpu=0.8s steal=0.002 verified=True
+python-native ds w8 block7 wall=7.11s cpu=8.0s steal=0.000 verified=True
+go ds w8 block7 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-A ds w8 block7 wall=1.27s cpu=4.3s steal=0.000 verified=True
+python-B ds w8 block7 wall=1.30s cpu=4.6s steal=0.000 verified=True
+julia ds w8 block7 wall=18.24s cpu=23.2s steal=0.000 verified=True
+rust ds w8 block7 wall=0.21s cpu=0.2s steal=0.000 verified=True
+julia ds w8 block8 wall=18.54s cpu=23.5s steal=0.000 verified=True
+python-native ds w8 block8 wall=7.19s cpu=8.1s steal=0.000 verified=True
+python-A ds w8 block8 wall=1.31s cpu=4.6s steal=0.000 verified=True
+rust ds w8 block8 wall=0.21s cpu=0.2s steal=0.000 verified=True
+java ds w8 block8 wall=1.64s cpu=4.3s steal=0.000 verified=True
+go ds w8 block8 wall=0.33s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block8 wall=1.29s cpu=4.0s steal=0.000 verified=True
+dotnet ds w8 block8 wall=0.67s cpu=0.7s steal=0.000 verified=True
+rust ds w8 block9 wall=0.23s cpu=0.2s steal=0.000 verified=True
+go ds w8 block9 wall=0.37s cpu=0.4s steal=0.000 verified=True
+java ds w8 block9 wall=1.62s cpu=3.7s steal=0.000 verified=True
+python-native ds w8 block9 wall=7.11s cpu=7.8s steal=0.000 verified=True
+python-A ds w8 block9 wall=1.33s cpu=4.0s steal=0.000 verified=True
+python-B ds w8 block9 wall=1.37s cpu=4.3s steal=0.000 verified=True
+dotnet ds w8 block9 wall=0.69s cpu=0.8s steal=0.000 verified=True
+julia ds w8 block9 wall=18.49s cpu=23.2s steal=0.000 verified=True
+| cell | n | first run s | steady median s (IQR) | CPU s | peak RSS sum MB (sampled) | max steal | valid |
+|---|---|---|---|---|---|---|---|
+| dotnet|ds|w1 | 10 | 0.78 | 0.69 (0.68-0.70) | 0.7 | 223 | 0.000 | yes |
+| dotnet|ds|w2 | 10 | 0.73 | 0.72 (0.70-0.73) | 0.8 | 217 | 0.002 | yes |
+| dotnet|ds|w4 | 10 | 0.73 | 0.70 (0.68-0.71) | 0.8 | 214 | 0.000 | yes |
+| dotnet|ds|w8 | 10 | 0.67 | 0.69 (0.68-0.70) | 0.8 | 220 | 0.002 | yes |
+| dotnet|etl|w1 | 10 | 61.59 | 61.43 (60.64-62.90) | 61.0 | 1647 | 0.000 | yes |
+| dotnet|etl|w2 | 10 | 34.62 | 33.80 (33.42-33.91) | 60.0 | 2766 | 0.000 | yes |
+| dotnet|etl|w4 | 10 | 19.52 | 19.28 (19.04-19.38) | 64.4 | 4726 | 0.000 | yes |
+| dotnet|etl|w8 | 10 | 15.14 | 13.08 (12.88-14.43) | 72.6 | 8763 | 0.000 | yes |
+| dotnet|version|w1 | 10 | 0.07 | 0.06 (0.06-0.06) | 0.1 | 0 | 0.000 | yes |
+| dotnet|version|w2 | 10 | 0.06 | 0.06 (0.06-0.07) | 0.1 | 0 | 0.000 | yes |
+| dotnet|version|w4 | 10 | 0.06 | 0.07 (0.06-0.08) | 0.1 | 0 | 0.000 | yes |
+| dotnet|version|w8 | 10 | 0.06 | 0.06 (0.06-0.07) | 0.1 | 0 | 0.000 | yes |
+| go|ds|w1 | 10 | 0.42 | 0.38 (0.38-0.39) | 0.4 | 192 | 0.000 | yes |
+| go|ds|w2 | 10 | 0.34 | 0.35 (0.34-0.35) | 0.4 | 168 | 0.000 | yes |
+| go|ds|w4 | 10 | 0.33 | 0.33 (0.33-0.34) | 0.4 | 178 | 0.000 | yes |
+| go|ds|w8 | 10 | 0.33 | 0.33 (0.32-0.34) | 0.4 | 173 | 0.000 | yes |
+| go|etl|w1 | 10 | 98.46 | 98.08 (97.72-98.33) | 97.6 | 1109 | 0.000 | yes |
+| go|etl|w2 | 10 | 51.48 | 51.08 (50.73-51.23) | 97.6 | 1961 | 0.000 | yes |
+| go|etl|w4 | 10 | 27.20 | 27.52 (27.37-27.67) | 97.7 | 3624 | 0.000 | yes |
+| go|etl|w8 | 10 | 19.83 | 19.24 (18.99-19.68) | 100.9 | 6405 | 0.000 | yes |
+| go|version|w1 | 10 | 0.02 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| go|version|w2 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| go|version|w4 | 10 | 0.01 | 0.01 (0.01-0.02) | 0.0 | 21 | 0.000 | yes |
+| go|version|w8 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| java|ds|w1 | 10 | 3.62 | 3.43 (3.33-3.51) | 3.5 | 465 | 0.000 | yes |
+| java|ds|w2 | 10 | 1.97 | 1.86 (1.81-1.92) | 3.4 | 454 | 0.001 | yes |
+| java|ds|w4 | 10 | 1.71 | 1.72 (1.69-1.78) | 4.1 | 501 | 0.001 | yes |
+| java|ds|w8 | 10 | 1.74 | 1.75 (1.67-1.98) | 4.3 | 523 | 0.000 | yes |
+| java|etl|w1 | 10 | 72.82 | 73.15 (72.34-73.71) | 72.7 | 2552 | 0.000 | yes |
+| java|etl|w2 | 10 | 40.30 | 38.86 (38.60-39.27) | 74.2 | 3088 | 0.000 | yes |
+| java|etl|w4 | 10 | 22.27 | 21.65 (21.37-22.09) | 77.8 | 3620 | 0.000 | yes |
+| java|etl|w8 | 10 | 16.40 | 15.39 (15.14-15.91) | 84.3 | 3922 | 0.000 | yes |
+| java|version|w1 | 10 | 0.47 | 0.46 (0.45-0.46) | 0.5 | 75 | 0.000 | yes |
+| java|version|w2 | 10 | 0.28 | 0.25 (0.24-0.28) | 0.4 | 70 | 0.000 | yes |
+| java|version|w4 | 10 | 0.22 | 0.23 (0.22-0.26) | 0.5 | 74 | 0.000 | yes |
+| java|version|w8 | 10 | 0.22 | 0.22 (0.21-0.23) | 0.4 | 77 | 0.000 | yes |
+| julia|ds|w1 | 10 | 19.33 | 19.25 (19.20-19.44) | 19.3 | 790 | 0.000 | yes |
+| julia|ds|w2 | 10 | 18.65 | 18.97 (18.88-19.02) | 19.9 | 740 | 0.000 | yes |
+| julia|ds|w4 | 10 | 18.89 | 18.63 (18.53-18.68) | 20.7 | 735 | 0.000 | yes |
+| julia|ds|w8 | 10 | 18.89 | 18.62 (18.52-18.79) | 23.2 | 722 | 0.000 | yes |
+| julia|etl|w1 | 10 | 203.68 | 207.03 (205.00-208.71) | 206.8 | 2397 | 0.000 | yes |
+| julia|etl|w2 | 10 | 129.86 | 128.48 (125.54-129.14) | 213.8 | 3369 | 0.000 | yes |
+| julia|etl|w4 | 10 | 87.11 | 86.08 (85.32-87.60) | 232.5 | 4437 | 0.000 | yes |
+| julia|etl|w8 | 10 | 69.96 | 74.84 (73.02-75.44) | 266.0 | 7916 | 0.000 | yes |
+| julia|version|w1 | 10 | 9.71 | 9.73 (9.67-9.87) | 9.7 | 683 | 0.000 | yes |
+| julia|version|w2 | 10 | 9.82 | 10.03 (9.77-11.77) | 10.1 | 686 | 0.000 | yes |
+| julia|version|w4 | 10 | 9.74 | 10.45 (10.31-11.42) | 10.7 | 684 | 0.000 | yes |
+| julia|version|w8 | 10 | 10.01 | 9.98 (9.75-10.43) | 10.7 | 671 | 0.000 | yes |
+| python-A|ds|w1 | 10 | 1.57 | 1.17 (1.16-1.20) | 1.2 | 261 | 0.000 | yes |
+| python-A|ds|w2 | 10 | 1.27 | 1.27 (1.21-1.33) | 1.7 | 264 | 0.001 | yes |
+| python-A|ds|w4 | 10 | 1.38 | 1.32 (1.29-1.34) | 2.7 | 267 | 0.001 | yes |
+| python-A|ds|w8 | 10 | 1.35 | 1.41 (1.31-1.51) | 4.5 | 269 | 0.001 | yes |
+| python-A|etl|w1 | 10 | 93.88 | 93.32 (93.06-93.95) | 93.4 | 1561 | 0.000 | yes |
+| python-A|etl|w2 | 10 | 49.40 | 48.25 (47.79-48.69) | 94.1 | 2983 | 0.000 | yes |
+| python-A|etl|w4 | 10 | 26.02 | 25.94 (25.70-26.29) | 97.2 | 5583 | 0.000 | yes |
+| python-A|etl|w8 | 10 | 19.21 | 17.79 (17.59-19.24) | 101.9 | 9261 | 0.000 | yes |
+| python-A|version|w1 | 10 | 1.53 | 1.46 (1.46-1.48) | 1.5 | 212 | 0.000 | yes |
+| python-A|version|w2 | 10 | 1.47 | 1.52 (1.45-1.61) | 1.7 | 212 | 0.001 | yes |
+| python-A|version|w4 | 10 | 1.50 | 1.53 (1.46-1.58) | 2.2 | 212 | 0.000 | yes |
+| python-A|version|w8 | 10 | 1.45 | 1.50 (1.46-1.54) | 3.0 | 212 | 0.001 | yes |
+| python-B|ds|w1 | 10 | 1.19 | 1.19 (1.18-1.21) | 1.2 | 261 | 0.001 | yes |
+| python-B|ds|w2 | 10 | 1.28 | 1.24 (1.21-1.40) | 1.7 | 264 | 0.001 | yes |
+| python-B|ds|w4 | 10 | 1.39 | 1.32 (1.29-1.33) | 2.7 | 266 | 0.001 | yes |
+| python-B|ds|w8 | 10 | 1.41 | 1.37 (1.30-1.45) | 4.6 | 270 | 0.000 | yes |
+| python-B|etl|w1 | 10 | 92.34 | 93.89 (93.04-94.09) | 93.6 | 1552 | 0.000 | yes |
+| python-B|etl|w2 | 10 | 49.81 | 48.36 (47.79-48.71) | 93.9 | 2991 | 0.000 | yes |
+| python-B|etl|w4 | 10 | 26.11 | 25.89 (25.70-26.27) | 97.0 | 5490 | 0.000 | yes |
+| python-B|etl|w8 | 10 | 18.77 | 18.23 (17.73-18.99) | 102.0 | 9423 | 0.000 | yes |
+| python-B|version|w1 | 10 | 1.65 | 1.46 (1.44-1.49) | 1.5 | 212 | 0.001 | yes |
+| python-B|version|w2 | 10 | 1.44 | 1.53 (1.44-1.64) | 1.7 | 212 | 0.000 | yes |
+| python-B|version|w4 | 10 | 1.51 | 1.50 (1.44-1.86) | 2.2 | 212 | 0.001 | yes |
+| python-B|version|w8 | 10 | 1.46 | 1.52 (1.48-1.57) | 3.0 | 212 | 0.000 | yes |
+| python-native|ds|w1 | 10 | 7.42 | 7.23 (7.19-7.31) | 7.2 | 375 | 0.000 | yes |
+| python-native|ds|w2 | 10 | 7.23 | 7.20 (7.14-7.35) | 7.4 | 385 | 0.000 | yes |
+| python-native|ds|w4 | 10 | 7.22 | 7.19 (7.15-7.25) | 7.6 | 397 | 0.000 | yes |
+| python-native|ds|w8 | 10 | 7.28 | 7.15 (7.11-7.23) | 8.0 | 412 | 0.000 | yes |
+| python-native|etl|w1 | 10 | 153.41 | 150.25 (149.41-150.90) | 150.2 | 1475 | 0.000 | yes |
+| python-native|etl|w2 | 10 | 84.68 | 81.61 (80.73-82.01) | 151.3 | 2931 | 0.000 | yes |
+| python-native|etl|w4 | 10 | 46.04 | 47.04 (46.44-48.02) | 153.2 | 5501 | 0.000 | yes |
+| python-native|etl|w8 | 10 | 35.91 | 36.60 (34.68-36.86) | 157.9 | 9367 | 0.000 | yes |
+| python-native|version|w1 | 10 | 0.14 | 0.14 (0.14-0.14) | 0.1 | 61 | 0.000 | yes |
+| python-native|version|w2 | 10 | 0.14 | 0.15 (0.14-0.16) | 0.3 | 61 | 0.009 | yes |
+| python-native|version|w4 | 10 | 0.14 | 0.15 (0.14-0.15) | 0.4 | 61 | 0.000 | yes |
+| python-native|version|w8 | 10 | 0.14 | 0.14 (0.14-0.15) | 0.8 | 62 | 0.000 | yes |
+| rust|ds|w1 | 10 | 0.26 | 0.22 (0.21-0.22) | 0.2 | 184 | 0.000 | yes |
+| rust|ds|w2 | 10 | 0.25 | 0.22 (0.21-0.24) | 0.2 | 184 | 0.000 | yes |
+| rust|ds|w4 | 10 | 0.22 | 0.21 (0.20-0.22) | 0.2 | 184 | 0.000 | yes |
+| rust|ds|w8 | 10 | 0.19 | 0.24 (0.22-0.25) | 0.2 | 177 | 0.005 | yes |
+| rust|etl|w1 | 10 | 57.94 | 58.35 (58.03-58.74) | 57.7 | 661 | 0.000 | yes |
+| rust|etl|w2 | 10 | 31.80 | 30.11 (29.95-30.31) | 57.6 | 1093 | 0.000 | yes |
+| rust|etl|w4 | 10 | 15.81 | 16.09 (15.84-16.52) | 58.3 | 1883 | 0.000 | yes |
+| rust|etl|w8 | 10 | 11.60 | 11.26 (11.07-11.68) | 60.2 | 3227 | 0.000 | yes |
+| rust|version|w1 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| rust|version|w2 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| rust|version|w4 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+| rust|version|w8 | 10 | 0.01 | 0.01 (0.01-0.01) | 0.0 | 0 | 0.000 | yes |
+
+ratios (num/den; bootstrap 95% CI; A/A noise floor):
+- go/python-A|version|w1: 0.005 CI [0.004, 0.005] floor 0.026360830649632905 -> difference
+- rust/python-A|version|w1: 0.004 CI [0.004, 0.004] floor 0.026360830649632905 -> difference
+- python-native/python-A|version|w1: 0.095 CI [0.093, 0.096] floor 0.026360830649632905 -> difference
+- java/python-A|version|w1: 0.313 CI [0.307, 0.318] floor 0.026360830649632905 -> difference
+- dotnet/python-A|version|w1: 0.043 CI [0.042, 0.044] floor 0.026360830649632905 -> difference
+- julia/python-A|version|w1: 6.653 CI [6.558, 6.738] floor 0.026360830649632905 -> difference
+- go/python-A|version|w2: 0.005 CI [0.004, 0.006] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|version|w2: 0.005 CI [0.004, 0.006] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|version|w2: 0.098 CI [0.090, 0.106] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|version|w2: 0.162 CI [0.156, 0.188] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|version|w2: 0.041 CI [0.039, 0.046] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|version|w2: 6.606 CI [6.240, 7.557] floor 0.09355847176440868 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|version|w4: 0.005 CI [0.004, 0.009] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|version|w4: 0.005 CI [0.004, 0.006] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|version|w4: 0.096 CI [0.090, 0.099] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|version|w4: 0.149 CI [0.140, 0.168] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|version|w4: 0.043 CI [0.041, 0.051] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|version|w4: 6.882 CI [6.611, 7.457] floor 0.17953179889236437 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|version|w8: 0.005 CI [0.004, 0.005] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|version|w8: 0.005 CI [0.005, 0.006] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|version|w8: 0.097 CI [0.093, 0.099] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|version|w8: 0.147 CI [0.141, 0.154] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|version|w8: 0.043 CI [0.041, 0.046] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|version|w8: 6.752 CI [6.422, 7.000] floor 0.05333393297132161 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|etl|w1: 1.048 CI [1.042, 1.055] floor 0.010969865422111313 -> difference
+- rust/python-A|etl|w1: 0.623 CI [0.618, 0.629] floor 0.010969865422111313 -> difference
+- python-native/python-A|etl|w1: 1.606 CI [1.598, 1.621] floor 0.010969865422111313 -> difference
+- java/python-A|etl|w1: 0.781 CI [0.773, 0.787] floor 0.010969865422111313 -> difference
+- dotnet/python-A|etl|w1: 0.657 CI [0.651, 0.670] floor 0.010969865422111313 -> difference
+- julia/python-A|etl|w1: 2.212 CI [2.177, 2.233] floor 0.010969865422111313 -> difference
+- go/python-A|etl|w2: 1.059 CI [1.044, 1.069] floor 0.017368019664502632 -> difference
+- rust/python-A|etl|w2: 0.624 CI [0.616, 0.632] floor 0.017368019664502632 -> difference
+- python-native/python-A|etl|w2: 1.691 CI [1.667, 1.710] floor 0.017368019664502632 -> difference
+- java/python-A|etl|w2: 0.808 CI [0.794, 0.819] floor 0.017368019664502632 -> difference
+- dotnet/python-A|etl|w2: 0.700 CI [0.690, 0.708] floor 0.017368019664502632 -> difference
+- julia/python-A|etl|w2: 2.663 CI [2.590, 2.691] floor 0.017368019664502632 -> difference
+- go/python-A|etl|w4: 1.059 CI [1.046, 1.069] floor 0.015245746556278528 -> difference
+- rust/python-A|etl|w4: 0.616 CI [0.606, 0.635] floor 0.015245746556278528 -> difference
+- python-native/python-A|etl|w4: 1.804 CI [1.776, 1.845] floor 0.015245746556278528 -> difference
+- java/python-A|etl|w4: 0.835 CI [0.822, 0.855] floor 0.015245746556278528 -> difference
+- dotnet/python-A|etl|w4: 0.742 CI [0.733, 0.751] floor 0.015245746556278528 -> difference
+- julia/python-A|etl|w4: 3.323 CI [3.275, 3.373] floor 0.015245746556278528 -> difference
+- go/python-A|etl|w8: 1.052 CI [0.999, 1.111] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|etl|w8: 0.615 CI [0.583, 0.656] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|etl|w8: 1.972 CI [1.847, 2.079] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|etl|w8: 0.846 CI [0.797, 0.899] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|etl|w8: 0.744 CI [0.677, 0.815] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|etl|w8: 4.069 CI [3.819, 4.247] floor 0.0693182685907423 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|ds|w1: 0.327 CI [0.316, 0.332] floor 0.03174987348170466 -> difference
+- rust/python-A|ds|w1: 0.188 CI [0.178, 0.202] floor 0.03174987348170466 -> difference
+- python-native/python-A|ds|w1: 6.167 CI [5.996, 6.272] floor 0.03174987348170466 -> difference
+- java/python-A|ds|w1: 2.946 CI [2.814, 3.020] floor 0.03174987348170466 -> difference
+- dotnet/python-A|ds|w1: 0.586 CI [0.569, 0.604] floor 0.03174987348170466 -> difference
+- julia/python-A|ds|w1: 16.419 CI [15.959, 16.638] floor 0.03174987348170466 -> difference
+- go/python-A|ds|w2: 0.275 CI [0.262, 0.286] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|ds|w2: 0.178 CI [0.165, 0.198] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|ds|w2: 5.701 CI [5.458, 5.949] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|ds|w2: 1.472 CI [1.404, 1.552] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|ds|w2: 0.568 CI [0.542, 0.591] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|ds|w2: 14.981 CI [14.358, 15.589] floor 0.09115993889557084 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|ds|w4: 0.251 CI [0.244, 0.257] floor 0.03196705890127349 -> difference
+- rust/python-A|ds|w4: 0.157 CI [0.152, 0.166] floor 0.03196705890127349 -> difference
+- python-native/python-A|ds|w4: 5.431 CI [5.303, 5.572] floor 0.03196705890127349 -> difference
+- java/python-A|ds|w4: 1.298 CI [1.262, 1.343] floor 0.03196705890127349 -> difference
+- dotnet/python-A|ds|w4: 0.531 CI [0.512, 0.546] floor 0.03196705890127349 -> difference
+- julia/python-A|ds|w4: 14.045 CI [13.699, 14.403] floor 0.03196705890127349 -> difference
+- go/python-A|ds|w8: 0.239 CI [0.222, 0.252] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|ds|w8: 0.169 CI [0.149, 0.183] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|ds|w8: 5.184 CI [4.829, 5.493] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|ds|w8: 1.263 CI [1.166, 1.396] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|ds|w8: 0.498 CI [0.462, 0.527] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|ds|w8: 13.466 CI [12.555, 14.239] floor 0.09100425941816859 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+
+A/A gate: {"version|w1": {"floor": 0.0264, "gate": "PASS"}, "version|w2": {"floor": 0.0936, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "version|w4": {"floor": 0.1795, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "version|w8": {"floor": 0.0533, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "etl|w1": {"floor": 0.011, "gate": "PASS"}, "etl|w2": {"floor": 0.0174, "gate": "PASS"}, "etl|w4": {"floor": 0.0152, "gate": "PASS"}, "etl|w8": {"floor": 0.0693, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "ds|w1": {"floor": 0.0317, "gate": "PASS"}, "ds|w2": {"floor": 0.0912, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "ds|w4": {"floor": 0.032, "gate": "PASS"}, "ds|w8": {"floor": 0.091, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}}
+2026-12-17T16:18:02+0300 END main_full.toml rc=0
+2026-12-17T16:18:02+0300 START main_profile.toml
+java-default etl w8 block0 wall=16.03s cpu=90.3s steal=0.000 verified=True
+julia-default etl w8 block0 wall=71.44s cpu=259.6s steal=0.000 verified=True
+go-default etl w8 block0 wall=20.45s cpu=100.6s steal=0.000 verified=True
+python-A etl w8 block0 wall=17.89s cpu=104.8s steal=0.000 verified=True
+rust etl w8 block0 wall=11.52s cpu=62.1s steal=0.000 verified=True
+python-B etl w8 block0 wall=17.91s cpu=101.1s steal=0.000 verified=True
+java etl w8 block0 wall=16.43s cpu=85.4s steal=0.000 verified=True
+julia etl w8 block0 wall=69.40s cpu=255.6s steal=0.000 verified=True
+python-default etl w8 block0 wall=17.81s cpu=101.8s steal=0.000 verified=True
+dotnet-default etl w8 block0 wall=23.94s cpu=74.8s steal=0.000 verified=True
+python-native-default etl w8 block0 wall=35.91s cpu=156.8s steal=0.000 verified=True
+python-native etl w8 block0 wall=35.97s cpu=157.2s steal=0.000 verified=True
+rust-default etl w8 block0 wall=11.67s cpu=59.3s steal=0.000 verified=True
+go etl w8 block0 wall=20.00s cpu=101.2s steal=0.000 verified=True
+dotnet etl w8 block0 wall=14.61s cpu=73.8s steal=0.000 verified=True
+rust-default etl w8 block1 wall=11.71s cpu=59.1s steal=0.000 verified=True
+julia etl w8 block1 wall=72.91s cpu=262.3s steal=0.000 verified=True
+java etl w8 block1 wall=15.38s cpu=84.9s steal=0.000 verified=True
+python-native-default etl w8 block1 wall=34.65s cpu=157.8s steal=0.000 verified=True
+dotnet-default etl w8 block1 wall=23.53s cpu=73.4s steal=0.000 verified=True
+rust etl w8 block1 wall=11.34s cpu=61.3s steal=0.000 verified=True
+python-default etl w8 block1 wall=17.27s cpu=100.4s steal=0.000 verified=True
+python-native etl w8 block1 wall=35.15s cpu=158.5s steal=0.000 verified=True
+python-A etl w8 block1 wall=19.46s cpu=103.1s steal=0.000 verified=True
+go etl w8 block1 wall=19.04s cpu=100.7s steal=0.000 verified=True
+go-default etl w8 block1 wall=19.20s cpu=100.3s steal=0.000 verified=True
+python-B etl w8 block1 wall=17.89s cpu=102.3s steal=0.000 verified=True
+java-default etl w8 block1 wall=16.92s cpu=88.8s steal=0.000 verified=True
+dotnet etl w8 block1 wall=12.93s cpu=72.6s steal=0.000 verified=True
+julia-default etl w8 block1 wall=70.24s cpu=259.4s steal=0.000 verified=True
+dotnet etl w8 block2 wall=14.82s cpu=72.9s steal=0.000 verified=True
+rust etl w8 block2 wall=12.07s cpu=62.0s steal=0.000 verified=True
+julia etl w8 block2 wall=75.20s cpu=264.6s steal=0.000 verified=True
+python-native-default etl w8 block2 wall=37.18s cpu=161.0s steal=0.000 verified=True
+python-native etl w8 block2 wall=36.04s cpu=159.4s steal=0.000 verified=True
+python-default etl w8 block2 wall=17.52s cpu=100.2s steal=0.000 verified=True
+go etl w8 block2 wall=19.28s cpu=102.3s steal=0.000 verified=True
+dotnet-default etl w8 block2 wall=23.83s cpu=75.8s steal=0.000 verified=True
+go-default etl w8 block2 wall=20.01s cpu=100.6s steal=0.000 verified=True
+python-A etl w8 block2 wall=18.23s cpu=103.4s steal=0.000 verified=True
+python-B etl w8 block2 wall=17.55s cpu=102.2s steal=0.000 verified=True
+java etl w8 block2 wall=15.30s cpu=85.1s steal=0.000 verified=True
+rust-default etl w8 block2 wall=11.34s cpu=59.2s steal=0.000 verified=True
+julia-default etl w8 block2 wall=72.86s cpu=266.1s steal=0.000 verified=True
+java-default etl w8 block2 wall=15.57s cpu=87.5s steal=0.000 verified=True
+rust etl w8 block3 wall=11.31s cpu=60.5s steal=0.000 verified=True
+julia-default etl w8 block3 wall=72.42s cpu=265.6s steal=0.000 verified=True
+julia etl w8 block3 wall=73.63s cpu=268.2s steal=0.000 verified=True
+go-default etl w8 block3 wall=20.03s cpu=101.3s steal=0.000 verified=True
+java-default etl w8 block3 wall=16.32s cpu=86.5s steal=0.000 verified=True
+python-native etl w8 block3 wall=36.91s cpu=160.1s steal=0.000 verified=True
+python-default etl w8 block3 wall=19.08s cpu=102.4s steal=0.000 verified=True
+python-A etl w8 block3 wall=18.92s cpu=102.1s steal=0.000 verified=True
+dotnet-default etl w8 block3 wall=25.92s cpu=80.1s steal=0.000 verified=True
+go etl w8 block3 wall=19.45s cpu=101.8s steal=0.000 verified=True
+dotnet etl w8 block3 wall=13.16s cpu=73.3s steal=0.000 verified=True
+python-B etl w8 block3 wall=17.83s cpu=102.6s steal=0.000 verified=True
+rust-default etl w8 block3 wall=11.96s cpu=59.8s steal=0.000 verified=True
+java etl w8 block3 wall=15.45s cpu=82.8s steal=0.000 verified=True
+python-native-default etl w8 block3 wall=34.44s cpu=157.8s steal=0.000 verified=True
+python-default etl w8 block4 wall=17.50s cpu=101.2s steal=0.000 verified=True
+go-default etl w8 block4 wall=20.24s cpu=100.7s steal=0.000 verified=True
+python-B etl w8 block4 wall=19.12s cpu=102.8s steal=0.000 verified=True
+python-A etl w8 block4 wall=18.28s cpu=103.2s steal=0.000 verified=True
+dotnet-default etl w8 block4 wall=22.72s cpu=73.1s steal=0.000 verified=True
+java etl w8 block4 wall=16.81s cpu=85.4s steal=0.000 verified=True
+dotnet etl w8 block4 wall=12.96s cpu=72.8s steal=0.000 verified=True
+rust etl w8 block4 wall=11.69s cpu=62.8s steal=0.000 verified=True
+python-native etl w8 block4 wall=34.52s cpu=158.2s steal=0.000 verified=True
+go etl w8 block4 wall=20.16s cpu=100.6s steal=0.000 verified=True
+rust-default etl w8 block4 wall=11.79s cpu=59.0s steal=0.000 verified=True
+java-default etl w8 block4 wall=16.27s cpu=87.3s steal=0.000 verified=True
+python-native-default etl w8 block4 wall=36.08s cpu=159.4s steal=0.000 verified=True
+julia etl w8 block4 wall=75.67s cpu=267.7s steal=0.000 verified=True
+julia-default etl w8 block4 wall=74.45s cpu=265.2s steal=0.000 verified=True
+julia etl w8 block5 wall=71.67s cpu=268.1s steal=0.000 verified=True
+julia-default etl w8 block5 wall=71.26s cpu=258.6s steal=0.000 verified=True
+go-default etl w8 block5 wall=19.37s cpu=101.7s steal=0.000 verified=True
+python-native-default etl w8 block5 wall=37.07s cpu=160.1s steal=0.000 verified=True
+rust-default etl w8 block5 wall=11.25s cpu=59.3s steal=0.000 verified=True
+python-B etl w8 block5 wall=17.85s cpu=101.5s steal=0.000 verified=True
+dotnet etl w8 block5 wall=12.64s cpu=70.8s steal=0.000 verified=True
+python-default etl w8 block5 wall=18.86s cpu=102.4s steal=0.000 verified=True
+java etl w8 block5 wall=15.07s cpu=83.0s steal=0.000 verified=True
+python-A etl w8 block5 wall=17.95s cpu=101.4s steal=0.000 verified=True
+go etl w8 block5 wall=19.60s cpu=101.3s steal=0.000 verified=True
+python-native etl w8 block5 wall=36.25s cpu=158.1s steal=0.000 verified=True
+java-default etl w8 block5 wall=16.33s cpu=88.3s steal=0.000 verified=True
+dotnet-default etl w8 block5 wall=23.72s cpu=75.2s steal=0.000 verified=True
+rust etl w8 block5 wall=12.36s cpu=62.7s steal=0.000 verified=True
+dotnet etl w8 block6 wall=14.34s cpu=73.4s steal=0.000 verified=True
+python-native-default etl w8 block6 wall=36.61s cpu=160.1s steal=0.000 verified=True
+python-A etl w8 block6 wall=18.84s cpu=103.4s steal=0.000 verified=True
+rust etl w8 block6 wall=12.47s cpu=64.1s steal=0.000 verified=True
+python-native etl w8 block6 wall=35.52s cpu=160.3s steal=0.000 verified=True
+java-default etl w8 block6 wall=16.07s cpu=88.9s steal=0.000 verified=True
+dotnet-default etl w8 block6 wall=25.17s cpu=74.9s steal=0.000 verified=True
+julia-default etl w8 block6 wall=75.19s cpu=277.3s steal=0.000 verified=True
+go-default etl w8 block6 wall=19.48s cpu=102.2s steal=0.000 verified=True
+rust-default etl w8 block6 wall=12.15s cpu=60.4s steal=0.000 verified=True
+go etl w8 block6 wall=19.60s cpu=102.1s steal=0.000 verified=True
+julia etl w8 block6 wall=73.26s cpu=267.2s steal=0.000 verified=True
+python-default etl w8 block6 wall=20.16s cpu=104.7s steal=0.000 verified=True
+python-B etl w8 block6 wall=17.89s cpu=104.0s steal=0.000 verified=True
+java etl w8 block6 wall=15.40s cpu=85.2s steal=0.000 verified=True
+python-A etl w8 block7 wall=18.04s cpu=104.5s steal=0.000 verified=True
+python-native-default etl w8 block7 wall=39.00s cpu=164.1s steal=0.000 verified=True
+julia etl w8 block7 wall=75.33s cpu=264.8s steal=0.000 verified=True
+python-B etl w8 block7 wall=19.37s cpu=103.8s steal=0.000 verified=True
+java etl w8 block7 wall=16.52s cpu=86.5s steal=0.000 verified=True
+go-default etl w8 block7 wall=20.52s cpu=102.9s steal=0.000 verified=True
+dotnet-default etl w8 block7 wall=24.80s cpu=76.6s steal=0.000 verified=True
+python-native etl w8 block7 wall=35.77s cpu=160.8s steal=0.000 verified=True
+python-default etl w8 block7 wall=18.08s cpu=102.4s steal=0.000 verified=True
+rust-default etl w8 block7 wall=12.15s cpu=59.5s steal=0.000 verified=True
+julia-default etl w8 block7 wall=71.36s cpu=263.6s steal=0.000 verified=True
+java-default etl w8 block7 wall=15.93s cpu=88.9s steal=0.000 verified=True
+rust etl w8 block7 wall=12.79s cpu=63.6s steal=0.000 verified=True
+dotnet etl w8 block7 wall=13.24s cpu=74.2s steal=0.000 verified=True
+go etl w8 block7 wall=19.24s cpu=101.7s steal=0.000 verified=True
+rust-default etl w8 block8 wall=11.62s cpu=60.8s steal=0.000 verified=True
+python-A etl w8 block8 wall=19.24s cpu=106.0s steal=0.000 verified=True
+go-default etl w8 block8 wall=19.88s cpu=102.1s steal=0.000 verified=True
+python-native etl w8 block8 wall=35.77s cpu=162.3s steal=0.000 verified=True
+java-default etl w8 block8 wall=16.35s cpu=90.5s steal=0.000 verified=True
+dotnet-default etl w8 block8 wall=25.01s cpu=76.6s steal=0.000 verified=True
+julia etl w8 block8 wall=79.03s cpu=281.2s steal=0.000 verified=True
+rust etl w8 block8 wall=13.17s cpu=66.9s steal=0.000 verified=True
+go etl w8 block8 wall=21.19s cpu=105.6s steal=0.000 verified=True
+dotnet etl w8 block8 wall=15.10s cpu=75.4s steal=0.000 verified=True
+julia-default etl w8 block8 wall=77.14s cpu=278.1s steal=0.000 verified=True
+python-B etl w8 block8 wall=18.25s cpu=104.9s steal=0.000 verified=True
+python-native-default etl w8 block8 wall=36.32s cpu=164.3s steal=0.000 verified=True
+python-default etl w8 block8 wall=20.14s cpu=106.7s steal=0.000 verified=True
+java etl w8 block8 wall=16.24s cpu=88.1s steal=0.000 verified=True
+julia-default etl w8 block9 wall=76.38s cpu=281.3s steal=0.000 verified=True
+java-default etl w8 block9 wall=16.27s cpu=92.1s steal=0.000 verified=True
+dotnet-default etl w8 block9 wall=25.22s cpu=76.7s steal=0.000 verified=True
+go-default etl w8 block9 wall=19.79s cpu=103.8s steal=0.000 verified=True
+python-B etl w8 block9 wall=19.77s cpu=105.2s steal=0.000 verified=True
+go etl w8 block9 wall=20.07s cpu=105.0s steal=0.000 verified=True
+python-default etl w8 block9 wall=18.16s cpu=104.9s steal=0.000 verified=True
+python-native etl w8 block9 wall=36.50s cpu=164.1s steal=0.000 verified=True
+julia etl w8 block9 wall=80.18s cpu=285.1s steal=0.000 verified=True
+java etl w8 block9 wall=17.35s cpu=90.7s steal=0.000 verified=True
+rust-default etl w8 block9 wall=11.99s cpu=60.0s steal=0.000 verified=True
+dotnet etl w8 block9 wall=15.44s cpu=76.0s steal=0.000 verified=True
+rust etl w8 block9 wall=12.91s cpu=66.5s steal=0.000 verified=True
+python-native-default etl w8 block9 wall=41.67s cpu=169.2s steal=0.000 verified=True
+python-A etl w8 block9 wall=20.09s cpu=112.3s steal=0.000 verified=True
+go-default ds w8 block0 wall=0.44s cpu=0.5s steal=0.000 verified=True
+dotnet ds w8 block0 wall=0.90s cpu=1.1s steal=0.000 verified=True
+go ds w8 block0 wall=0.36s cpu=0.4s steal=0.000 verified=True
+python-native ds w8 block0 wall=8.42s cpu=9.2s steal=0.000 verified=True
+julia ds w8 block0 wall=20.31s cpu=24.8s steal=0.000 verified=True
+python-default ds w8 block0 wall=1.74s cpu=4.8s steal=0.000 verified=True
+python-A ds w8 block0 wall=1.46s cpu=4.3s steal=0.000 verified=True
+java ds w8 block0 wall=2.44s cpu=5.9s steal=0.001 verified=True
+dotnet-default ds w8 block0 wall=0.69s cpu=0.7s steal=0.000 verified=True
+python-native-default ds w8 block0 wall=6.51s cpu=7.4s steal=0.000 verified=True
+python-B ds w8 block0 wall=1.51s cpu=5.1s steal=0.000 verified=True
+rust ds w8 block0 wall=0.27s cpu=0.2s steal=0.000 verified=True
+rust-default ds w8 block0 wall=0.23s cpu=0.2s steal=0.000 verified=True
+julia-default ds w8 block0 wall=19.32s cpu=23.6s steal=0.000 verified=True
+java-default ds w8 block0 wall=1.84s cpu=4.6s steal=0.000 verified=True
+python-native-default ds w8 block1 wall=6.97s cpu=7.7s steal=0.000 verified=True
+dotnet ds w8 block1 wall=0.75s cpu=0.8s steal=0.000 verified=True
+dotnet-default ds w8 block1 wall=0.68s cpu=0.7s steal=0.000 verified=True
+java ds w8 block1 wall=1.81s cpu=4.4s steal=0.000 verified=True
+go-default ds w8 block1 wall=0.35s cpu=0.4s steal=0.000 verified=True
+python-B ds w8 block1 wall=1.45s cpu=4.8s steal=0.000 verified=True
+julia-default ds w8 block1 wall=19.66s cpu=24.5s steal=0.000 verified=True
+rust-default ds w8 block1 wall=0.23s cpu=0.2s steal=0.000 verified=True
+python-default ds w8 block1 wall=1.43s cpu=4.5s steal=0.000 verified=True
+julia ds w8 block1 wall=19.36s cpu=24.3s steal=0.000 verified=True
+rust ds w8 block1 wall=0.25s cpu=0.3s steal=0.000 verified=True
+java-default ds w8 block1 wall=1.79s cpu=4.4s steal=0.000 verified=True
+go ds w8 block1 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-A ds w8 block1 wall=1.38s cpu=4.5s steal=0.000 verified=True
+python-native ds w8 block1 wall=7.57s cpu=8.4s steal=0.000 verified=True
+python-A ds w8 block2 wall=1.31s cpu=4.1s steal=0.000 verified=True
+python-native ds w8 block2 wall=7.46s cpu=8.3s steal=0.000 verified=True
+dotnet-default ds w8 block2 wall=0.67s cpu=0.7s steal=0.000 verified=True
+java-default ds w8 block2 wall=2.39s cpu=5.6s steal=0.000 verified=True
+go ds w8 block2 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-default ds w8 block2 wall=1.34s cpu=4.6s steal=0.000 verified=True
+java ds w8 block2 wall=2.37s cpu=5.6s steal=0.000 verified=True
+dotnet ds w8 block2 wall=0.76s cpu=0.8s steal=0.000 verified=True
+julia-default ds w8 block2 wall=19.19s cpu=24.2s steal=0.000 verified=True
+julia ds w8 block2 wall=19.54s cpu=23.9s steal=0.000 verified=True
+python-native-default ds w8 block2 wall=6.80s cpu=7.6s steal=0.000 verified=True
+python-B ds w8 block2 wall=1.67s cpu=5.5s steal=0.000 verified=True
+go-default ds w8 block2 wall=0.36s cpu=0.4s steal=0.000 verified=True
+rust ds w8 block2 wall=0.25s cpu=0.2s steal=0.000 verified=True
+rust-default ds w8 block2 wall=0.23s cpu=0.2s steal=0.000 verified=True
+dotnet ds w8 block3 wall=0.74s cpu=0.8s steal=0.000 verified=True
+rust ds w8 block3 wall=0.23s cpu=0.2s steal=0.000 verified=True
+java ds w8 block3 wall=1.89s cpu=4.7s steal=0.001 verified=True
+python-B ds w8 block3 wall=1.61s cpu=5.6s steal=0.000 verified=True
+python-default ds w8 block3 wall=1.35s cpu=4.0s steal=0.000 verified=True
+go-default ds w8 block3 wall=0.33s cpu=0.4s steal=0.000 verified=True
+julia ds w8 block3 wall=19.09s cpu=23.8s steal=0.000 verified=True
+python-native ds w8 block3 wall=7.40s cpu=8.2s steal=0.000 verified=True
+python-A ds w8 block3 wall=1.35s cpu=4.4s steal=0.000 verified=True
+python-native-default ds w8 block3 wall=7.65s cpu=8.5s steal=0.000 verified=True
+go ds w8 block3 wall=0.33s cpu=0.4s steal=0.000 verified=True
+julia-default ds w8 block3 wall=19.24s cpu=24.3s steal=0.000 verified=True
+java-default ds w8 block3 wall=1.94s cpu=4.7s steal=0.001 verified=True
+rust-default ds w8 block3 wall=0.24s cpu=0.2s steal=0.000 verified=True
+dotnet-default ds w8 block3 wall=0.65s cpu=0.6s steal=0.000 verified=True
+java ds w8 block4 wall=1.68s cpu=4.3s steal=0.000 verified=True
+dotnet-default ds w8 block4 wall=0.64s cpu=0.6s steal=0.002 verified=True
+python-native-default ds w8 block4 wall=6.55s cpu=7.4s steal=0.000 verified=True
+python-default ds w8 block4 wall=1.31s cpu=4.4s steal=0.000 verified=True
+python-B ds w8 block4 wall=1.29s cpu=4.4s steal=0.000 verified=True
+python-A ds w8 block4 wall=1.35s cpu=4.4s steal=0.000 verified=True
+java-default ds w8 block4 wall=1.75s cpu=4.3s steal=0.000 verified=True
+julia-default ds w8 block4 wall=19.10s cpu=24.0s steal=0.000 verified=True
+dotnet ds w8 block4 wall=0.71s cpu=0.8s steal=0.000 verified=True
+rust ds w8 block4 wall=0.21s cpu=0.2s steal=0.000 verified=True
+rust-default ds w8 block4 wall=0.22s cpu=0.2s steal=0.000 verified=True
+go-default ds w8 block4 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-native ds w8 block4 wall=7.23s cpu=8.1s steal=0.000 verified=True
+julia ds w8 block4 wall=19.17s cpu=23.7s steal=0.000 verified=True
+go ds w8 block4 wall=0.35s cpu=0.4s steal=0.000 verified=True
+dotnet ds w8 block5 wall=0.78s cpu=0.9s steal=0.000 verified=True
+java-default ds w8 block5 wall=1.86s cpu=4.6s steal=0.000 verified=True
+rust ds w8 block5 wall=0.30s cpu=0.3s steal=0.000 verified=True
+python-B ds w8 block5 wall=1.45s cpu=4.3s steal=0.000 verified=True
+python-native-default ds w8 block5 wall=6.83s cpu=7.6s steal=0.000 verified=True
+go ds w8 block5 wall=0.34s cpu=0.4s steal=0.000 verified=True
+dotnet-default ds w8 block5 wall=0.64s cpu=0.6s steal=0.000 verified=True
+julia-default ds w8 block5 wall=18.93s cpu=23.7s steal=0.000 verified=True
+rust-default ds w8 block5 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native ds w8 block5 wall=7.29s cpu=8.2s steal=0.000 verified=True
+java ds w8 block5 wall=1.69s cpu=4.2s steal=0.000 verified=True
+python-A ds w8 block5 wall=1.31s cpu=4.5s steal=0.000 verified=True
+go-default ds w8 block5 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-default ds w8 block5 wall=1.34s cpu=4.5s steal=0.000 verified=True
+julia ds w8 block5 wall=19.31s cpu=24.3s steal=0.000 verified=True
+python-native ds w8 block6 wall=7.38s cpu=8.3s steal=0.000 verified=True
+rust-default ds w8 block6 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-default ds w8 block6 wall=1.37s cpu=4.5s steal=0.000 verified=True
+dotnet-default ds w8 block6 wall=0.64s cpu=0.6s steal=0.000 verified=True
+dotnet ds w8 block6 wall=0.74s cpu=0.8s steal=0.000 verified=True
+julia-default ds w8 block6 wall=18.97s cpu=24.0s steal=0.000 verified=True
+java-default ds w8 block6 wall=1.77s cpu=4.4s steal=0.000 verified=True
+rust ds w8 block6 wall=0.24s cpu=0.2s steal=0.000 verified=True
+go ds w8 block6 wall=0.34s cpu=0.4s steal=0.000 verified=True
+python-native-default ds w8 block6 wall=6.75s cpu=7.6s steal=0.000 verified=True
+go-default ds w8 block6 wall=0.33s cpu=0.4s steal=0.000 verified=True
+julia ds w8 block6 wall=18.87s cpu=24.0s steal=0.000 verified=True
+java ds w8 block6 wall=1.82s cpu=4.6s steal=0.000 verified=True
+python-B ds w8 block6 wall=1.37s cpu=4.6s steal=0.000 verified=True
+python-A ds w8 block6 wall=1.37s cpu=4.5s steal=0.000 verified=True
+python-B ds w8 block7 wall=1.43s cpu=4.7s steal=0.000 verified=True
+rust-default ds w8 block7 wall=0.24s cpu=0.2s steal=0.000 verified=True
+julia ds w8 block7 wall=19.47s cpu=23.7s steal=0.000 verified=True
+python-default ds w8 block7 wall=1.65s cpu=5.9s steal=0.000 verified=True
+dotnet ds w8 block7 wall=0.70s cpu=0.8s steal=0.000 verified=True
+java ds w8 block7 wall=2.30s cpu=5.5s steal=0.001 verified=True
+dotnet-default ds w8 block7 wall=0.65s cpu=0.6s steal=0.000 verified=True
+rust ds w8 block7 wall=0.27s cpu=0.3s steal=0.000 verified=True
+go-default ds w8 block7 wall=0.34s cpu=0.4s steal=0.000 verified=True
+julia-default ds w8 block7 wall=19.04s cpu=23.4s steal=0.000 verified=True
+python-native ds w8 block7 wall=7.40s cpu=8.2s steal=0.000 verified=True
+python-native-default ds w8 block7 wall=6.80s cpu=7.6s steal=0.000 verified=True
+java-default ds w8 block7 wall=1.74s cpu=4.4s steal=0.001 verified=True
+python-A ds w8 block7 wall=1.45s cpu=4.9s steal=0.000 verified=True
+go ds w8 block7 wall=0.34s cpu=0.4s steal=0.000 verified=True
+rust-default ds w8 block8 wall=0.21s cpu=0.2s steal=0.000 verified=True
+go ds w8 block8 wall=0.40s cpu=0.5s steal=0.000 verified=True
+julia ds w8 block8 wall=19.85s cpu=24.3s steal=0.000 verified=True
+go-default ds w8 block8 wall=0.37s cpu=0.4s steal=0.000 verified=True
+python-native-default ds w8 block8 wall=6.96s cpu=7.7s steal=0.000 verified=True
+rust ds w8 block8 wall=0.26s cpu=0.3s steal=0.000 verified=True
+dotnet-default ds w8 block8 wall=0.64s cpu=0.6s steal=0.000 verified=True
+python-default ds w8 block8 wall=1.39s cpu=4.5s steal=0.000 verified=True
+python-A ds w8 block8 wall=1.28s cpu=3.8s steal=0.000 verified=True
+python-native ds w8 block8 wall=7.18s cpu=7.9s steal=0.000 verified=True
+dotnet ds w8 block8 wall=0.74s cpu=0.8s steal=0.000 verified=True
+java ds w8 block8 wall=2.12s cpu=5.2s steal=0.000 verified=True
+python-B ds w8 block8 wall=1.48s cpu=4.3s steal=0.000 verified=True
+julia-default ds w8 block8 wall=18.68s cpu=22.9s steal=0.000 verified=True
+java-default ds w8 block8 wall=2.29s cpu=5.5s steal=0.000 verified=True
+rust ds w8 block9 wall=0.23s cpu=0.2s steal=0.000 verified=True
+go ds w8 block9 wall=0.36s cpu=0.4s steal=0.000 verified=True
+java-default ds w8 block9 wall=1.73s cpu=4.4s steal=0.000 verified=True
+python-B ds w8 block9 wall=1.40s cpu=4.3s steal=0.000 verified=True
+julia-default ds w8 block9 wall=19.07s cpu=23.4s steal=0.000 verified=True
+rust-default ds w8 block9 wall=0.21s cpu=0.2s steal=0.000 verified=True
+python-native-default ds w8 block9 wall=7.02s cpu=7.8s steal=0.000 verified=True
+go-default ds w8 block9 wall=0.34s cpu=0.4s steal=0.000 verified=True
+dotnet-default ds w8 block9 wall=0.62s cpu=0.6s steal=0.000 verified=True
+java ds w8 block9 wall=1.70s cpu=4.5s steal=0.001 verified=True
+python-A ds w8 block9 wall=1.37s cpu=4.5s steal=0.000 verified=True
+dotnet ds w8 block9 wall=0.71s cpu=0.8s steal=0.000 verified=True
+python-native ds w8 block9 wall=7.28s cpu=8.0s steal=0.000 verified=True
+python-default ds w8 block9 wall=1.52s cpu=5.1s steal=0.000 verified=True
+julia ds w8 block9 wall=19.38s cpu=23.7s steal=0.000 verified=True
+| cell | n | first run s | steady median s (IQR) | CPU s | peak RSS sum MB (sampled) | max steal | valid |
+|---|---|---|---|---|---|---|---|
+| dotnet|ds|w8 | 10 | 0.90 | 0.74 (0.71-0.75) | 0.8 | 228 | 0.000 | yes |
+| dotnet|etl|w8 | 10 | 14.61 | 13.24 (12.95-14.96) | 73.4 | 8734 | 0.000 | yes |
+| dotnet-default|ds|w8 | 10 | 0.69 | 0.64 (0.64-0.66) | 0.6 | 226 | 0.002 | yes |
+| dotnet-default|etl|w8 | 10 | 23.94 | 24.80 (23.62-25.20) | 75.5 | 8202 | 0.000 | yes |
+| go|ds|w8 | 10 | 0.36 | 0.34 (0.34-0.35) | 0.4 | 172 | 0.000 | yes |
+| go|etl|w8 | 10 | 20.00 | 19.60 (19.26-20.12) | 101.8 | 6497 | 0.000 | yes |
+| go-default|ds|w8 | 10 | 0.44 | 0.34 (0.34-0.36) | 0.4 | 172 | 0.000 | yes |
+| go-default|etl|w8 | 10 | 20.45 | 19.88 (19.42-20.13) | 101.5 | 6775 | 0.000 | yes |
+| java|ds|w8 | 10 | 2.44 | 1.82 (1.70-2.21) | 4.6 | 528 | 0.001 | yes |
+| java|etl|w8 | 10 | 16.43 | 15.45 (15.34-16.67) | 85.3 | 3936 | 0.000 | yes |
+| java-default|ds|w8 | 10 | 1.84 | 1.79 (1.74-2.12) | 4.5 | 560 | 0.001 | yes |
+| java-default|etl|w8 | 10 | 16.03 | 16.27 (16.00-16.34) | 88.8 | 2414 | 0.000 | yes |
+| julia|ds|w8 | 10 | 20.31 | 19.36 (19.13-19.50) | 24.0 | 721 | 0.000 | yes |
+| julia|etl|w8 | 10 | 69.40 | 75.20 (73.08-77.35) | 267.5 | 7345 | 0.000 | yes |
+| julia-default|ds|w8 | 10 | 19.32 | 19.07 (18.95-19.22) | 23.8 | 726 | 0.000 | yes |
+| julia-default|etl|w8 | 10 | 71.44 | 72.86 (71.31-75.78) | 265.4 | 7937 | 0.000 | yes |
+| python-A|ds|w8 | 10 | 1.46 | 1.35 (1.31-1.38) | 4.4 | 269 | 0.000 | yes |
+| python-A|etl|w8 | 10 | 17.89 | 18.84 (18.14-19.35) | 103.4 | 9173 | 0.000 | yes |
+| python-B|ds|w8 | 10 | 1.51 | 1.45 (1.39-1.55) | 4.7 | 269 | 0.000 | yes |
+| python-B|etl|w8 | 10 | 17.91 | 17.89 (17.84-19.24) | 102.7 | 9250 | 0.000 | yes |
+| python-default|ds|w8 | 10 | 1.74 | 1.37 (1.34-1.47) | 4.5 | 269 | 0.000 | yes |
+| python-default|etl|w8 | 10 | 17.81 | 18.16 (17.51-19.61) | 102.4 | 9268 | 0.000 | yes |
+| python-native|ds|w8 | 10 | 8.42 | 7.38 (7.25-7.43) | 8.2 | 417 | 0.000 | yes |
+| python-native|etl|w8 | 10 | 35.97 | 35.77 (35.34-36.38) | 159.8 | 9383 | 0.000 | yes |
+| python-native-default|ds|w8 | 10 | 6.51 | 6.83 (6.78-6.99) | 7.6 | 415 | 0.000 | yes |
+| python-native-default|etl|w8 | 10 | 35.91 | 36.61 (35.36-38.09) | 160.1 | 9444 | 0.000 | yes |
+| rust|ds|w8 | 10 | 0.27 | 0.25 (0.23-0.26) | 0.2 | 184 | 0.000 | yes |
+| rust|etl|w8 | 10 | 11.52 | 12.36 (11.52-12.85) | 62.7 | 3272 | 0.000 | yes |
+| rust-default|ds|w8 | 10 | 0.23 | 0.22 (0.22-0.23) | 0.2 | 123 | 0.000 | yes |
+| rust-default|etl|w8 | 10 | 11.67 | 11.79 (11.48-12.07) | 59.4 | 2153 | 0.000 | yes |
+
+ratios (num/den; bootstrap 95% CI; A/A noise floor):
+- go/python-A|etl|w8: 1.056 CI [1.015, 1.103] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|etl|w8: 0.658 CI [0.610, 0.696] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|etl|w8: 1.933 CI [1.859, 1.996] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|etl|w8: 0.854 CI [0.804, 0.908] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|etl|w8: 0.743 CI [0.686, 0.812] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|etl|w8: 4.010 CI [3.822, 4.178] floor 0.07493519908972046 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|ds|w8: 0.251 CI [0.244, 0.264] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|ds|w8: 0.184 CI [0.169, 0.197] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|ds|w8: 5.433 CI [5.248, 5.627] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- java/python-A|ds|w8: 1.366 CI [1.248, 1.705] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- dotnet/python-A|ds|w8: 0.546 CI [0.519, 0.569] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- julia/python-A|ds|w8: 14.244 CI [13.768, 14.774] floor 0.12404273505341101 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+
+A/A gate: {"etl|w8": {"floor": 0.0749, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "ds|w8": {"floor": 0.124, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}}
+2026-12-17T18:34:01+0300 END main_profile.toml rc=0
+2026-12-17T18:34:01+0300 START main_table.toml
+dotnet table w1 block0 wall=0.45s cpu=0.4s steal=0.000 verified=True
+java table w1 block0 wall=4.69s cpu=4.7s steal=0.000 verified=True
+rust table w1 block0 wall=0.14s cpu=0.1s steal=0.000 verified=True
+python-A table w1 block0 wall=1.14s cpu=1.0s steal=0.000 verified=True
+python-native table w1 block0 wall=0.84s cpu=0.8s steal=0.000 verified=True
+go table w1 block0 wall=0.42s cpu=0.3s steal=0.003 verified=True
+python-B table w1 block0 wall=0.87s cpu=0.9s steal=0.000 verified=True
+rust table w1 block1 wall=0.09s cpu=0.1s steal=0.000 verified=True
+go table w1 block1 wall=0.24s cpu=0.2s steal=0.000 verified=True
+java table w1 block1 wall=4.35s cpu=4.3s steal=0.000 verified=True
+python-native table w1 block1 wall=0.85s cpu=0.8s steal=0.000 verified=True
+python-B table w1 block1 wall=0.89s cpu=0.9s steal=0.000 verified=True
+python-A table w1 block1 wall=0.85s cpu=0.8s steal=0.000 verified=True
+dotnet table w1 block1 wall=0.51s cpu=0.5s steal=0.000 verified=True
+rust table w1 block2 wall=0.09s cpu=0.1s steal=0.000 verified=True
+dotnet table w1 block2 wall=0.41s cpu=0.4s steal=0.000 verified=True
+go table w1 block2 wall=0.24s cpu=0.2s steal=0.000 verified=True
+python-native table w1 block2 wall=1.17s cpu=1.2s steal=0.000 verified=True
+java table w1 block2 wall=4.79s cpu=4.8s steal=0.000 verified=True
+python-B table w1 block2 wall=0.90s cpu=0.9s steal=0.000 verified=True
+python-A table w1 block2 wall=0.86s cpu=0.9s steal=0.000 verified=True
+go table w1 block3 wall=0.23s cpu=0.2s steal=0.000 verified=True
+python-native table w1 block3 wall=0.84s cpu=0.8s steal=0.000 verified=True
+python-B table w1 block3 wall=0.90s cpu=0.9s steal=0.000 verified=True
+dotnet table w1 block3 wall=0.39s cpu=0.4s steal=0.000 verified=True
+java table w1 block3 wall=4.83s cpu=4.8s steal=0.000 verified=True
+python-A table w1 block3 wall=0.89s cpu=0.9s steal=0.000 verified=True
+rust table w1 block3 wall=0.09s cpu=0.1s steal=0.000 verified=True
+rust table w1 block4 wall=0.10s cpu=0.1s steal=0.000 verified=True
+java table w1 block4 wall=5.07s cpu=5.1s steal=0.000 verified=True
+go table w1 block4 wall=0.22s cpu=0.2s steal=0.000 verified=True
+dotnet table w1 block4 wall=0.39s cpu=0.4s steal=0.000 verified=True
+python-native table w1 block4 wall=0.84s cpu=0.8s steal=0.000 verified=True
+python-B table w1 block4 wall=0.86s cpu=0.9s steal=0.000 verified=True
+python-A table w1 block4 wall=0.87s cpu=0.9s steal=0.001 verified=True
+python-B table w1 block5 wall=0.83s cpu=0.8s steal=0.000 verified=True
+python-A table w1 block5 wall=0.86s cpu=0.9s steal=0.000 verified=True
+java table w1 block5 wall=4.44s cpu=4.4s steal=0.000 verified=True
+go table w1 block5 wall=0.22s cpu=0.2s steal=0.000 verified=True
+rust table w1 block5 wall=0.09s cpu=0.1s steal=0.000 verified=True
+dotnet table w1 block5 wall=0.40s cpu=0.4s steal=0.000 verified=True
+python-native table w1 block5 wall=0.84s cpu=0.8s steal=0.000 verified=True
+rust table w1 block6 wall=0.12s cpu=0.1s steal=0.000 verified=True
+go table w1 block6 wall=0.26s cpu=0.3s steal=0.000 verified=True
+python-B table w1 block6 wall=0.85s cpu=0.8s steal=0.000 verified=True
+python-native table w1 block6 wall=0.81s cpu=0.8s steal=0.000 verified=True
+python-A table w1 block6 wall=0.88s cpu=0.9s steal=0.001 verified=True
+dotnet table w1 block6 wall=0.37s cpu=0.4s steal=0.000 verified=True
+java table w1 block6 wall=4.43s cpu=4.4s steal=0.000 verified=True
+rust table w1 block7 wall=0.10s cpu=0.1s steal=0.000 verified=True
+java table w1 block7 wall=4.27s cpu=4.3s steal=0.000 verified=True
+python-native table w1 block7 wall=0.86s cpu=0.9s steal=0.000 verified=True
+python-A table w1 block7 wall=0.81s cpu=0.8s steal=0.000 verified=True
+go table w1 block7 wall=0.21s cpu=0.2s steal=0.000 verified=True
+python-B table w1 block7 wall=0.84s cpu=0.8s steal=0.000 verified=True
+dotnet table w1 block7 wall=0.39s cpu=0.4s steal=0.000 verified=True
+dotnet table w1 block8 wall=0.37s cpu=0.4s steal=0.000 verified=True
+java table w1 block8 wall=4.30s cpu=4.3s steal=0.000 verified=True
+python-A table w1 block8 wall=0.92s cpu=0.9s steal=0.000 verified=True
+python-B table w1 block8 wall=0.85s cpu=0.8s steal=0.000 verified=True
+rust table w1 block8 wall=0.09s cpu=0.1s steal=0.000 verified=True
+go table w1 block8 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native table w1 block8 wall=0.81s cpu=0.8s steal=0.000 verified=True
+rust table w1 block9 wall=0.09s cpu=0.1s steal=0.000 verified=True
+python-B table w1 block9 wall=0.85s cpu=0.8s steal=0.000 verified=True
+dotnet table w1 block9 wall=0.37s cpu=0.4s steal=0.000 verified=True
+go table w1 block9 wall=0.22s cpu=0.2s steal=0.000 verified=True
+python-native table w1 block9 wall=0.90s cpu=0.9s steal=0.000 verified=True
+python-A table w1 block9 wall=0.83s cpu=0.8s steal=0.000 verified=True
+java table w1 block9 wall=4.31s cpu=4.3s steal=0.000 verified=True
+dotnet table w8 block0 wall=0.42s cpu=0.4s steal=0.000 verified=True
+rust table w8 block0 wall=0.10s cpu=0.1s steal=0.000 verified=True
+go table w8 block0 wall=0.19s cpu=0.3s steal=0.000 verified=True
+python-B table w8 block0 wall=0.87s cpu=1.6s steal=0.000 verified=True
+python-A table w8 block0 wall=0.90s cpu=1.7s steal=0.000 verified=True
+python-native table w8 block0 wall=0.87s cpu=1.8s steal=0.000 verified=True
+java table w8 block0 wall=1.82s cpu=5.1s steal=0.000 verified=True
+python-B table w8 block1 wall=0.89s cpu=1.7s steal=0.000 verified=True
+python-native table w8 block1 wall=0.83s cpu=1.7s steal=0.001 verified=True
+java table w8 block1 wall=1.83s cpu=5.1s steal=0.000 verified=True
+dotnet table w8 block1 wall=0.38s cpu=0.4s steal=0.000 verified=True
+python-A table w8 block1 wall=0.87s cpu=1.7s steal=0.000 verified=True
+rust table w8 block1 wall=0.10s cpu=0.1s steal=0.000 verified=True
+go table w8 block1 wall=0.18s cpu=0.3s steal=0.000 verified=True
+python-native table w8 block2 wall=0.86s cpu=1.7s steal=0.000 verified=True
+rust table w8 block2 wall=0.09s cpu=0.1s steal=0.000 verified=True
+go table w8 block2 wall=0.18s cpu=0.3s steal=0.000 verified=True
+dotnet table w8 block2 wall=0.40s cpu=0.4s steal=0.000 verified=True
+python-B table w8 block2 wall=0.84s cpu=1.7s steal=0.000 verified=True
+python-A table w8 block2 wall=0.87s cpu=1.7s steal=0.000 verified=True
+java table w8 block2 wall=1.84s cpu=5.2s steal=0.000 verified=True
+python-B table w8 block3 wall=0.90s cpu=1.7s steal=0.000 verified=True
+dotnet table w8 block3 wall=0.40s cpu=0.4s steal=0.000 verified=True
+rust table w8 block3 wall=0.10s cpu=0.1s steal=0.000 verified=True
+python-A table w8 block3 wall=0.92s cpu=1.7s steal=0.000 verified=True
+java table w8 block3 wall=2.00s cpu=5.5s steal=0.000 verified=True
+python-native table w8 block3 wall=0.88s cpu=1.7s steal=0.000 verified=True
+go table w8 block3 wall=0.19s cpu=0.3s steal=0.000 verified=True
+python-A table w8 block4 wall=0.86s cpu=1.7s steal=0.000 verified=True
+java table w8 block4 wall=1.91s cpu=5.5s steal=0.000 verified=True
+python-B table w8 block4 wall=0.93s cpu=1.8s steal=0.000 verified=True
+go table w8 block4 wall=0.19s cpu=0.3s steal=0.000 verified=True
+rust table w8 block4 wall=0.11s cpu=0.1s steal=0.000 verified=True
+dotnet table w8 block4 wall=0.41s cpu=0.4s steal=0.000 verified=True
+python-native table w8 block4 wall=0.95s cpu=1.8s steal=0.001 verified=True
+python-A table w8 block5 wall=0.89s cpu=1.8s steal=0.000 verified=True
+python-B table w8 block5 wall=0.86s cpu=1.7s steal=0.000 verified=True
+rust table w8 block5 wall=0.10s cpu=0.1s steal=0.000 verified=True
+python-native table w8 block5 wall=0.87s cpu=1.7s steal=0.000 verified=True
+java table w8 block5 wall=1.85s cpu=5.2s steal=0.001 verified=True
+dotnet table w8 block5 wall=0.39s cpu=0.4s steal=0.000 verified=True
+go table w8 block5 wall=0.18s cpu=0.3s steal=0.000 verified=True
+python-A table w8 block6 wall=0.91s cpu=1.7s steal=0.000 verified=True
+dotnet table w8 block6 wall=0.39s cpu=0.4s steal=0.000 verified=True
+python-native table w8 block6 wall=0.85s cpu=1.7s steal=0.000 verified=True
+java table w8 block6 wall=1.88s cpu=5.3s steal=0.000 verified=True
+rust table w8 block6 wall=0.10s cpu=0.1s steal=0.000 verified=True
+python-B table w8 block6 wall=0.85s cpu=1.7s steal=0.000 verified=True
+go table w8 block6 wall=0.18s cpu=0.3s steal=0.000 verified=True
+rust table w8 block7 wall=0.10s cpu=0.1s steal=0.000 verified=True
+dotnet table w8 block7 wall=0.40s cpu=0.4s steal=0.000 verified=True
+java table w8 block7 wall=1.95s cpu=5.5s steal=0.000 verified=True
+go table w8 block7 wall=0.19s cpu=0.3s steal=0.000 verified=True
+python-native table w8 block7 wall=0.89s cpu=1.7s steal=0.000 verified=True
+python-B table w8 block7 wall=0.85s cpu=1.7s steal=0.000 verified=True
+python-A table w8 block7 wall=0.89s cpu=1.7s steal=0.000 verified=True
+rust table w8 block8 wall=0.09s cpu=0.1s steal=0.000 verified=True
+python-A table w8 block8 wall=0.87s cpu=1.7s steal=0.000 verified=True
+python-native table w8 block8 wall=0.91s cpu=1.7s steal=0.000 verified=True
+go table w8 block8 wall=0.18s cpu=0.3s steal=0.000 verified=True
+dotnet table w8 block8 wall=0.39s cpu=0.4s steal=0.000 verified=True
+python-B table w8 block8 wall=0.84s cpu=1.7s steal=0.000 verified=True
+java table w8 block8 wall=1.86s cpu=5.3s steal=0.000 verified=True
+dotnet table w8 block9 wall=0.38s cpu=0.4s steal=0.000 verified=True
+python-native table w8 block9 wall=0.89s cpu=1.7s steal=0.000 verified=True
+rust table w8 block9 wall=0.10s cpu=0.1s steal=0.000 verified=True
+python-A table w8 block9 wall=0.90s cpu=1.7s steal=0.000 verified=True
+python-B table w8 block9 wall=0.85s cpu=1.7s steal=0.000 verified=True
+go table w8 block9 wall=0.19s cpu=0.3s steal=0.000 verified=True
+java table w8 block9 wall=1.86s cpu=5.2s steal=0.000 verified=True
+| cell | n | first run s | steady median s (IQR) | CPU s | peak RSS sum MB (sampled) | max steal | valid |
+|---|---|---|---|---|---|---|---|
+| dotnet|table|w1 | 10 | 0.45 | 0.39 (0.37-0.41) | 0.4 | 107 | 0.000 | yes |
+| dotnet|table|w8 | 10 | 0.42 | 0.39 (0.38-0.40) | 0.4 | 99 | 0.000 | yes |
+| go|table|w1 | 10 | 0.42 | 0.22 (0.22-0.24) | 0.2 | 106 | 0.003 | yes |
+| go|table|w8 | 10 | 0.19 | 0.18 (0.18-0.19) | 0.3 | 75 | 0.000 | yes |
+| java|table|w1 | 10 | 4.69 | 4.43 (4.31-4.81) | 4.4 | 277 | 0.000 | yes |
+| java|table|w8 | 10 | 1.82 | 1.86 (1.84-1.93) | 5.3 | 303 | 0.001 | yes |
+| python-A|table|w1 | 10 | 1.14 | 0.86 (0.84-0.88) | 0.9 | 212 | 0.001 | yes |
+| python-A|table|w8 | 10 | 0.90 | 0.89 (0.87-0.91) | 1.7 | 250 | 0.000 | yes |
+| python-B|table|w1 | 10 | 0.87 | 0.85 (0.84-0.90) | 0.9 | 209 | 0.000 | yes |
+| python-B|table|w8 | 10 | 0.87 | 0.85 (0.85-0.90) | 1.7 | 250 | 0.000 | yes |
+| python-native|table|w1 | 10 | 0.84 | 0.84 (0.82-0.88) | 0.8 | 209 | 0.000 | yes |
+| python-native|table|w8 | 10 | 0.87 | 0.88 (0.86-0.90) | 1.7 | 246 | 0.001 | yes |
+| rust|table|w1 | 10 | 0.14 | 0.09 (0.09-0.10) | 0.1 | 46 | 0.000 | yes |
+| rust|table|w8 | 10 | 0.10 | 0.10 (0.09-0.10) | 0.1 | 51 | 0.000 | yes |
+
+ratios (num/den; bootstrap 95% CI; A/A noise floor):
+
+A/A gate: {"table|w1": {"floor": 0.0468, "gate": "PASS"}, "table|w8": {"floor": 0.0605, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}}
+2026-12-17T18:37:46+0300 END main_table.toml rc=0
+2026-12-17T18:37:46+0300 START main_startup_small.toml
+python-B etl w1 block0 wall=1.68s cpu=1.6s steal=0.000 verified=False
+rust etl w1 block0 wall=1.01s cpu=1.0s steal=0.000 verified=False
+julia etl w1 block0 wall=28.96s cpu=28.8s steal=0.000 verified=False
+java etl w1 block0 wall=4.69s cpu=4.7s steal=0.000 verified=False
+python-A etl w1 block0 wall=1.58s cpu=1.6s steal=0.000 verified=False
+python-native etl w1 block0 wall=2.17s cpu=2.2s steal=0.000 verified=False
+go etl w1 block0 wall=1.43s cpu=1.4s steal=0.000 verified=False
+dotnet etl w1 block0 wall=1.34s cpu=1.3s steal=0.000 verified=False
+go etl w1 block1 wall=1.41s cpu=1.4s steal=0.000 verified=None
+dotnet etl w1 block1 wall=1.39s cpu=1.4s steal=0.000 verified=None
+python-native etl w1 block1 wall=2.21s cpu=2.2s steal=0.000 verified=None
+python-A etl w1 block1 wall=1.54s cpu=1.5s steal=0.000 verified=None
+rust etl w1 block1 wall=0.94s cpu=0.9s steal=0.000 verified=None
+python-B etl w1 block1 wall=1.47s cpu=1.5s steal=0.000 verified=None
+java etl w1 block1 wall=4.72s cpu=4.7s steal=0.000 verified=None
+julia etl w1 block1 wall=28.15s cpu=28.1s steal=0.000 verified=None
+python-A etl w1 block2 wall=1.64s cpu=1.6s steal=0.000 verified=None
+java etl w1 block2 wall=4.78s cpu=4.8s steal=0.000 verified=None
+python-B etl w1 block2 wall=1.54s cpu=1.5s steal=0.001 verified=None
+go etl w1 block2 wall=1.44s cpu=1.4s steal=0.000 verified=None
+python-native etl w1 block2 wall=2.11s cpu=2.1s steal=0.001 verified=None
+rust etl w1 block2 wall=0.87s cpu=0.9s steal=0.000 verified=None
+julia etl w1 block2 wall=28.21s cpu=28.2s steal=0.000 verified=None
+dotnet etl w1 block2 wall=1.36s cpu=1.3s steal=0.000 verified=None
+go etl w1 block3 wall=1.40s cpu=1.4s steal=0.000 verified=None
+julia etl w1 block3 wall=28.13s cpu=28.1s steal=0.000 verified=None
+dotnet etl w1 block3 wall=1.37s cpu=1.4s steal=0.000 verified=None
+java etl w1 block3 wall=4.59s cpu=4.6s steal=0.000 verified=None
+python-B etl w1 block3 wall=1.49s cpu=1.5s steal=0.000 verified=None
+python-A etl w1 block3 wall=1.43s cpu=1.4s steal=0.000 verified=None
+rust etl w1 block3 wall=0.92s cpu=0.9s steal=0.000 verified=None
+python-native etl w1 block3 wall=2.07s cpu=2.1s steal=0.000 verified=None
+python-A etl w1 block4 wall=1.45s cpu=1.4s steal=0.000 verified=None
+julia etl w1 block4 wall=28.17s cpu=28.2s steal=0.000 verified=None
+go etl w1 block4 wall=1.44s cpu=1.4s steal=0.001 verified=None
+dotnet etl w1 block4 wall=1.36s cpu=1.3s steal=0.000 verified=None
+java etl w1 block4 wall=4.59s cpu=4.6s steal=0.000 verified=None
+python-native etl w1 block4 wall=2.20s cpu=2.2s steal=0.000 verified=None
+rust etl w1 block4 wall=0.85s cpu=0.8s steal=0.000 verified=None
+python-B etl w1 block4 wall=2.09s cpu=2.1s steal=0.000 verified=None
+rust etl w1 block5 wall=1.00s cpu=1.0s steal=0.000 verified=None
+go etl w1 block5 wall=1.39s cpu=1.4s steal=0.000 verified=None
+python-B etl w1 block5 wall=1.52s cpu=1.5s steal=0.001 verified=None
+python-native etl w1 block5 wall=2.04s cpu=2.0s steal=0.000 verified=None
+python-A etl w1 block5 wall=1.43s cpu=1.4s steal=0.000 verified=None
+julia etl w1 block5 wall=28.37s cpu=28.4s steal=0.000 verified=None
+java etl w1 block5 wall=4.73s cpu=4.7s steal=0.000 verified=None
+dotnet etl w1 block5 wall=1.81s cpu=1.8s steal=0.000 verified=None
+python-native etl w1 block6 wall=2.13s cpu=2.1s steal=0.000 verified=None
+python-B etl w1 block6 wall=1.47s cpu=1.5s steal=0.000 verified=None
+java etl w1 block6 wall=4.59s cpu=4.6s steal=0.000 verified=None
+julia etl w1 block6 wall=28.04s cpu=28.0s steal=0.000 verified=None
+rust etl w1 block6 wall=0.96s cpu=1.0s steal=0.000 verified=None
+python-A etl w1 block6 wall=1.47s cpu=1.5s steal=0.001 verified=None
+go etl w1 block6 wall=1.49s cpu=1.5s steal=0.000 verified=None
+dotnet etl w1 block6 wall=1.33s cpu=1.3s steal=0.000 verified=None
+dotnet etl w1 block7 wall=1.33s cpu=1.3s steal=0.000 verified=None
+rust etl w1 block7 wall=0.95s cpu=0.9s steal=0.000 verified=None
+julia etl w1 block7 wall=28.27s cpu=28.3s steal=0.000 verified=None
+go etl w1 block7 wall=1.42s cpu=1.4s steal=0.000 verified=None
+python-native etl w1 block7 wall=2.74s cpu=2.7s steal=0.002 verified=None
+java etl w1 block7 wall=5.92s cpu=5.8s steal=0.003 verified=None
+python-B etl w1 block7 wall=2.00s cpu=2.0s steal=0.001 verified=None
+python-A etl w1 block7 wall=1.66s cpu=1.7s steal=0.000 verified=None
+go etl w1 block8 wall=1.42s cpu=1.4s steal=0.000 verified=None
+python-native etl w1 block8 wall=2.12s cpu=2.1s steal=0.001 verified=None
+python-B etl w1 block8 wall=1.77s cpu=1.8s steal=0.001 verified=None
+python-A etl w1 block8 wall=1.45s cpu=1.4s steal=0.000 verified=None
+julia etl w1 block8 wall=28.88s cpu=28.8s steal=0.000 verified=None
+java etl w1 block8 wall=5.92s cpu=4.9s steal=0.000 verified=None
+dotnet etl w1 block8 wall=1.53s cpu=1.4s steal=0.000 verified=None
+rust etl w1 block8 wall=1.15s cpu=1.1s steal=0.000 verified=None
+java etl w1 block9 wall=4.88s cpu=4.8s steal=0.000 verified=None
+python-native etl w1 block9 wall=2.56s cpu=2.3s steal=0.000 verified=None
+python-B etl w1 block9 wall=1.86s cpu=1.6s steal=0.000 verified=None
+julia etl w1 block9 wall=30.29s cpu=28.8s steal=0.000 verified=None
+go etl w1 block9 wall=1.61s cpu=1.5s steal=0.000 verified=None
+python-A etl w1 block9 wall=2.33s cpu=1.8s steal=0.001 verified=None
+dotnet etl w1 block9 wall=1.83s cpu=1.6s steal=0.000 verified=None
+rust etl w1 block9 wall=1.12s cpu=1.0s steal=0.000 verified=None
+python-native etl w8 block0 wall=2.49s cpu=2.9s steal=0.000 verified=False
+go etl w8 block0 wall=1.48s cpu=1.6s steal=0.000 verified=False
+rust etl w8 block0 wall=0.97s cpu=0.9s steal=0.000 verified=False
+python-B etl w8 block0 wall=1.81s cpu=2.5s steal=0.001 verified=False
+dotnet etl w8 block0 wall=1.41s cpu=1.5s steal=0.000 verified=False
+python-A etl w8 block0 wall=1.79s cpu=2.5s steal=0.000 verified=False
+java etl w8 block0 wall=2.35s cpu=4.7s steal=0.000 verified=False
+julia etl w8 block0 wall=28.36s cpu=31.2s steal=0.000 verified=False
+python-B etl w8 block1 wall=1.63s cpu=2.4s steal=0.000 verified=None
+dotnet etl w8 block1 wall=1.54s cpu=1.8s steal=0.000 verified=None
+rust etl w8 block1 wall=1.19s cpu=1.1s steal=0.000 verified=None
+python-A etl w8 block1 wall=1.88s cpu=2.4s steal=0.000 verified=None
+java etl w8 block1 wall=2.28s cpu=5.4s steal=0.001 verified=None
+python-native etl w8 block1 wall=2.59s cpu=2.7s steal=0.000 verified=None
+go etl w8 block1 wall=1.44s cpu=1.5s steal=0.000 verified=None
+julia etl w8 block1 wall=28.72s cpu=31.4s steal=0.000 verified=None
+rust etl w8 block2 wall=1.19s cpu=1.1s steal=0.000 verified=None
+python-A etl w8 block2 wall=1.74s cpu=2.3s steal=0.000 verified=None
+dotnet etl w8 block2 wall=1.52s cpu=1.7s steal=0.000 verified=None
+julia etl w8 block2 wall=27.77s cpu=31.0s steal=0.000 verified=None
+java etl w8 block2 wall=2.05s cpu=5.2s steal=0.000 verified=None
+go etl w8 block2 wall=1.41s cpu=1.5s steal=0.000 verified=None
+python-native etl w8 block2 wall=2.31s cpu=2.9s steal=0.000 verified=None
+python-B etl w8 block2 wall=1.66s cpu=2.5s steal=0.000 verified=None
+dotnet etl w8 block3 wall=1.33s cpu=1.5s steal=0.000 verified=None
+rust etl w8 block3 wall=1.03s cpu=1.0s steal=0.000 verified=None
+python-B etl w8 block3 wall=1.64s cpu=2.5s steal=0.001 verified=None
+java etl w8 block3 wall=2.08s cpu=5.3s steal=0.000 verified=None
+python-A etl w8 block3 wall=1.63s cpu=2.4s steal=0.000 verified=None
+julia etl w8 block3 wall=27.04s cpu=30.9s steal=0.000 verified=None
+python-native etl w8 block3 wall=2.19s cpu=2.7s steal=0.000 verified=None
+go etl w8 block3 wall=1.41s cpu=1.5s steal=0.001 verified=None
+go etl w8 block4 wall=1.39s cpu=1.5s steal=0.000 verified=None
+python-native etl w8 block4 wall=2.23s cpu=2.7s steal=0.000 verified=None
+java etl w8 block4 wall=1.98s cpu=5.2s steal=0.000 verified=None
+rust etl w8 block4 wall=0.94s cpu=0.9s steal=0.000 verified=None
+julia etl w8 block4 wall=26.74s cpu=30.2s steal=0.000 verified=None
+python-B etl w8 block4 wall=1.59s cpu=2.4s steal=0.000 verified=None
+dotnet etl w8 block4 wall=1.36s cpu=1.5s steal=0.001 verified=None
+python-A etl w8 block4 wall=1.54s cpu=2.4s steal=0.000 verified=None
+python-A etl w8 block5 wall=1.58s cpu=2.4s steal=0.000 verified=None
+java etl w8 block5 wall=2.07s cpu=5.3s steal=0.000 verified=None
+python-native etl w8 block5 wall=2.28s cpu=2.8s steal=0.000 verified=None
+python-B etl w8 block5 wall=1.63s cpu=2.4s steal=0.000 verified=None
+rust etl w8 block5 wall=0.95s cpu=0.9s steal=0.000 verified=None
+julia etl w8 block5 wall=27.04s cpu=30.5s steal=0.000 verified=None
+dotnet etl w8 block5 wall=1.32s cpu=1.5s steal=0.000 verified=None
+go etl w8 block5 wall=1.39s cpu=1.5s steal=0.000 verified=None
+python-native etl w8 block6 wall=2.26s cpu=3.0s steal=0.000 verified=None
+dotnet etl w8 block6 wall=1.32s cpu=1.5s steal=0.000 verified=None
+python-A etl w8 block6 wall=1.55s cpu=2.3s steal=0.000 verified=None
+python-B etl w8 block6 wall=1.50s cpu=2.2s steal=0.001 verified=None
+julia etl w8 block6 wall=26.89s cpu=30.2s steal=0.000 verified=None
+java etl w8 block6 wall=1.98s cpu=5.0s steal=0.001 verified=None
+rust etl w8 block6 wall=0.95s cpu=0.9s steal=0.000 verified=None
+go etl w8 block6 wall=1.35s cpu=1.5s steal=0.000 verified=None
+java etl w8 block7 wall=1.94s cpu=5.2s steal=0.000 verified=None
+dotnet etl w8 block7 wall=1.32s cpu=1.4s steal=0.000 verified=None
+rust etl w8 block7 wall=0.91s cpu=0.9s steal=0.000 verified=None
+python-B etl w8 block7 wall=1.63s cpu=2.4s steal=0.000 verified=None
+go etl w8 block7 wall=1.39s cpu=1.5s steal=0.000 verified=None
+python-A etl w8 block7 wall=1.56s cpu=2.4s steal=0.000 verified=None
+python-native etl w8 block7 wall=2.08s cpu=2.6s steal=0.000 verified=None
+julia etl w8 block7 wall=27.07s cpu=30.6s steal=0.000 verified=None
+python-B etl w8 block8 wall=1.61s cpu=2.4s steal=0.000 verified=None
+python-A etl w8 block8 wall=1.50s cpu=2.3s steal=0.000 verified=None
+java etl w8 block8 wall=1.95s cpu=5.3s steal=0.000 verified=None
+rust etl w8 block8 wall=0.99s cpu=1.0s steal=0.000 verified=None
+go etl w8 block8 wall=1.43s cpu=1.5s steal=0.000 verified=None
+julia etl w8 block8 wall=26.69s cpu=30.2s steal=0.000 verified=None
+dotnet etl w8 block8 wall=1.32s cpu=1.5s steal=0.000 verified=None
+python-native etl w8 block8 wall=2.14s cpu=2.6s steal=0.001 verified=None
+rust etl w8 block9 wall=0.93s cpu=0.9s steal=0.000 verified=None
+dotnet etl w8 block9 wall=1.27s cpu=1.4s steal=0.000 verified=None
+go etl w8 block9 wall=1.39s cpu=1.5s steal=0.000 verified=None
+python-native etl w8 block9 wall=2.17s cpu=2.7s steal=0.000 verified=None
+julia etl w8 block9 wall=27.19s cpu=31.0s steal=0.000 verified=None
+python-B etl w8 block9 wall=1.61s cpu=2.3s steal=0.001 verified=None
+python-A etl w8 block9 wall=1.56s cpu=2.3s steal=0.000 verified=None
+java etl w8 block9 wall=1.96s cpu=5.2s steal=0.000 verified=None
+| cell | n | first run s | steady median s (IQR) | CPU s | peak RSS sum MB (sampled) | max steal | valid |
+|---|---|---|---|---|---|---|---|
+| dotnet|etl|w1 | 10 | 1.34 | 1.37 (1.35-1.67) | 1.4 | 509 | 0.000 | INVALID |
+| dotnet|etl|w8 | 10 | 1.41 | 1.32 (1.32-1.44) | 1.5 | 407 | 0.001 | INVALID |
+| go|etl|w1 | 10 | 1.43 | 1.42 (1.41-1.47) | 1.4 | 427 | 0.001 | INVALID |
+| go|etl|w8 | 10 | 1.48 | 1.39 (1.39-1.42) | 1.5 | 419 | 0.001 | INVALID |
+| java|etl|w1 | 10 | 4.69 | 4.73 (4.59-5.40) | 4.7 | 422 | 0.003 | INVALID |
+| java|etl|w8 | 10 | 2.35 | 1.98 (1.95-2.07) | 5.2 | 449 | 0.001 | INVALID |
+| julia|etl|w1 | 10 | 28.96 | 28.21 (28.14-28.62) | 28.2 | 1042 | 0.000 | INVALID |
+| julia|etl|w8 | 10 | 28.36 | 27.04 (26.82-27.48) | 30.8 | 997 | 0.000 | INVALID |
+| python-A|etl|w1 | 10 | 1.58 | 1.47 (1.44-1.65) | 1.5 | 519 | 0.001 | INVALID |
+| python-A|etl|w8 | 10 | 1.79 | 1.56 (1.55-1.69) | 2.4 | 859 | 0.000 | INVALID |
+| python-B|etl|w1 | 10 | 1.68 | 1.54 (1.48-1.93) | 1.6 | 523 | 0.001 | INVALID |
+| python-B|etl|w8 | 10 | 1.81 | 1.63 (1.60-1.63) | 2.4 | 858 | 0.001 | INVALID |
+| python-native|etl|w1 | 10 | 2.17 | 2.13 (2.09-2.38) | 2.1 | 471 | 0.002 | INVALID |
+| python-native|etl|w8 | 10 | 2.49 | 2.23 (2.15-2.29) | 2.7 | 702 | 0.001 | INVALID |
+| rust|etl|w1 | 10 | 1.01 | 0.95 (0.89-1.06) | 0.9 | 315 | 0.000 | INVALID |
+| rust|etl|w8 | 10 | 0.97 | 0.95 (0.93-1.11) | 0.9 | 327 | 0.000 | INVALID |
+
+ratios (num/den; bootstrap 95% CI; A/A noise floor):
+
+A/A gate: {"etl|w1": {"floor": 0.2152, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "etl|w8": {"floor": 0.0774, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}}
+2026-12-17T18:51:35+0300 END main_startup_small.toml rc=0
+2026-12-17T18:51:35+0300 START main_stress
+2026-12-17 18:51:35 MAIN stress driver start; phases ['download', 'scale12', 'oversub', 'faults', 'skew', 'scale48', 'repeated', 'scale168', 'memcap']
+2026-12-17 18:51:35 === phase download
+2026-12-17 18:51:35 download: 168/168 hours present; total bytes 13339855553
+2026-12-17 18:51:35 === phase scale12
+2026-12-17 18:54:47 scale12|python-native|w8 ok wall=36.819 verified=True
+2026-12-17 18:55:51 scale12|go|w8 ok wall=19.069 verified=True
+2026-12-17 18:56:52 scale12|python|w8 ok wall=18.113 verified=True
+2026-12-17 18:58:50 scale12|julia|w8 ok wall=76.601 verified=True
+2026-12-17 18:59:49 scale12|java|w8 ok wall=15.722 verified=True
+2026-12-17 19:00:45 scale12|rust|w8 ok wall=12.596 verified=True
+2026-12-17 19:01:45 scale12|dotnet|w8 ok wall=15.443 verified=True
+2026-12-17 19:01:45 === phase oversub
+2026-12-17 19:02:18 oversub_w16|rust|w16 ok wall=11.209 verified=None
+2026-12-17 19:03:56 oversub_w16|julia|w16 ok wall=76.083 verified=None
+2026-12-17 19:04:35 oversub_w16|python|w16 ok wall=17.168 verified=None
+2026-12-17 19:05:10 oversub_w16|dotnet|w16 ok wall=14.125 verified=None
+2026-12-17 19:05:49 oversub_w16|go|w16 ok wall=17.103 verified=None
+2026-12-17 19:06:25 oversub_w16|java|w16 ok wall=14.425 verified=None
+2026-12-17 19:07:17 oversub_w16|python-native|w16 ok wall=30.863 verified=None
+2026-12-17 19:08:15 oversub_w32|python-native|w32 ok wall=36.046 verified=None
+2026-12-17 19:08:50 oversub_w32|java|w32 ok wall=14.474 verified=None
+2026-12-17 19:09:20 oversub_w32|rust|w32 ok wall=9.137 verified=None
+2026-12-17 19:10:58 oversub_w32|julia|w32 ok wall=76.485 verified=None
+2026-12-17 19:11:33 oversub_w32|dotnet|w32 ok wall=13.678 verified=None
+2026-12-17 19:12:11 oversub_w32|go|w32 ok wall=16.659 verified=None
+2026-12-17 19:12:47 oversub_w32|python|w32 ok wall=14.879 verified=None
+2026-12-17 19:12:47 === phase faults
+2026-12-17 19:14:11 faults_1pct|rust|w8 ok wall=11.571 verified=True
+2026-12-17 19:14:55 faults_1pct|go|w8 ok wall=21.302 verified=True
+2026-12-17 19:15:54 faults_1pct|python-native|w8 ok wall=36.432 verified=True
+2026-12-17 19:16:33 faults_1pct|dotnet|w8 invalid_output wall=16.345 verified=False
+2026-12-17 19:17:56 faults_1pct|julia|w8 driver_error wall=82.978 verified=None
+2026-12-17 19:18:40 faults_1pct|python|w8 ok wall=20.913 verified=True
+2026-12-17 19:19:21 faults_1pct|java|w8 invalid_output wall=19.213 verified=False
+2026-12-17 19:21:12 faults_10pct|dotnet|w8 invalid_output wall=18.092 verified=False
+2026-12-17 19:21:56 faults_10pct|rust|w8 ok wall=13.92 verified=True
+2026-12-17 19:22:48 faults_10pct|python|w8 ok wall=21.5 verified=True
+2026-12-17 19:23:42 faults_10pct|go|w8 ok wall=23.508 verified=True
+2026-12-17 19:24:32 faults_10pct|java|w8 invalid_output wall=20.17 verified=False
+2026-12-17 19:25:48 faults_10pct|julia|w8 crash(exit=1) wall=75.791 verified=None
+2026-12-17 19:26:58 faults_10pct|python-native|w8 ok wall=39.467 verified=True
+2026-12-17 19:26:58 === phase skew
+2026-12-17 19:30:07 skew_hot|julia|w8 ok wall=96.215 verified=None
+2026-12-17 19:30:56 skew_hot|rust|w8 ok wall=23.231 verified=None
+2026-12-17 19:31:49 skew_hot|java|w8 ok wall=28.323 verified=None
+2026-12-17 19:32:50 skew_hot|python|w8 ok wall=36.306 verified=None
+2026-12-17 19:33:56 skew_hot|go|w8 ok wall=40.025 verified=None
+2026-12-17 19:34:44 skew_hot|dotnet|w8 ok wall=22.954 verified=None
+2026-12-17 19:36:15 skew_hot|python-native|w8 ok wall=65.315 verified=None
+2026-12-17 19:36:15 === phase scale48
+2026-12-17 19:40:41 oracle failed scale48 rc=1 ~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/datasets/gharchive/oracle_duckdb.py", line 43, in build
+    assert bad == 0 and dups == 0, f"oracle requires clean input (bad={bad}, dups={dups})"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: oracle requires clean input (bad=0, dups=5)
+2026-12-17 19:41:03 clickhouse oracle failed scale48 rc=1 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/datasets/gharchive/oracle_clickhouse.py", line 53, in build
+    assert bad == 0 and dups == 0, f"oracle requires clean input (bad={bad}, dups={dups})"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: oracle requires clean input (bad=0, dups=5)
+2026-12-17 19:43:11 scale48|rust|w8 ok wall=39.207 verified=None
+2026-12-17 19:45:27 scale48|dotnet|w8 ok wall=48.386 verified=None
+2026-12-17 19:48:06 scale48|go|w8 ok wall=66.309 verified=None
+2026-12-17 19:50:34 scale48|python|w8 ok wall=57.505 verified=None
+2026-12-17 19:54:17 scale48|python-native|w8 ok wall=133.679 verified=None
+2026-12-17 19:59:34 scale48|julia|w8 ok wall=229.365 verified=None
+2026-12-17 20:01:47 scale48|java|w8 ok wall=45.877 verified=None
+2026-12-17 20:01:47 === phase repeated
+2026-12-17 20:02:29 repeated12h|go|w8|rep0 ok wall=19.546 verified=None
+2026-12-17 20:03:02 repeated12h|rust|w8|rep0 ok wall=11.677 verified=None
+2026-12-17 20:03:42 repeated12h|python|w8|rep0 ok wall=17.875 verified=None
+2026-12-17 20:04:40 repeated12h|python-native|w8|rep0 ok wall=36.009 verified=None
+2026-12-17 20:05:18 repeated12h|java|w8|rep0 ok wall=16.698 verified=None
+2026-12-17 20:05:54 repeated12h|dotnet|w8|rep0 ok wall=14.663 verified=None
+2026-12-17 20:07:31 repeated12h|julia|w8|rep0 ok wall=74.036 verified=None
+2026-12-17 20:08:07 repeated12h|rust|w8|rep1 ok wall=12.657 verified=None
+2026-12-17 20:08:49 repeated12h|python|w8|rep1 ok wall=19.055 verified=None
+2026-12-17 20:09:50 repeated12h|python-native|w8|rep1 ok wall=39.672 verified=None
+2026-12-17 20:10:32 repeated12h|java|w8|rep1 ok wall=18.878 verified=None
+2026-12-17 20:11:08 repeated12h|dotnet|w8|rep1 ok wall=13.904 verified=None
+2026-12-17 20:12:47 repeated12h|julia|w8|rep1 ok wall=77.842 verified=None
+2026-12-17 20:13:28 repeated12h|go|w8|rep1 ok wall=19.574 verified=None
+2026-12-17 20:14:07 repeated12h|python|w8|rep2 ok wall=18.09 verified=None
+2026-12-17 20:15:05 repeated12h|python-native|w8|rep2 ok wall=35.877 verified=None
+2026-12-17 20:15:41 repeated12h|java|w8|rep2 ok wall=15.871 verified=None
+2026-12-17 20:16:16 repeated12h|dotnet|w8|rep2 ok wall=13.169 verified=None
+2026-12-17 20:17:49 repeated12h|julia|w8|rep2 ok wall=72.332 verified=None
+2026-12-17 20:18:29 repeated12h|go|w8|rep2 ok wall=19.276 verified=None
+2026-12-17 20:19:02 repeated12h|rust|w8|rep2 ok wall=11.109 verified=None
+2026-12-17 20:19:58 repeated12h|python-native|w8|rep3 ok wall=34.382 verified=None
+2026-12-17 20:20:36 repeated12h|java|w8|rep3 ok wall=17.118 verified=None
+2026-12-17 20:21:12 repeated12h|dotnet|w8|rep3 ok wall=14.802 verified=None
+2026-12-17 20:22:50 repeated12h|julia|w8|rep3 ok wall=76.357 verified=None
+2026-12-17 20:23:34 repeated12h|go|w8|rep3 ok wall=20.775 verified=None
+2026-12-17 20:24:09 repeated12h|rust|w8|rep3 ok wall=12.678 verified=None
+2026-12-17 20:24:51 repeated12h|python|w8|rep3 ok wall=20.14 verified=None
+2026-12-17 20:25:28 repeated12h|java|w8|rep4 ok wall=16.755 verified=None
+2026-12-17 20:26:04 repeated12h|dotnet|w8|rep4 ok wall=13.558 verified=None
+2026-12-17 20:27:40 repeated12h|julia|w8|rep4 ok wall=75.046 verified=None
+2026-12-17 20:28:23 repeated12h|go|w8|rep4 ok wall=21.043 verified=None
+2026-12-17 20:28:57 repeated12h|rust|w8|rep4 ok wall=11.769 verified=None
+2026-12-17 20:29:36 repeated12h|python|w8|rep4 ok wall=17.947 verified=None
+2026-12-17 20:30:33 repeated12h|python-native|w8|rep4 ok wall=35.202 verified=None
+2026-12-17 20:31:09 repeated12h|dotnet|w8|rep5 ok wall=14.688 verified=None
+2026-12-17 20:32:42 repeated12h|julia|w8|rep5 ok wall=71.479 verified=None
+2026-12-17 20:33:24 repeated12h|go|w8|rep5 ok wall=20.338 verified=None
+2026-12-17 20:33:56 repeated12h|rust|w8|rep5 ok wall=11.265 verified=None
+2026-12-17 20:34:35 repeated12h|python|w8|rep5 ok wall=17.637 verified=None
+2026-12-17 20:35:31 repeated12h|python-native|w8|rep5 ok wall=34.841 verified=None
+2026-12-17 20:36:09 repeated12h|java|w8|rep5 ok wall=16.93 verified=None
+2026-12-17 20:37:45 repeated12h|julia|w8|rep6 ok wall=74.844 verified=None
+2026-12-17 20:38:29 repeated12h|go|w8|rep6 ok wall=20.504 verified=None
+2026-12-17 20:39:03 repeated12h|rust|w8|rep6 ok wall=12.398 verified=None
+2026-12-17 20:39:44 repeated12h|python|w8|rep6 ok wall=19.338 verified=None
+2026-12-17 20:40:43 repeated12h|python-native|w8|rep6 ok wall=36.888 verified=None
+2026-12-17 20:41:19 repeated12h|java|w8|rep6 ok wall=15.437 verified=None
+2026-12-17 20:41:54 repeated12h|dotnet|w8|rep6 ok wall=13.105 verified=None
+2026-12-17 20:42:36 repeated12h|go|w8|rep7 ok wall=19.058 verified=None
+2026-12-17 20:43:09 repeated12h|rust|w8|rep7 ok wall=11.826 verified=None
+2026-12-17 20:43:49 repeated12h|python|w8|rep7 ok wall=18.358 verified=None
+2026-12-17 20:44:46 repeated12h|python-native|w8|rep7 ok wall=35.542 verified=None
+2026-12-17 20:45:22 repeated12h|java|w8|rep7 ok wall=15.2 verified=None
+2026-12-17 20:45:58 repeated12h|dotnet|w8|rep7 ok wall=14.527 verified=None
+2026-12-17 20:47:29 repeated12h|julia|w8|rep7 ok wall=70.156 verified=None
+2026-12-17 20:48:01 repeated12h|rust|w8|rep8 ok wall=10.996 verified=None
+2026-12-17 20:48:41 repeated12h|python|w8|rep8 ok wall=18.981 verified=None
+2026-12-17 20:49:37 repeated12h|python-native|w8|rep8 ok wall=35.031 verified=None
+2026-12-17 20:50:14 repeated12h|java|w8|rep8 ok wall=15.299 verified=None
+2026-12-17 20:50:48 repeated12h|dotnet|w8|rep8 ok wall=13.006 verified=None
+2026-12-17 20:52:26 repeated12h|julia|w8|rep8 ok wall=77.466 verified=None
+2026-12-17 20:53:09 repeated12h|go|w8|rep8 ok wall=20.058 verified=None
+2026-12-17 20:53:49 repeated12h|python|w8|rep9 ok wall=19.077 verified=None
+2026-12-17 20:54:48 repeated12h|python-native|w8|rep9 ok wall=36.939 verified=None
+2026-12-17 20:55:25 repeated12h|java|w8|rep9 ok wall=15.987 verified=None
+2026-12-17 20:56:01 repeated12h|dotnet|w8|rep9 ok wall=14.892 verified=None
+2026-12-17 20:57:33 repeated12h|julia|w8|rep9 ok wall=70.906 verified=None
+2026-12-17 20:58:14 repeated12h|go|w8|rep9 ok wall=19.167 verified=None
+2026-12-17 20:58:47 repeated12h|rust|w8|rep9 ok wall=12.603 verified=None
+2026-12-17 20:58:48 === phase scale168
+2026-12-17 21:11:57 oracle failed scale168 rc=1     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not write file "/workspace/go-data-lab/scratch/main-stress/duckdb_tmp/duckdb_temp_924437_0_storage_DEFAULT-5.tmp": No space left on device
+2026-12-17 21:13:06 clickhouse oracle failed scale168 rc=1 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/datasets/gharchive/oracle_clickhouse.py", line 53, in build
+    assert bad == 0 and dups == 0, f"oracle requires clean input (bad={bad}, dups={dups})"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: oracle requires clean input (bad=0, dups=13)
+2026-12-17 21:24:37 scale168|python-native|w8 ok wall=414.223 verified=None
+2026-12-17 21:31:48 scale168|rust|w8 ok wall=133.477 verified=None
+2026-12-17 21:40:07 scale168|go|w8 ok wall=215.922 verified=None
+2026-12-17 21:56:12 scale168|julia|w8 ok wall=690.335 verified=None
+2026-12-17 22:03:57 scale168|python|w8 ok wall=182.983 verified=None
+2026-12-17 23:33:57 scale168|dotnet|w8 timeout wall=5400.178 verified=None
+2026-12-18 01:03:57 scale168|java|w8 timeout wall=5400.233 verified=None
+2026-12-18 01:03:57 === phase memcap
+2026-12-18 01:04:12 memcap2G|python-native|w8 crash(exit=1) wall=14.775 verified=None
+2026-12-18 01:04:15 memcap2G|python|w8 crash(exit=1) wall=2.835 verified=None
+2026-12-18 01:04:15 memcap2G|rust|w8 crash(exit=-6) wall=0.372 verified=None
+2026-12-18 01:04:19 memcap2G|dotnet|w8 crash(exit=1) wall=3.618 verified=None
+2026-12-18 01:04:19 memcap2G|dotnet|w8|rlimit_as crash(exit=-6) wall=0.231 verified=None
+2026-12-18 01:06:19 memcap2G|julia|w8 ok wall=97.158 verified=True
+2026-12-18 01:36:19 memcap2G|julia|w8|rlimit_as timeout wall=1800.008 verified=None
+2026-12-18 01:37:10 memcap2G|go|w8 ok wall=28.295 verified=True
+2026-12-18 01:37:10 memcap2G|go|w8|rlimit_as crash(exit=2) wall=0.111 verified=None
+2026-12-18 01:37:49 memcap2G|java|w8 ok wall=16.368 verified=True
+2026-12-18 01:37:49 memcap2G|java|w8|rlimit_as crash(exit=1) wall=0.018 verified=None
+2026-12-18 01:38:08 memcap4G|python|w8 crash(exit=-6) wall=18.921 verified=None
+2026-12-18 01:38:45 memcap4G|java|w8 ok wall=16.484 verified=True
+2026-12-18 01:38:45 memcap4G|java|w8|rlimit_as crash(exit=1) wall=0.018 verified=None
+2026-12-18 01:40:23 memcap4G|julia|w8 ok wall=77.491 verified=True
+2026-12-18 01:40:35 memcap4G|julia|w8|rlimit_as crash(exit=-6) wall=12.105 verified=None
+2026-12-18 01:40:43 memcap4G|dotnet|w8 crash(exit=1) wall=8.243 verified=None
+2026-12-18 01:40:43 memcap4G|dotnet|w8|rlimit_as crash(exit=-6) wall=0.087 verified=None
+2026-12-18 01:41:23 memcap4G|go|w8 ok wall=19.098 verified=True
+2026-12-18 01:41:25 memcap4G|go|w8|rlimit_as crash(exit=2) wall=1.163 verified=None
+2026-12-18 01:41:26 memcap4G|rust|w8 crash(exit=-6) wall=1.011 verified=None
+2026-12-18 01:42:23 memcap4G|python-native|w8 ok wall=36.611 verified=True
+2026-12-18 01:42:23 DONE
+2026-12-18T01:42:23+0300 END main_stress rc=0
+2026-12-18T01:42:23+0300 CHAIN_DONE

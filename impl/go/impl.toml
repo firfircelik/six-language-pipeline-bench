@@ -1,0 +1,54 @@
+# Declarative description of one implementation. The harness reads ONLY this file (plus the CONTRACT) to build, run, size and describe it.
+[impl]
+name = "go"
+lang = "go"
+track = "production"          # production | native (see PROTOCOL.md section 2); labels are per stage in [[lib]]
+runtime = "go1.27.3, CGO off"
+
+[build]
+cmd = ["bash", "-c", "cd {root}/impl/go && CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/godata . && (cd iceberg && CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ../bin/godata-iceberg .)"]
+
+[stage.version]
+cmd = ["{root}/impl/go/bin/godata", "version"]
+[stage.etl]
+cmd = ["{root}/impl/go/bin/godata", "etl", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/go/bin/godata", "ds", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/go/bin/godata-iceberg", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+GOGC = "100"
+[env.w1]
+GOMAXPROCS = "1"
+[env.w8]
+GOMAXPROCS = "8"
+
+[artifact]
+paths = ["impl/go/bin/godata", "impl/go/bin/godata-iceberg"]       # runnable closed package incl. runtime (static binaries)
+[loc]
+globs = ["impl/go/*.go", "impl/go/iceberg/*.go"]
+exclude = ["*_test.go"]
+
+[[lib]]
+name = "arrow-go"
+version = "v18.9.0"
+role = "parquet/arrow codec + compute"
+engine = "native Go (arrow-go)"
+track = "format-codec"
+license = "Apache-2.0"
+[[lib]]
+name = "gonum"
+version = "v0.17.0"
+role = "linear algebra / stats (data science stage)"
+engine = "native Go"
+track = "language-native"
+license = "BSD-3-Clause"
+[[lib]]
+name = "iceberg-go"
+version = "v0.8.0"
+role = "Iceberg table format (SQL catalog on SQLite via modernc.org/sqlite v1.64.0, pure Go)"
+engine = "native Go"
+track = "format-codec"
+license = "Apache-2.0"

@@ -1,0 +1,4 @@
+# target-cpu is documented in PROTOCOL.md: x86-64-v3 (AVX2/FMA/BMI2), the portable baseline of every x86 server since ~2015.
+# Not "native": results must not depend on AVX-512 of this particular VM, and the binary must run on the reader's machine.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]

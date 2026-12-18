@@ -1,0 +1,76 @@
+{
+ "name": "main_etl_w8_tighten",
+ "dataset": "gharchive",
+ "raw_dir": "data/raw",
+ "seed": 2026121802,
+ "reps": 6,
+ "workers": [
+  8
+ ],
+ "stages": [
+  "etl"
+ ],
+ "verify_all": false,
+ "aa": [
+  "python-A",
+  "python-B"
+ ],
+ "ratios": [
+  [
+   "go",
+   "python-A"
+  ],
+  [
+   "rust",
+   "python-A"
+  ],
+  [
+   "python-native",
+   "python-A"
+  ],
+  [
+   "java",
+   "python-A"
+  ],
+  [
+   "dotnet",
+   "python-A"
+  ],
+  [
+   "julia",
+   "python-A"
+  ]
+ ],
+ "cpusets": {
+  "1": "0",
+  "2": "0-1",
+  "4": "0-3",
+  "8": "0-7"
+ },
+ "labels": {
+  "go": {
+   "impl": "go"
+  },
+  "rust": {
+   "impl": "rust"
+  },
+  "python-A": {
+   "impl": "python"
+  },
+  "python-B": {
+   "impl": "python"
+  },
+  "python-native": {
+   "impl": "python-native"
+  },
+  "java": {
+   "impl": "java"
+  },
+  "dotnet": {
+   "impl": "dotnet"
+  },
+  "julia": {
+   "impl": "julia"
+  }
+ }
+}

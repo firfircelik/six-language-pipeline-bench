@@ -1,0 +1,338 @@
+2026-12-15 09:23:21 +03 NOTE: a rootless toolchain install (JDK/Maven, Julia, .NET) may overlap this pilot at nice 19 / ionice idle; treat timings as PILOT only.
+2026-12-15 09:23:21 PILOT stress driver start; phases ['download', 'pilot_reduced', 'oversub', 'faults', 'skew', 'scale48', 'repeated', 'scale168']
+2026-12-15 09:23:21 === phase download
+2026-12-15 09:30:32 download: 168/168 hours present; total bytes 13339855553
+2026-12-15 09:30:32 === phase pilot_reduced
+python-B etl w1 block0 wall=103.09s cpu=102.7s steal=0.000 verified=True
+python-native etl w1 block0 wall=168.75s cpu=164.6s steal=0.000 verified=True
+rust etl w1 block0 wall=54.03s cpu=53.1s steal=0.000 verified=True
+go etl w1 block0 wall=101.18s cpu=100.5s steal=0.000 verified=True
+python-A etl w1 block0 wall=108.84s cpu=108.5s steal=0.000 verified=True
+rust etl w1 block1 wall=62.38s cpu=59.5s steal=0.000 verified=None
+go etl w1 block1 wall=107.81s cpu=107.1s steal=0.000 verified=None
+python-B etl w1 block1 wall=102.19s cpu=101.9s steal=0.000 verified=None
+python-A etl w1 block1 wall=98.98s cpu=98.8s steal=0.000 verified=None
+python-native etl w1 block1 wall=449.90s cpu=448.2s steal=0.000 verified=None
+python-B etl w1 block2 wall=116.20s cpu=111.9s steal=0.000 verified=None
+python-native etl w1 block2 wall=164.42s cpu=164.3s steal=0.000 verified=None
+python-A etl w1 block2 wall=96.77s cpu=96.6s steal=0.000 verified=None
+go etl w1 block2 wall=105.61s cpu=104.7s steal=0.000 verified=None
+rust etl w1 block2 wall=63.12s cpu=58.5s steal=0.000 verified=None
+rust etl w1 block3 wall=53.77s cpu=52.9s steal=0.000 verified=None
+python-B etl w1 block3 wall=115.46s cpu=113.6s steal=0.000 verified=None
+python-native etl w1 block3 wall=182.80s cpu=181.7s steal=0.000 verified=None
+python-A etl w1 block3 wall=100.97s cpu=100.7s steal=0.000 verified=None
+go etl w1 block3 wall=104.40s cpu=103.7s steal=0.000 verified=None
+python-B etl w1 block4 wall=108.60s cpu=105.0s steal=0.000 verified=None
+rust etl w1 block4 wall=55.09s cpu=53.8s steal=0.000 verified=None
+python-A etl w1 block4 wall=105.15s cpu=102.7s steal=0.000 verified=None
+go etl w1 block4 wall=102.04s cpu=101.4s steal=0.000 verified=None
+python-native etl w1 block4 wall=181.15s cpu=179.2s steal=0.000 verified=None
+go etl w8 block0 wall=22.27s cpu=116.0s steal=0.000 verified=True
+python-A etl w8 block0 wall=33.33s cpu=207.3s steal=0.000 verified=True
+python-native etl w8 block0 wall=51.98s cpu=210.3s steal=0.000 verified=True
+rust etl w8 block0 wall=11.15s cpu=56.5s steal=0.000 verified=True
+python-B etl w8 block0 wall=20.55s cpu=116.7s steal=0.000 verified=True
+rust etl w8 block1 wall=42.46s cpu=192.4s steal=0.000 verified=None
+python-B etl w8 block1 wall=181.82s cpu=384.1s steal=0.000 verified=None
+python-native etl w8 block1 wall=45.17s cpu=190.2s steal=0.000 verified=None
+go etl w8 block1 wall=24.29s cpu=117.5s steal=0.000 verified=None
+python-A etl w8 block1 wall=22.54s cpu=118.5s steal=0.000 verified=None
+go etl w8 block2 wall=158.18s cpu=1056.4s steal=0.000 verified=None
+python-A etl w8 block2 wall=111.93s cpu=184.0s steal=0.000 verified=None
+python-B etl w8 block2 wall=52.96s cpu=170.0s steal=0.000 verified=None
+rust etl w8 block2 wall=20.24s cpu=91.0s steal=0.001 verified=None
+python-native etl w8 block2 wall=54.11s cpu=228.5s steal=0.000 verified=None
+go etl w8 block3 wall=33.34s cpu=138.6s steal=0.000 verified=None
+python-native etl w8 block3 wall=53.83s cpu=215.1s steal=0.000 verified=None
+python-A etl w8 block3 wall=25.37s cpu=128.3s steal=0.000 verified=None
+rust etl w8 block3 wall=12.32s cpu=59.8s steal=0.000 verified=None
+python-B etl w8 block3 wall=22.12s cpu=117.4s steal=0.000 verified=None
+python-native etl w8 block4 wall=47.32s cpu=190.3s steal=0.000 verified=None
+python-B etl w8 block4 wall=21.07s cpu=114.0s steal=0.000 verified=None
+rust etl w8 block4 wall=11.18s cpu=52.0s steal=0.000 verified=None
+go etl w8 block4 wall=22.41s cpu=110.7s steal=0.000 verified=None
+python-A etl w8 block4 wall=42.95s cpu=221.2s steal=0.001 verified=None
+python-B ds w1 block0 wall=1.95s cpu=1.6s steal=0.001 verified=True
+go ds w1 block0 wall=0.50s cpu=0.5s steal=0.000 verified=True
+python-A ds w1 block0 wall=1.33s cpu=1.3s steal=0.000 verified=True
+rust ds w1 block0 wall=0.29s cpu=0.3s steal=0.000 verified=True
+python-native ds w1 block0 wall=7.89s cpu=7.8s steal=0.000 verified=True
+python-B ds w1 block1 wall=1.52s cpu=1.5s steal=0.002 verified=None
+python-native ds w1 block1 wall=7.94s cpu=7.9s steal=0.000 verified=None
+go ds w1 block1 wall=0.41s cpu=0.4s steal=0.000 verified=None
+python-A ds w1 block1 wall=1.27s cpu=1.3s steal=0.001 verified=None
+rust ds w1 block1 wall=0.24s cpu=0.2s steal=0.000 verified=None
+python-A ds w1 block2 wall=1.29s cpu=1.3s steal=0.000 verified=None
+rust ds w1 block2 wall=0.26s cpu=0.3s steal=0.000 verified=None
+go ds w1 block2 wall=0.41s cpu=0.4s steal=0.000 verified=None
+python-native ds w1 block2 wall=7.73s cpu=7.7s steal=0.000 verified=None
+python-B ds w1 block2 wall=1.34s cpu=1.3s steal=0.001 verified=None
+python-native ds w1 block3 wall=8.02s cpu=8.0s steal=0.000 verified=None
+python-B ds w1 block3 wall=1.34s cpu=1.3s steal=0.001 verified=None
+python-A ds w1 block3 wall=1.29s cpu=1.3s steal=0.000 verified=None
+rust ds w1 block3 wall=0.28s cpu=0.3s steal=0.000 verified=None
+go ds w1 block3 wall=0.41s cpu=0.4s steal=0.000 verified=None
+python-native ds w1 block4 wall=7.69s cpu=7.7s steal=0.000 verified=None
+python-B ds w1 block4 wall=1.37s cpu=1.4s steal=0.001 verified=None
+rust ds w1 block4 wall=0.28s cpu=0.3s steal=0.000 verified=None
+go ds w1 block4 wall=0.43s cpu=0.4s steal=0.000 verified=None
+python-A ds w1 block4 wall=1.31s cpu=1.3s steal=0.000 verified=None
+python-native ds w8 block0 wall=8.37s cpu=9.2s steal=0.001 verified=True
+go ds w8 block0 wall=0.43s cpu=0.5s steal=0.003 verified=True
+rust ds w8 block0 wall=0.28s cpu=0.3s steal=0.000 verified=True
+python-A ds w8 block0 wall=2.20s cpu=6.9s steal=0.001 verified=True
+python-B ds w8 block0 wall=2.31s cpu=7.4s steal=0.000 verified=True
+python-A ds w8 block1 wall=2.08s cpu=8.0s steal=0.000 verified=None
+python-native ds w8 block1 wall=9.91s cpu=10.7s steal=0.000 verified=None
+go ds w8 block1 wall=0.39s cpu=0.5s steal=0.000 verified=None
+rust ds w8 block1 wall=0.24s cpu=0.2s steal=0.000 verified=None
+python-B ds w8 block1 wall=1.47s cpu=4.5s steal=0.001 verified=None
+python-B ds w8 block2 wall=1.55s cpu=4.8s steal=0.001 verified=None
+go ds w8 block2 wall=0.49s cpu=0.6s steal=0.000 verified=None
+rust ds w8 block2 wall=0.34s cpu=0.3s steal=0.000 verified=None
+python-A ds w8 block2 wall=1.49s cpu=4.6s steal=0.001 verified=None
+python-native ds w8 block2 wall=7.97s cpu=8.9s steal=0.000 verified=None
+python-native ds w8 block3 wall=7.43s cpu=8.3s steal=0.001 verified=None
+go ds w8 block3 wall=0.39s cpu=0.5s steal=0.000 verified=None
+rust ds w8 block3 wall=0.31s cpu=0.3s steal=0.000 verified=None
+python-A ds w8 block3 wall=1.82s cpu=5.8s steal=0.001 verified=None
+python-B ds w8 block3 wall=2.01s cpu=6.8s steal=0.000 verified=None
+python-B ds w8 block4 wall=1.91s cpu=6.1s steal=0.001 verified=None
+rust ds w8 block4 wall=0.29s cpu=0.3s steal=0.000 verified=None
+python-native ds w8 block4 wall=8.73s cpu=9.5s steal=0.000 verified=None
+go ds w8 block4 wall=0.47s cpu=0.5s steal=0.000 verified=None
+python-A ds w8 block4 wall=1.95s cpu=5.4s steal=0.001 verified=None
+python-B table w1 block0 wall=1.37s cpu=1.3s steal=0.000 verified=True
+rust table w1 block0 wall=0.13s cpu=0.1s steal=0.000 verified=True
+python-native table w1 block0 wall=1.14s cpu=1.1s steal=0.001 verified=True
+python-A table w1 block0 wall=0.93s cpu=0.9s steal=0.001 verified=True
+go table w1 block0 wall=0.33s cpu=0.3s steal=0.000 verified=True
+rust table w1 block1 wall=0.10s cpu=0.1s steal=0.000 verified=None
+go table w1 block1 wall=0.24s cpu=0.2s steal=0.000 verified=None
+python-native table w1 block1 wall=1.01s cpu=1.0s steal=0.000 verified=None
+python-A table w1 block1 wall=0.95s cpu=1.0s steal=0.000 verified=None
+python-B table w1 block1 wall=0.92s cpu=0.9s steal=0.001 verified=None
+python-native table w1 block2 wall=0.97s cpu=1.0s steal=0.001 verified=None
+go table w1 block2 wall=0.25s cpu=0.2s steal=0.000 verified=None
+python-A table w1 block2 wall=1.06s cpu=1.1s steal=0.000 verified=None
+python-B table w1 block2 wall=0.98s cpu=1.0s steal=0.000 verified=None
+rust table w1 block2 wall=0.10s cpu=0.1s steal=0.000 verified=None
+rust table w1 block3 wall=0.10s cpu=0.1s steal=0.000 verified=None
+python-native table w1 block3 wall=0.96s cpu=1.0s steal=0.001 verified=None
+python-A table w1 block3 wall=0.99s cpu=1.0s steal=0.000 verified=None
+go table w1 block3 wall=0.27s cpu=0.3s steal=0.000 verified=None
+python-B table w1 block3 wall=0.94s cpu=0.9s steal=0.000 verified=None
+python-A table w1 block4 wall=0.92s cpu=0.9s steal=0.000 verified=None
+go table w1 block4 wall=1.79s cpu=1.5s steal=0.006 verified=None
+python-B table w1 block4 wall=2.89s cpu=2.8s steal=0.000 verified=None
+python-native table w1 block4 wall=1.48s cpu=1.5s steal=0.000 verified=None
+rust table w1 block4 wall=0.21s cpu=0.2s steal=0.000 verified=None
+go table w8 block0 wall=0.48s cpu=0.6s steal=0.000 verified=True
+rust table w8 block0 wall=0.15s cpu=0.1s steal=0.000 verified=True
+python-native table w8 block0 wall=1.90s cpu=2.7s steal=0.000 verified=True
+python-A table w8 block0 wall=1.13s cpu=2.0s steal=0.000 verified=True
+python-B table w8 block0 wall=0.88s cpu=1.7s steal=0.000 verified=True
+python-A table w8 block1 wall=0.98s cpu=1.8s steal=0.000 verified=None
+python-B table w8 block1 wall=1.04s cpu=1.9s steal=0.000 verified=None
+rust table w8 block1 wall=0.13s cpu=0.1s steal=0.000 verified=None
+python-native table w8 block1 wall=0.89s cpu=1.7s steal=0.000 verified=None
+go table w8 block1 wall=0.22s cpu=0.3s steal=0.000 verified=None
+python-B table w8 block2 wall=0.94s cpu=1.7s steal=0.000 verified=None
+rust table w8 block2 wall=0.11s cpu=0.1s steal=0.000 verified=None
+go table w8 block2 wall=0.21s cpu=0.3s steal=0.000 verified=None
+python-A table w8 block2 wall=0.93s cpu=1.7s steal=0.000 verified=None
+python-native table w8 block2 wall=0.96s cpu=1.8s steal=0.000 verified=None
+go table w8 block3 wall=0.20s cpu=0.3s steal=0.000 verified=None
+python-B table w8 block3 wall=0.90s cpu=1.8s steal=0.000 verified=None
+python-native table w8 block3 wall=0.97s cpu=1.8s steal=0.000 verified=None
+rust table w8 block3 wall=0.10s cpu=0.1s steal=0.000 verified=None
+python-A table w8 block3 wall=0.93s cpu=1.7s steal=0.000 verified=None
+go table w8 block4 wall=0.20s cpu=0.3s steal=0.000 verified=None
+rust table w8 block4 wall=0.10s cpu=0.1s steal=0.000 verified=None
+python-A table w8 block4 wall=0.95s cpu=1.6s steal=0.000 verified=None
+python-B table w8 block4 wall=0.91s cpu=1.7s steal=0.000 verified=None
+python-native table w8 block4 wall=0.92s cpu=1.7s steal=0.000 verified=None
+| cell | n | first run s | steady median s (IQR) | CPU s | peak RSS sum MB (sampled) | max steal | valid |
+|---|---|---|---|---|---|---|---|
+| go|ds|w1 | 5 | 0.50 | 0.41 (0.41-0.43) | 0.4 | 190 | 0.000 | yes |
+| go|ds|w8 | 5 | 0.43 | 0.43 (0.39-0.49) | 0.5 | 174 | 0.003 | yes |
+| go|etl|w1 | 5 | 101.18 | 105.01 (102.63-107.26) | 103.7 | 1228 | 0.000 | yes |
+| go|etl|w8 | 5 | 22.27 | 28.82 (22.88-126.97) | 117.5 | 6284 | 0.000 | yes |
+| go|table|w1 | 5 | 0.33 | 0.26 (0.24-1.41) | 0.3 | 101 | 0.006 | yes |
+| go|table|w8 | 5 | 0.48 | 0.21 (0.20-0.22) | 0.3 | 100 | 0.000 | yes |
+| python-A|ds|w1 | 5 | 1.33 | 1.29 (1.28-1.31) | 1.3 | 261 | 0.001 | yes |
+| python-A|ds|w8 | 5 | 2.20 | 1.89 (1.57-2.05) | 5.8 | 270 | 0.001 | yes |
+| python-A|etl|w1 | 5 | 108.84 | 99.97 (97.33-104.11) | 100.7 | 1533 | 0.000 | yes |
+| python-A|etl|w8 | 5 | 33.33 | 34.16 (23.25-94.68) | 184.0 | 8728 | 0.001 | yes |
+| python-A|table|w1 | 5 | 0.93 | 0.97 (0.93-1.04) | 1.0 | 210 | 0.001 | yes |
+| python-A|table|w8 | 5 | 1.13 | 0.94 (0.93-0.97) | 1.7 | 251 | 0.000 | yes |
+| python-B|ds|w1 | 5 | 1.95 | 1.35 (1.34-1.49) | 1.4 | 261 | 0.002 | yes |
+| python-B|ds|w8 | 5 | 2.31 | 1.73 (1.49-1.98) | 6.1 | 270 | 0.001 | yes |
+| python-B|etl|w1 | 5 | 103.09 | 112.03 (103.79-116.02) | 105.0 | 1542 | 0.000 | yes |
+| python-B|etl|w8 | 5 | 20.55 | 37.54 (21.33-149.60) | 117.4 | 9033 | 0.000 | yes |
+| python-B|table|w1 | 5 | 1.37 | 0.96 (0.93-2.41) | 1.0 | 210 | 0.001 | yes |
+| python-B|table|w8 | 5 | 0.88 | 0.92 (0.90-1.02) | 1.7 | 263 | 0.000 | yes |
+| python-native|ds|w1 | 5 | 7.89 | 7.83 (7.70-8.00) | 7.8 | 375 | 0.000 | yes |
+| python-native|ds|w8 | 5 | 8.37 | 8.35 (7.56-9.62) | 9.2 | 414 | 0.001 | yes |
+| python-native|etl|w1 | 5 | 168.75 | 181.97 (168.60-383.12) | 179.2 | 1506 | 0.000 | yes |
+| python-native|etl|w8 | 5 | 51.98 | 50.58 (45.70-54.04) | 210.3 | 9232 | 0.000 | yes |
+| python-native|table|w1 | 5 | 1.14 | 0.99 (0.96-1.36) | 1.0 | 210 | 0.001 | yes |
+| python-native|table|w8 | 5 | 1.90 | 0.94 (0.89-0.97) | 1.8 | 258 | 0.000 | yes |
+| rust|ds|w1 | 5 | 0.29 | 0.27 (0.25-0.28) | 0.3 | 178 | 0.000 | yes |
+| rust|ds|w8 | 5 | 0.28 | 0.30 (0.25-0.34) | 0.3 | 184 | 0.000 | yes |
+| rust|etl|w1 | 5 | 54.03 | 58.74 (54.10-62.94) | 53.8 | 671 | 0.000 | yes |
+| rust|etl|w8 | 5 | 11.15 | 16.28 (11.47-36.91) | 59.8 | 3162 | 0.001 | yes |
+| rust|table|w1 | 5 | 0.13 | 0.10 (0.10-0.19) | 0.1 | 48 | 0.000 | yes |
+| rust|table|w8 | 5 | 0.15 | 0.10 (0.10-0.12) | 0.1 | 47 | 0.000 | yes |
+
+ratios (num/den; bootstrap 95% CI; A/A noise floor):
+- go/python-A|etl|w1: 1.034 CI [0.959, 1.089] floor 0.14819195667966267 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|etl|w1: 0.546 CI [0.506, 0.638] floor 0.14819195667966267 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|etl|w1: 1.794 CI [1.564, 4.456] floor 0.14819195667966267 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|etl|w8: 0.729 CI [0.217, 4.746] floor 4.059141728994605 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|etl|w8: 0.370 CI [0.110, 1.274] floor 4.059141728994605 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|etl|w8: 1.559 CI [0.464, 2.306] floor 4.059141728994605 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|ds|w1: 0.320 CI [0.310, 0.387] floor 0.338272255075162 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|ds|w1: 0.214 CI [0.188, 0.224] floor 0.338272255075162 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|ds|w1: 6.106 CI [5.858, 6.210] floor 0.338272255075162 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|ds|w8: 0.222 CI [0.186, 0.291] floor 0.414995181814368 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|ds|w8: 0.148 CI [0.123, 0.194] floor 0.414995181814368 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|ds|w8: 4.282 CI [3.623, 5.620] floor 0.414995181814368 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|table|w1: 0.285 CI [0.241, 1.874] floor 0.6694974242664241 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|table|w1: 0.110 CI [0.097, 0.222] floor 0.6694974242664241 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|table|w1: 1.055 CI [0.953, 1.555] floor 0.6694974242664241 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- go/python-A|table|w8: 0.224 CI [0.189, 0.503] floor 0.24646210685048153 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- rust/python-A|table|w8: 0.112 CI [0.094, 0.156] floor 0.24646210685048153 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+- python-native/python-A|table|w8: 1.010 CI [0.852, 1.993] floor 0.24646210685048153 -> NOT RANKED: A/A gate NOISY (no ranking; rerun with more reps or on a quieter box)
+
+A/A gate: {"etl|w1": {"floor": 0.1482, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "etl|w8": {"floor": 4.0591, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "ds|w1": {"floor": 0.3383, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "ds|w8": {"floor": 0.415, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "table|w1": {"floor": 0.6695, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}, "table|w8": {"floor": 0.2465, "gate": "NOISY (no ranking; rerun with more reps or on a quieter box)"}}
+2026-12-16 07:41:37 pilot_reduced|done ok wall=None verified=None
+2026-12-16 07:41:37 === phase oversub
+2026-12-16 07:42:39 oversub_w16|python-native|w16 ok wall=39.634 verified=True
+2026-12-16 07:43:21 oversub_w16|go|w16 ok wall=19.248 verified=True
+2026-12-16 07:43:55 oversub_w16|rust|w16 ok wall=12.11 verified=True
+2026-12-16 09:05:20 oversub_w16|python|w16 ok wall=181.015 verified=True
+2026-12-16 09:06:34 oversub_w32|python-native|w32 ok wall=47.151 verified=True
+2026-12-16 09:07:23 oversub_w32|rust|w32 ok wall=13.692 verified=True
+2026-12-16 09:08:13 oversub_w32|go|w32 ok wall=20.1 verified=True
+2026-12-16 09:10:15 oversub_w32|python|w32 ok wall=99.348 verified=True
+2026-12-16 09:10:15 === phase faults
+2026-12-16 09:11:55 fault variant 0.01: 18732 injected, 14063 expected quarantines
+plans/pilot_stress.sh: line 8: 198572 Killed                  nice -n 5 tools/.venv/bin/python plans/pilot_stress.py "$@"
+2026-12-16 09:58:06 PILOT stress driver start; phases ['download', 'pilot_reduced', 'oversub', 'skew', 'scale48', 'repeated', 'scale168']
+2026-12-16 09:58:06 === phase download
+2026-12-16 09:58:06 download: 168/168 hours present; total bytes 13339855553
+2026-12-16 09:58:06 === phase pilot_reduced
+2026-12-16 09:58:06 === phase oversub
+2026-12-16 09:58:06 === phase skew
+2026-12-16 09:58:38 skew variant built, hot file 2025-09-03-8.json.gz
+2026-12-16 10:00:38 skew_hot|rust|w8 ok wall=21.22 verified=True
+2026-12-16 10:01:47 skew_hot|python|w8 ok wall=42.093 verified=True
+2026-12-16 10:02:58 skew_hot|go|w8 ok wall=44.12 verified=True
+2026-12-16 10:04:40 skew_hot|python-native|w8 ok wall=74.095 verified=True
+2026-12-16 10:04:40 === phase scale48
+2026-12-16 12:19:23 oracle failed scale48 
+2026-12-16 17:44:13 scale48|python|w8 ok wall=74.226 verified=True
+plans/pilot_stress.sh: line 8: 286531 Killed                  nice -n 5 tools/.venv/bin/python plans/pilot_stress.py "$@"
+2026-12-17 00:10:41 PILOT stress driver start; phases ['download', 'pilot_reduced', 'oversub', 'faults', 'skew', 'scale48', 'repeated', 'scale168']
+2026-12-17 00:10:41 === phase download
+2026-12-17 00:10:41 download: 168/168 hours present; total bytes 13339855553
+2026-12-17 00:10:41 === phase pilot_reduced
+2026-12-17 00:10:41 === phase oversub
+2026-12-17 00:10:41 === phase faults
+2026-12-17 00:12:15 faults_1pct|python|w8 ok wall=21.552 verified=True
+2026-12-17 00:13:16 faults_1pct|python-native|w8 ok wall=38.285 verified=True
+2026-12-17 00:13:48 faults_1pct|rust|w8 ok wall=10.074 verified=True
+2026-12-17 00:14:33 faults_1pct|go|w8 ok wall=22.183 verified=True
+2026-12-17 00:16:19 fault variant 0.1: 187315 injected, 140499 expected quarantines
+2026-12-17 00:16:52 PHASE ERROR faults Traceback (most recent call last):
+  File "/workspace/go-data-lab/plans/pilot_stress.py", line 345, in <module>
+    try: fn()
+         ~~^^
+  File "/workspace/go-data-lab/plans/pilot_stress.py", line 299, in phase_faults
+    raw = fault_variant(rate); ref = build_ref(raw, f"faults_{int(rate*100)}pct")
+                                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/plans/pilot_stress.py", line 222, in build_ref
+    if m["exit"] != 0: raise RuntimeError(f"reference build failed for {tag}: exit {m['exit']}")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: reference build failed for faults_10pct: exit 1
+
+2026-12-17 00:16:52 faults|phase_error phase_error wall=None verified=None
+2026-12-17 00:16:52 === phase skew
+2026-12-17 00:16:52 === phase scale48
+2026-12-17 00:18:06 oracle failed scale48 rc=1 ~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/datasets/gharchive/oracle_duckdb.py", line 43, in build
+    assert bad == 0 and dups == 0, f"oracle requires clean input (bad={bad}, dups={dups})"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: oracle requires clean input (bad=0, dups=5)
+2026-12-17 00:24:09 scale48|python-native|w8 ok wall=272.477 verified=True
+Terminated
+2026-12-17 00:26:46 PILOT stress driver start; phases ['download', 'pilot_reduced', 'oversub', 'faults', 'skew', 'scale48', 'repeated', 'scale168']
+2026-12-17 00:26:46 === phase download
+2026-12-17 00:26:46 download: 168/168 hours present; total bytes 13339855553
+2026-12-17 00:26:46 === phase pilot_reduced
+2026-12-17 00:26:46 === phase oversub
+2026-12-17 00:26:46 === phase faults
+2026-12-17 00:28:31 faults_10pct|rust|w8 ok wall=12.1 verified=True
+2026-12-17 00:29:25 faults_10pct|go|w8 ok wall=23.716 verified=True
+2026-12-17 00:30:19 faults_10pct|python|w8 ok wall=22.903 verified=True
+2026-12-17 00:31:34 faults_10pct|python-native|w8 ok wall=44.582 verified=True
+2026-12-17 00:31:34 === phase skew
+2026-12-17 00:31:34 === phase scale48
+2026-12-17 00:32:46 oracle failed scale48 rc=1 ~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/go-data-lab/datasets/gharchive/oracle_duckdb.py", line 43, in build
+    assert bad == 0 and dups == 0, f"oracle requires clean input (bad={bad}, dups={dups})"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: oracle requires clean input (bad=0, dups=5)
+2026-12-17 00:35:23 scale48|go|w8 ok wall=69.393 verified=True
+2026-12-17 00:37:21 scale48|rust|w8 ok wall=31.392 verified=True
+2026-12-17 00:37:21 === phase repeated
+2026-12-17 00:38:04 repeated12h|go|w8|rep0 ok wall=19.856 verified=True
+2026-12-17 00:38:36 repeated12h|rust|w8|rep0 ok wall=10.414 verified=True
+2026-12-17 00:39:16 repeated12h|python|w8|rep0 ok wall=19.131 verified=True
+2026-12-17 00:40:15 repeated12h|python-native|w8|rep0 ok wall=37.215 verified=True
+2026-12-17 00:40:45 repeated12h|rust|w8|rep1 ok wall=9.565 verified=True
+2026-12-17 00:41:25 repeated12h|python|w8|rep1 ok wall=18.121 verified=True
+2026-12-17 00:42:24 repeated12h|python-native|w8|rep1 ok wall=37.6 verified=True
+2026-12-17 00:43:03 repeated12h|go|w8|rep1 ok wall=18.379 verified=True
+2026-12-17 00:43:43 repeated12h|python|w8|rep2 ok wall=17.935 verified=True
+2026-12-17 00:44:41 repeated12h|python-native|w8|rep2 ok wall=35.384 verified=True
+2026-12-17 00:45:32 repeated12h|go|w8|rep2 ok wall=27.736 verified=True
+2026-12-17 00:46:10 repeated12h|rust|w8|rep2 ok wall=15.95 verified=True
+2026-12-17 00:47:07 repeated12h|python-native|w8|rep3 ok wall=36.142 verified=True
+2026-12-17 00:47:49 repeated12h|go|w8|rep3 ok wall=19.855 verified=True
+2026-12-17 00:48:19 repeated12h|rust|w8|rep3 ok wall=9.405 verified=True
+2026-12-17 00:49:00 repeated12h|python|w8|rep3 ok wall=19.946 verified=True
+2026-12-17 00:49:42 repeated12h|go|w8|rep4 ok wall=19.511 verified=True
+2026-12-17 00:50:12 repeated12h|rust|w8|rep4 ok wall=9.706 verified=True
+2026-12-17 00:50:50 repeated12h|python|w8|rep4 ok wall=16.57 verified=True
+2026-12-17 00:51:52 repeated12h|python-native|w8|rep4 ok wall=39.755 verified=True
+2026-12-17 00:52:23 repeated12h|rust|w8|rep5 ok wall=9.721 verified=True
+2026-12-17 00:53:02 repeated12h|python|w8|rep5 ok wall=18.011 verified=True
+2026-12-17 00:53:59 repeated12h|python-native|w8|rep5 ok wall=35.575 verified=True
+2026-12-17 00:54:42 repeated12h|go|w8|rep5 ok wall=22.203 verified=True
+2026-12-17 00:55:23 repeated12h|python|w8|rep6 ok wall=19.285 verified=True
+2026-12-17 00:56:22 repeated12h|python-native|w8|rep6 ok wall=36.958 verified=True
+2026-12-17 00:57:05 repeated12h|go|w8|rep6 ok wall=20.882 verified=True
+2026-12-17 00:57:37 repeated12h|rust|w8|rep6 ok wall=10.969 verified=True
+2026-12-17 00:58:38 repeated12h|python-native|w8|rep7 ok wall=38.893 verified=True
+2026-12-17 00:59:19 repeated12h|go|w8|rep7 ok wall=19.309 verified=True
+2026-12-17 00:59:50 repeated12h|rust|w8|rep7 ok wall=9.951 verified=True
+2026-12-17 01:00:30 repeated12h|python|w8|rep7 ok wall=18.428 verified=True
+2026-12-17 01:01:11 repeated12h|go|w8|rep8 ok wall=19.19 verified=True
+2026-12-17 01:01:42 repeated12h|rust|w8|rep8 ok wall=9.957 verified=True
+2026-12-17 01:02:23 repeated12h|python|w8|rep8 ok wall=19.812 verified=True
+2026-12-17 01:03:25 repeated12h|python-native|w8|rep8 ok wall=40.243 verified=True
+2026-12-17 01:03:56 repeated12h|rust|w8|rep9 ok wall=9.885 verified=True
+2026-12-17 01:04:36 repeated12h|python|w8|rep9 ok wall=18.798 verified=True
+2026-12-17 01:05:36 repeated12h|python-native|w8|rep9 ok wall=39.008 verified=True
+2026-12-17 01:06:16 repeated12h|go|w8|rep9 ok wall=18.372 verified=True
+2026-12-17 01:06:16 === phase scale168
+2026-12-17 01:18:53 oracle failed scale168 rc=1   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not write file "/workspace/go-data-lab/scratch/pilot-2026-12-15/duckdb_tmp/duckdb_temp_366770_0_storage_S64K-4.tmp": No space left on device
+2026-12-17 01:27:13 scale168|python-native|w8 killed_or_oom wall=499.828 verified=None
+2026-12-17 01:33:54 scale168|rust|w8 ok wall=109.255 verified=True
+2026-12-17 01:42:22 scale168|python|w8 ok wall=219.384 verified=True
+2026-12-17 01:51:54 scale168|go|w8 ok wall=267.022 verified=True
+2026-12-17 01:51:54 DONE

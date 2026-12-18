@@ -1,0 +1,169 @@
+{
+  "raw_dir": "scratch/main-stress/raw_168h",
+  "files_scanned": 168,
+  "total_lines": 25122244,
+  "unique_event_ids": 25122231,
+  "duplicate_event_ids_count": 13,
+  "total_extra_duplicate_rows": 13,
+  "in_file_duplicates_count": 13,
+  "cross_hour_duplicates_count": 0,
+  "scan_seconds": 117.63,
+  "duplicates": [
+    {
+      "event_id": 54259754938,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-04-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54259755435,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-04-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54259755605,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-04-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54259755686,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-04-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54259756077,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-04-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54302208065,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-05-12.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54311598642,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-05-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54311598868,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-05-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54311612937,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-05-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54345343429,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-06-23.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54399440510,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-08-14.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54460787350,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-09-15.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    },
+    {
+      "event_id": 54478362028,
+      "total_occurrences": 2,
+      "extra_duplicate_rows": 1,
+      "hours": [
+        {
+          "file": "2025-09-09-23.json.gz",
+          "count": 2
+        }
+      ],
+      "cross_hour": false
+    }
+  ]
+}

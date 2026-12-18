@@ -1,0 +1,83 @@
+{
+ "tool": "tokei 12.1.2",
+ "date": "2026-12-14",
+ "impls": {
+  "go": {
+   "track": "production",
+   "files": [
+    "impl/go/ds.go",
+    "impl/go/etl.go",
+    "impl/go/gold.go",
+    "impl/go/iceberg/main.go",
+    "impl/go/lake.go",
+    "impl/go/main.go"
+   ],
+   "tokei": {
+    "Go": {
+     "code": 1627,
+     "comments": 26,
+     "blanks": 78
+    }
+   },
+   "tokei_code_total": 1627,
+   "interim_loc_py": 1627
+  },
+  "python": {
+   "track": "production",
+   "files": [
+    "impl/python/ds.py",
+    "impl/python/etl.py",
+    "impl/python/iceberg.py",
+    "impl/python/version.py"
+   ],
+   "tokei": {
+    "Python": {
+     "code": 406,
+     "comments": 0,
+     "blanks": 39
+    }
+   },
+   "tokei_code_total": 406,
+   "interim_loc_py": 402
+  },
+  "python-native": {
+   "track": "language-native (reference row)",
+   "files": [
+    "impl/python-native/ds.py",
+    "impl/python-native/etl.py",
+    "impl/python-native/iceberg.py",
+    "impl/python-native/version.py"
+   ],
+   "tokei": {
+    "Python": {
+     "code": 564,
+     "comments": 0,
+     "blanks": 77
+    }
+   },
+   "tokei_code_total": 564,
+   "interim_loc_py": 561
+  },
+  "rust": {
+   "track": "production = language-native",
+   "files": [
+    "impl/rust/build.rs",
+    "impl/rust/iceberg/src/main.rs",
+    "impl/rust/src/ds.rs",
+    "impl/rust/src/etl.rs",
+    "impl/rust/src/gold.rs",
+    "impl/rust/src/main.rs",
+    "impl/rust/src/pq.rs"
+   ],
+   "tokei": {
+    "Rust": {
+     "code": 1013,
+     "comments": 13,
+     "blanks": 48
+    }
+   },
+   "tokei_code_total": 1013,
+   "interim_loc_py": 1013
+  }
+ }
+}

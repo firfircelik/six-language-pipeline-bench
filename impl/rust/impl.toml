@@ -1,0 +1,68 @@
+[impl]
+name = "rust"
+lang = "rust"
+track = "production = language-native"   # every stage runs in native Rust crates (no foreign engine): the production row IS the language-native row
+runtime = "rustc 1.100.1, release: lto=fat, codegen-units=1, panic=abort, target-cpu=x86-64-v3, mimalloc"
+
+[build]
+cmd = ["bash", "-c", "cd {root}/impl/rust && PATH=$HOME/.cargo/bin:$PATH cargo build --release --locked --workspace"]
+
+[stage.version]
+cmd = ["{root}/impl/rust/bin/rsdata", "version"]
+[stage.etl]
+cmd = ["{root}/impl/rust/bin/rsdata", "etl", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/rust/bin/rsdata", "ds", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/rust/target/release/rsdata-iceberg", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/rust/target/release/rsdata", "impl/rust/target/release/rsdata-iceberg"]
+[loc]
+globs = ["impl/rust/src/*.rs", "impl/rust/iceberg/src/*.rs", "impl/rust/build.rs"]
+exclude = []
+
+[[lib]]
+name = "flate2 (zlib-rs backend)"
+version = "1.1.11 / zlib-rs 0.6.9"
+role = "streaming gzip decode"
+engine = "native Rust"
+track = "language-native"
+license = "MIT OR Apache-2.0 / Zlib"
+note = "libdeflater 1.27.1 was considered: whole-buffer only (no streaming), an hour file inflates to ~600 MB per worker, and it links C libdeflate"
+[[lib]]
+name = "sonic-rs"
+version = "0.5.12"
+role = "JSON parse (lazy payload, verbatim raw text keeps big integers)"
+engine = "native Rust (SIMD)"
+track = "language-native"
+license = "Apache-2.0"
+note = "pre-1.0: RISKY label per PROTOCOL 9 eligibility rule; simd-json 0.19.0 is the alternative (also pre-1.0)"
+[[lib]]
+name = "arrow / parquet (arrow-rs)"
+version = "60.2.0"
+role = "Arrow arrays, Parquet read/write (zstd)"
+engine = "native Rust"
+track = "format-codec"
+license = "Apache-2.0"
+[[lib]]
+name = "faer"
+version = "0.24.4"
+role = "QR least squares (OLS), Cholesky (Newton step)"
+engine = "native Rust"
+track = "language-native"
+license = "MIT"
+note = "pre-1.0: RISKY label; linfa 0.9.0 not used (its logistic is L-BFGS with its own penalty convention)"
+[[lib]]
+name = "mimalloc"
+version = "0.1.52"
+role = "global allocator"
+engine = "C library (compiled via cc)"
+track = "production"
+license = "MIT"
+note = "needs a C compiler at build time"

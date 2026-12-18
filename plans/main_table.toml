@@ -1,0 +1,27 @@
+# MAIN Iceberg (table) plan, prepared 2026-12-17, NOT launched. Julia excluded: Iceberg out of scope for that row (exits 3).
+# Iceberg is reported as ecosystem maturity, not speed (SEMANTICS section 5).
+name = "main_table"
+dataset = "gharchive"
+raw_dir = "data/raw"
+seed = 20261218
+reps = 10
+workers = [1, 8]
+stages = ["table"]
+verify_all = true
+aa = ["python-A", "python-B"]
+cpusets = { "1" = "0", "2" = "0-1", "4" = "0-3", "8" = "0-7" }
+
+[labels.go]
+impl = "go"
+[labels.rust]
+impl = "rust"
+[labels.python-A]
+impl = "python"
+[labels.python-B]
+impl = "python"
+[labels.python-native]
+impl = "python-native"
+[labels.java]
+impl = "java"
+[labels.dotnet]
+impl = "dotnet"

@@ -1,0 +1,143 @@
+{
+ "tool": "tokei 12.1.2",
+ "date": "2026-12-17",
+ "impls": {
+  "go": {
+   "track": "production",
+   "files": [
+    "impl/go/ds.go",
+    "impl/go/etl.go",
+    "impl/go/gold.go",
+    "impl/go/iceberg/main.go",
+    "impl/go/lake.go",
+    "impl/go/main.go"
+   ],
+   "tokei": {
+    "Go": {
+     "code": 1627,
+     "comments": 26,
+     "blanks": 78
+    }
+   },
+   "tokei_code_total": 1627,
+   "interim_loc_py": 1627
+  },
+  "python": {
+   "track": "production",
+   "files": [
+    "impl/python/ds.py",
+    "impl/python/etl.py",
+    "impl/python/iceberg.py",
+    "impl/python/version.py"
+   ],
+   "tokei": {
+    "Python": {
+     "code": 406,
+     "comments": 0,
+     "blanks": 39
+    }
+   },
+   "tokei_code_total": 406,
+   "interim_loc_py": 402
+  },
+  "python-native": {
+   "track": "language-native (reference row)",
+   "files": [
+    "impl/python-native/ds.py",
+    "impl/python-native/etl.py",
+    "impl/python-native/iceberg.py",
+    "impl/python-native/version.py"
+   ],
+   "tokei": {
+    "Python": {
+     "code": 564,
+     "comments": 0,
+     "blanks": 77
+    }
+   },
+   "tokei_code_total": 564,
+   "interim_loc_py": 561
+  },
+  "rust": {
+   "track": "production = language-native",
+   "files": [
+    "impl/rust/build.rs",
+    "impl/rust/iceberg/src/main.rs",
+    "impl/rust/src/ds.rs",
+    "impl/rust/src/etl.rs",
+    "impl/rust/src/gold.rs",
+    "impl/rust/src/main.rs",
+    "impl/rust/src/pq.rs"
+   ],
+   "tokei": {
+    "Rust": {
+     "code": 1013,
+     "comments": 13,
+     "blanks": 48
+    }
+   },
+   "tokei_code_total": 1013,
+   "interim_loc_py": 1013
+  },
+  "java": {
+   "track": "production = language-native",
+   "files": [
+    "impl/java/src/main/java/javadata/Ds.java",
+    "impl/java/src/main/java/javadata/Etl.java",
+    "impl/java/src/main/java/javadata/Gold.java",
+    "impl/java/src/main/java/javadata/Ice.java",
+    "impl/java/src/main/java/javadata/LocalFileIO.java",
+    "impl/java/src/main/java/javadata/Main.java",
+    "impl/java/src/main/java/javadata/Pq.java"
+   ],
+   "tokei": {
+    "Java": {
+     "code": 1162,
+     "comments": 30,
+     "blanks": 74
+    }
+   },
+   "tokei_code_total": 1162,
+   "interim_loc_py": 1162
+  },
+  "dotnet": {
+   "track": "production = language-native",
+   "files": [
+    "impl/dotnet/Ds.cs",
+    "impl/dotnet/Etl.cs",
+    "impl/dotnet/Gold.cs",
+    "impl/dotnet/Pq.cs",
+    "impl/dotnet/Program.cs"
+   ],
+   "tokei": {
+    "C#": {
+     "code": 990,
+     "comments": 11,
+     "blanks": 34
+    }
+   },
+   "tokei_code_total": 990
+  },
+  "julia": {
+   "track": "production = language-native",
+   "files": [
+    "impl/julia/ds.jl",
+    "impl/julia/etl.jl",
+    "impl/julia/gold.jl",
+    "impl/julia/jparse.jl",
+    "impl/julia/main.jl",
+    "impl/julia/pq.jl",
+    "impl/julia/run.jl"
+   ],
+   "tokei": {
+    "Julia": {
+     "code": 1187,
+     "comments": 14,
+     "blanks": 41
+    }
+   },
+   "tokei_code_total": 1187,
+   "note": "added 2026-12-17"
+  }
+ }
+}

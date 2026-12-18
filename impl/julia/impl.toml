@@ -1,0 +1,52 @@
+[impl]
+name = "julia"
+lang = "julia"
+track = "production = language-native"   # strict JSON parser written in Julia (jparse.jl) + CodecZlib (gzip) + Parquet2 (pure Julia parquet)
+runtime = "Julia 1.13.5, --threads = workers, project pinned by Manifest.toml"
+
+[build]
+cmd = ["bash", "-c", "test -f {root}/impl/julia/Manifest.toml"]
+
+[stage.version]
+cmd = ["{root}/impl/julia/jldata", "version"]
+[stage.etl]
+cmd = ["{root}/impl/julia/jldata", "etl", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/julia/jldata", "ds", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+# stage.table (Iceberg) is out of scope for the julia row; the binary exits 3 for "iceberg".
+
+[env.all]
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/julia"]
+[loc]
+globs = ["impl/julia/*.jl"]
+exclude = []
+
+[[lib]]
+name = "hand-written strict JSON parser"
+version = "n/a"
+role = "RFC 8259 parser over raw bytes; payload kept verbatim from byte offsets; big ints kept as decimal text; rejects NaN/Infinity, lone surrogates"
+engine = "Julia"
+track = "language-native"
+license = "n/a"
+note = "JSON.jl 1.13.4 is used only for state/report JSON; its LazyValue offsets were not needed"
+[[lib]]
+name = "Parquet2"
+version = "0.2.37"
+role = "Parquet write (zstd, 65,536-row batches as row groups) and read"
+engine = "Parquet2.jl (pure Julia)"
+track = "production"
+license = "MIT"
+note = "DateTime is written as millis with isAdjustedToUTC=false by default; a custom logical type TsUs writes TIMESTAMP(MICROS, isAdjustedToUTC=true). Reads return DateTime (millisecond resolution)."
+[[lib]]
+name = "CodecZlib"
+version = "0.7.9"
+role = "gzip read"
+engine = "zlib"
+track = "production"
+license = "MIT"
+note = ""

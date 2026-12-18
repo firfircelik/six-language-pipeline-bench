@@ -1,0 +1,26 @@
+[package]
+name = "rsdata-iceberg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "rsdata-iceberg"
+path = "src/main.rs"
+
+# iceberg-rust 0.11.0 pins arrow/parquet 58.x, so this binary has its own arrow major version (the ETL/DS binary uses 60.2.0)
+[dependencies]
+iceberg = "=0.11.0"
+iceberg-catalog-sql = "=0.11.0"
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "any", "runtime-tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+futures = "0.3"
+arrow-array = "58.4"
+arrow-schema = "58.4"
+arrow-cast = "58.4"
+arrow-select = "58.4"
+arrow-ord = "58.4"
+parquet = { version = "58.4", default-features = false, features = ["arrow", "zstd", "snap", "lz4"] }
+serde_json = "1"

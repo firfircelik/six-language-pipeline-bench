@@ -1,0 +1,32 @@
+# Targeted post-audit A/A noise tightening plan for etl w8 (Upgrade #3, 2026-12-18).
+# 6 randomized complete blocks over all 7 rows + A/A control (python-A vs python-B) on quiet box (~20 min).
+# Block 0 verified against reference; blocks 1..5 skip redundant verification to maximize clean reps within budget.
+# Can be analyzed both standalone (n=6) and pooled with main_full etl w8 (n=10+6=16).
+name = "main_etl_w8_tighten"
+dataset = "gharchive"
+raw_dir = "data/raw"
+seed = 2026121802
+reps = 6
+workers = [8]
+stages = ["etl"]
+verify_all = false
+aa = ["python-A", "python-B"]
+ratios = [["go", "python-A"], ["rust", "python-A"], ["python-native", "python-A"], ["java", "python-A"], ["dotnet", "python-A"], ["julia", "python-A"]]
+cpusets = { "1" = "0", "2" = "0-1", "4" = "0-3", "8" = "0-7" }
+
+[labels.go]
+impl = "go"
+[labels.rust]
+impl = "rust"
+[labels.python-A]
+impl = "python"
+[labels.python-B]
+impl = "python"
+[labels.python-native]
+impl = "python-native"
+[labels.java]
+impl = "java"
+[labels.dotnet]
+impl = "dotnet"
+[labels.julia]
+impl = "julia"

@@ -1,0 +1,51 @@
+{
+ "name": "main_startup_small",
+ "dataset": "gharchive",
+ "raw_dir": "data/faults",
+ "seed": 20261218,
+ "reps": 10,
+ "workers": [
+  1,
+  8
+ ],
+ "stages": [
+  "etl"
+ ],
+ "verify_all": false,
+ "aa": [
+  "python-A",
+  "python-B"
+ ],
+ "cpusets": {
+  "1": "0",
+  "2": "0-1",
+  "4": "0-3",
+  "8": "0-7"
+ },
+ "labels": {
+  "go": {
+   "impl": "go"
+  },
+  "rust": {
+   "impl": "rust"
+  },
+  "python-A": {
+   "impl": "python"
+  },
+  "python-B": {
+   "impl": "python"
+  },
+  "python-native": {
+   "impl": "python-native"
+  },
+  "java": {
+   "impl": "java"
+  },
+  "dotnet": {
+   "impl": "dotnet"
+  },
+  "julia": {
+   "impl": "julia"
+  }
+ }
+}

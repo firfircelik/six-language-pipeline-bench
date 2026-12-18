@@ -1,0 +1,245 @@
+{
+  "main_full_original": {
+    "n_per_row": 10,
+    "median_wall_s": {
+      "rust": 11.303,
+      "julia": 74.786,
+      "java": 15.548,
+      "dotnet": 13.674,
+      "python-B": 18.499,
+      "python-A": 18.381,
+      "go": 19.342,
+      "python-native": 36.256
+    },
+    "median_cpu_s": {
+      "rust": 60.22,
+      "julia": 266.04,
+      "java": 84.3,
+      "dotnet": 72.64,
+      "python-B": 102.04,
+      "python-A": 101.88,
+      "go": 100.9,
+      "python-native": 157.94
+    },
+    "aa_pythonA_over_pythonB": {
+      "ratio": 0.9936,
+      "ci95": [
+        0.94,
+        1.0688
+      ],
+      "floor_pct": 6.88,
+      "gate": "NOISY"
+    },
+    "go_over_pythonA": {
+      "ratio": 1.0523,
+      "ci95": [
+        0.9982,
+        1.1128
+      ],
+      "gap_pct": 5.23,
+      "ci_excludes_1": false,
+      "gap_above_aa_floor": false
+    },
+    "ratios_vs_pythonA": {
+      "rust": {
+        "ratio": 0.6149,
+        "ci95": [
+          0.5833,
+          0.6561
+        ]
+      },
+      "dotnet": {
+        "ratio": 0.7439,
+        "ci95": [
+          0.6766,
+          0.8165
+        ]
+      },
+      "java": {
+        "ratio": 0.8459,
+        "ci95": [
+          0.7975,
+          0.8985
+        ]
+      },
+      "python-native": {
+        "ratio": 1.9725,
+        "ci95": [
+          1.8434,
+          2.078
+        ]
+      },
+      "julia": {
+        "ratio": 4.0687,
+        "ci95": [
+          3.8188,
+          4.2471
+        ]
+      }
+    },
+    "paired_go_over_pythonA_per_block_median": 1.061,
+    "paired_go_slower_blocks": "8/10"
+  },
+  "tighten_standalone": {
+    "n_per_row": 6,
+    "median_wall_s": {
+      "java": 15.212,
+      "dotnet": 13.933,
+      "go": 19.322,
+      "julia": 71.813,
+      "python-native": 35.182,
+      "rust": 11.086,
+      "python-B": 18.236,
+      "python-A": 17.802
+    },
+    "median_cpu_s": {
+      "java": 84.33,
+      "dotnet": 72.46,
+      "go": 100.4,
+      "julia": 262.29,
+      "python-native": 156.8,
+      "rust": 58.31,
+      "python-B": 100.84,
+      "python-A": 99.88
+    },
+    "aa_pythonA_over_pythonB": {
+      "ratio": 0.9762,
+      "ci95": [
+        0.9055,
+        1.029
+      ],
+      "floor_pct": 9.45,
+      "gate": "NOISY"
+    },
+    "go_over_pythonA": {
+      "ratio": 1.0854,
+      "ci95": [
+        1.0539,
+        1.1554
+      ],
+      "gap_pct": 8.54,
+      "ci_excludes_1": true,
+      "gap_above_aa_floor": false
+    },
+    "ratios_vs_pythonA": {
+      "rust": {
+        "ratio": 0.6227,
+        "ci95": [
+          0.5976,
+          0.6702
+        ]
+      },
+      "dotnet": {
+        "ratio": 0.7826,
+        "ci95": [
+          0.7435,
+          0.8407
+        ]
+      },
+      "java": {
+        "ratio": 0.8545,
+        "ci95": [
+          0.8304,
+          0.9222
+        ]
+      },
+      "python-native": {
+        "ratio": 1.9763,
+        "ci95": [
+          1.919,
+          2.0963
+        ]
+      },
+      "julia": {
+        "ratio": 4.034,
+        "ci95": [
+          3.9198,
+          4.3282
+        ]
+      }
+    },
+    "paired_go_over_pythonA_per_block_median": 1.0784,
+    "paired_go_slower_blocks": "6/6"
+  },
+  "pooled": {
+    "n_per_row": 16,
+    "median_wall_s": {
+      "rust": 11.266,
+      "julia": 73.627,
+      "java": 15.373,
+      "dotnet": 13.933,
+      "python-B": 18.404,
+      "python-A": 17.864,
+      "go": 19.342,
+      "python-native": 35.37
+    },
+    "median_cpu_s": {
+      "rust": 59.41,
+      "julia": 264.69,
+      "java": 84.3,
+      "dotnet": 72.64,
+      "python-B": 101.88,
+      "python-A": 101.55,
+      "go": 100.55,
+      "python-native": 157.62
+    },
+    "aa_pythonA_over_pythonB": {
+      "ratio": 0.9707,
+      "ci95": [
+        0.9421,
+        1.04
+      ],
+      "floor_pct": 5.79,
+      "gate": "NOISY"
+    },
+    "go_over_pythonA": {
+      "ratio": 1.0828,
+      "ci95": [
+        1.019,
+        1.1041
+      ],
+      "gap_pct": 8.28,
+      "ci_excludes_1": true,
+      "gap_above_aa_floor": true
+    },
+    "ratios_vs_pythonA": {
+      "rust": {
+        "ratio": 0.6306,
+        "ci95": [
+          0.5934,
+          0.6487
+        ]
+      },
+      "dotnet": {
+        "ratio": 0.7799,
+        "ci95": [
+          0.715,
+          0.8109
+        ]
+      },
+      "java": {
+        "ratio": 0.8606,
+        "ci95": [
+          0.8134,
+          0.8925
+        ]
+      },
+      "python-native": {
+        "ratio": 1.98,
+        "ci95": [
+          1.8713,
+          2.0488
+        ]
+      },
+      "julia": {
+        "ratio": 4.1216,
+        "ci95": [
+          3.8692,
+          4.2351
+        ]
+      }
+    },
+    "paired_go_over_pythonA_per_block_median": 1.077,
+    "paired_go_slower_blocks": "14/16"
+  }
+}

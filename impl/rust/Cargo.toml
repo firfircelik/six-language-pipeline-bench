@@ -1,0 +1,33 @@
+[workspace]
+members = [".", "iceberg"]
+resolver = "3"
+
+[package]
+name = "rsdata"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+arrow = { version = "=60.2.0", default-features = false }
+parquet = { version = "=60.2.0", default-features = false, features = ["arrow", "zstd", "snap", "lz4"] }
+flate2 = { version = "=1.1.11", default-features = false, features = ["zlib-rs"] }
+sonic-rs = "=0.5.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+chrono = { version = "=0.4.46", default-features = false, features = ["std", "alloc"] }
+faer = { version = "=0.24.4", default-features = false, features = ["std", "linalg"] }
+mimalloc = { version = "=0.1.52", default-features = false }
+
+[features]
+system-alloc = []
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

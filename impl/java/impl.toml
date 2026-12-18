@@ -1,0 +1,60 @@
+[impl]
+name = "java"
+lang = "java"
+track = "production = language-native"   # JVM libraries only (Jackson, parquet-java, Iceberg Java); no foreign engine, no JNI except the zstd codec (zstd-jni) and SQLite JDBC
+runtime = "Temurin OpenJDK 25.0.5.1+2 LTS, ParallelGC, -Xmx6g, -XX:ActiveProcessorCount = workers"
+
+[build]
+cmd = ["bash", "-c", "source /workspace/toolchains/env.sh && cd {root}/impl/java && mvn -q -B compile"]
+
+[stage.version]
+cmd = ["{root}/impl/java/bin/javadata", "version"]
+[stage.etl]
+cmd = ["{root}/impl/java/bin/javadata", "etl", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/java/bin/javadata", "ds", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/java/bin/javadata", "iceberg", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/java/target/classes", "impl/java/target/lib", "impl/java/bin/javadata"]   # the JDK itself (/workspace/toolchains/jdk, ~330 MB unpacked) is the runtime and is NOT in this number
+[loc]
+globs = ["impl/java/src/main/java/javadata/*.java"]
+exclude = []
+
+[[lib]]
+name = "jackson-core"
+version = "2.23.1"
+role = "streaming JSON parser (byte[] input, strict UTF-8 pre-check, payload kept verbatim from byte offsets); jackson-databind for state/report JSON"
+engine = "Jackson (Java)"
+track = "production"
+license = "Apache-2.0"
+note = "chosen over dsl-json 2.1.0 (annotation processor + reflection-free binding adds build complexity, and the payload must stay verbatim) and Jackson 3 (tools.jackson 3.3.1: new package, no benefit here)"
+[[lib]]
+name = "parquet-hadoop (parquet-java)"
+version = "1.17.1"
+role = "Parquet write (custom WriteSupport, zstd 3, 65,536-row groups) and read (Group API)"
+engine = "parquet-java (Java) + zstd-jni 1.5.7-3 (native zstd)"
+track = "production"
+license = "Apache-2.0"
+note = "1.17.1 is the version iceberg-parquet 1.12.0 resolves; 1.18.2 exists on Maven Central but would mix parquet-avro/variant 1.17.1 with parquet-hadoop 1.18.2. Needs hadoop-client-api/-runtime 3.5.0 on the class path (Configuration classes), no Hadoop FileSystem is used (local OutputFile/InputFile)."
+[[lib]]
+name = "hand-written float64 DS"
+version = "n/a"
+role = "Householder QR OLS, Cholesky Newton logit, Lloyd k-means, MAD, ranks (same definitions as SEMANTICS 4)"
+engine = "Java (JIT)"
+track = "language-native"
+license = "n/a"
+note = "Smile (GPL-3 / commercial) rejected for licensing; Commons Math not used because its OLS/logit semantics differ (no unpenalized Newton, no fixed 50-iteration Lloyd)"
+[[lib]]
+name = "iceberg-core / iceberg-parquet / iceberg-data"
+version = "1.12.0"
+role = "Iceberg table stage: JdbcCatalog on SQLite (sqlite-jdbc 3.55.0.0), custom local FileIO, V2"
+engine = "Apache Iceberg Java"
+track = "production"
+license = "Apache-2.0"

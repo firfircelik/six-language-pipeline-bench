@@ -1,0 +1,49 @@
+{
+ "time": "2026-12-14T15:58:22+0300",
+ "kernel": "6.12.115+",
+ "arch": "x86_64",
+ "cpu_model": "Intel(R) Xeon(R) Processor",
+ "cpus": 8,
+ "avx512": true,
+ "avx2": true,
+ "hypervisor_flag": true,
+ "cpufreq_governor_present": false,
+ "turbo_info_present": false,
+ "host_state": {
+  "load1": 1.65283203125,
+  "mem_total_mb": 16002,
+  "mem_avail_mb": 10826,
+  "psi_cpu": "some avg10=0.18 avg60=0.22 avg300=3.70 total=641739138"
+ },
+ "steal_jiffies_since_boot": 1019,
+ "disk_rotational": "0",
+ "disk_throughput": {
+  "seq_write_mb_s_fsynced": 796.7,
+  "seq_read_mb_s_after_fadvise": 2305.2
+ },
+ "fs_scratch": "/dev/vdb       ext4 131001348 38679220  85594860  32% /workspace",
+ "cold_cache": {
+  "drop_caches": false,
+  "drop_caches_error": "PermissionError: [Errno 13] Permission denied: '/proc/sys/vm/drop_caches'",
+  "fadvise_dontneed_single_file": {
+   "resident_before": 1.0,
+   "resident_after": 0.0,
+   "works": true
+  },
+  "systemd_run_scope": false,
+  "cgroup_v2_writable": false,
+  "decision": "COLD CELLS CANCELLED (cannot drop the page cache); fadvise variant is reported as 'inputs-evicted', never as cold"
+ },
+ "tools": {
+  "taskset": "/usr/bin/taskset",
+  "tokei": null,
+  "fincore": null,
+  "vmtouch": null,
+  "perf": null,
+  "go": "/usr/local/bin/go",
+  "cargo": "/usr/bin/cargo",
+  "java": null,
+  "julia": null,
+  "dotnet": null
+ }
+}

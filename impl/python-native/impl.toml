@@ -1,0 +1,51 @@
+[impl]
+name = "python-native"
+lang = "python"
+track = "language-native (reference row)"   # DECISIONS D1: CPython stdlib json + pure-Python transforms and DS; pyarrow used ONLY as the Parquet format codec; PyIceberg for the table stage
+runtime = "CPython 3.13.5"
+
+[build]
+cmd = ["bash", "-c", "cd {root}/impl/python-native && test -x ../python/.venv/bin/python && ../python/.venv/bin/python version.py > /dev/null"]   # shares the production venv (only pyarrow/pyiceberg are imported)
+
+[stage.version]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python-native/version.py"]
+[stage.etl]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python-native/etl.py", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python-native/ds.py", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python-native/iceberg.py", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+PYTHONHASHSEED = "0"
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/python-native/etl.py", "impl/python-native/ds.py", "impl/python-native/iceberg.py"]
+[loc]
+globs = ["impl/python-native/*.py"]
+exclude = []
+
+[[lib]]
+name = "json (CPython stdlib)"
+version = "3.13.5"
+role = "per-line JSON parse (strict UTF-8, arbitrary-precision integers), payload re-serialization"
+engine = "CPython"
+track = "language-native"
+license = "PSF-2.0"
+[[lib]]
+name = "pyarrow"
+version = "26.0.1"
+role = "Parquet format codec only (read/write); no compute"
+engine = "Apache Arrow C++"
+track = "format-codec"
+license = "Apache-2.0"
+[[lib]]
+name = "pyiceberg"
+version = "0.12.0"
+role = "Iceberg table stage (same as production row)"
+engine = "PyIceberg (Python + pyarrow)"
+track = "format-codec"
+license = "Apache-2.0"

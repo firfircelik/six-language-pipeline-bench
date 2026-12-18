@@ -1,0 +1,238 @@
+== ds|w1
+  rust           med=0.221 iqr=0.214-0.224 p95=0.255 first=0.256 vcpu=0.219 per1M=0.117 maxrss=183.938 rsssum=178.791 cores=0.994 None stages={'ds_s': 0.211}
+  go             med=0.384 iqr=0.378-0.387 p95=0.405 first=0.418 vcpu=0.383 per1M=0.204 maxrss=179.605 rsssum=174.496 cores=0.998 None stages={'ds_s': 0.37}
+  dotnet         med=0.688 iqr=0.682-0.704 p95=0.752 first=0.785 vcpu=0.686 per1M=0.366 maxrss=229.832 rsssum=223.217 cores=0.997 None stages={'ds_s': 0.607}
+  python-A       med=1.175 iqr=1.165-1.204 p95=1.412 first=1.573 vcpu=1.172 per1M=0.626 maxrss=260.83 rsssum=259.75 cores=0.997 None stages={'ds_s': 1.024}
+  python-B       med=1.186 iqr=1.182-1.205 p95=1.253 first=1.186 vcpu=1.183 per1M=0.632 maxrss=260.93 rsssum=258.006 cores=0.998 None stages={'ds_s': 1.036}
+  java           med=3.461 iqr=3.356-3.518 p95=3.612 first=3.619 vcpu=3.457 per1M=1.846 maxrss=464.266 rsssum=462.938 cores=0.999 None stages={'ds_s': 3.262}
+  python-native  med=7.245 iqr=7.204-7.321 p95=7.404 first=7.419 vcpu=7.243 per1M=3.867 maxrss=374.811 rsssum=374.912 cores=1.0 None stages={'ds_s': 7.014}
+  julia          med=19.289 iqr=19.219-19.36 p95=19.573 first=19.326 vcpu=19.283 per1M=10.295 maxrss=779.969 rsssum=763.404 cores=1.0 None stages={'ds_s': 8.994}
+== ds|w2
+  rust           med=0.225 iqr=0.215-0.247 p95=0.259 first=0.251 vcpu=0.224 per1M=0.119 maxrss=183.836 rsssum=170.451 cores=0.995 None stages={'ds_s': 0.215}
+  go             med=0.348 iqr=0.34-0.351 p95=0.357 first=0.343 vcpu=0.392 per1M=0.209 maxrss=159.85 rsssum=156.273 cores=1.125 None stages={'ds_s': 0.334}
+  dotnet         med=0.719 iqr=0.71-0.726 p95=0.729 first=0.725 vcpu=0.755 per1M=0.403 maxrss=216.309 rsssum=205.342 cores=1.05 None stages={'ds_s': 0.632}
+  python-B       med=1.262 iqr=1.215-1.362 p95=1.416 first=1.281 vcpu=1.726 per1M=0.921 maxrss=263.213 rsssum=263.354 cores=1.352 None stages={'ds_s': 1.11}
+  python-A       med=1.266 iqr=1.225-1.313 p95=1.34 first=1.265 vcpu=1.722 per1M=0.919 maxrss=263.404 rsssum=263.562 cores=1.35 None stages={'ds_s': 1.107}
+  java           med=1.863 iqr=1.845-1.932 p95=1.975 first=1.967 vcpu=3.419 per1M=1.825 maxrss=452.664 rsssum=451.104 cores=1.827 None stages={'ds_s': 1.752}
+  python-native  med=7.215 iqr=7.153-7.342 p95=7.43 first=7.226 vcpu=7.357 per1M=3.927 maxrss=381.012 rsssum=381.168 cores=1.02 None stages={'ds_s': 6.987}
+  julia          med=18.958 iqr=18.851-19.008 p95=19.108 first=18.65 vcpu=19.894 per1M=10.62 maxrss=732.391 rsssum=725.438 cores=1.049 None stages={'ds_s': 8.888}
+== ds|w4
+  rust           med=0.208 iqr=0.204-0.217 p95=0.223 first=0.222 vcpu=0.207 per1M=0.111 maxrss=182.295 rsssum=150.422 cores=0.995 None stages={'ds_s': 0.198}
+  go             med=0.332 iqr=0.329-0.335 p95=0.34 first=0.329 vcpu=0.389 per1M=0.208 maxrss=165.227 rsssum=159.869 cores=1.17 None stages={'ds_s': 0.318}
+  dotnet         med=0.705 iqr=0.686-0.708 p95=0.735 first=0.734 vcpu=0.768 per1M=0.41 maxrss=212.598 rsssum=204.545 cores=1.094 None stages={'ds_s': 0.619}
+  python-B       med=1.324 iqr=1.302-1.334 p95=1.365 first=1.386 vcpu=2.731 per1M=1.458 maxrss=265.914 rsssum=266.209 cores=2.047 None stages={'ds_s': 1.174}
+  python-A       med=1.326 iqr=1.296-1.345 p95=1.388 first=1.38 vcpu=2.709 per1M=1.446 maxrss=265.998 rsssum=266.307 cores=2.03 None stages={'ds_s': 1.173}
+  java           med=1.721 iqr=1.696-1.748 p95=1.83 first=1.714 vcpu=4.09 per1M=2.184 maxrss=461.58 rsssum=459.836 cores=2.383 None stages={'ds_s': 1.626}
+  python-native  med=7.203 iqr=7.178-7.241 p95=7.271 first=7.219 vcpu=7.607 per1M=4.061 maxrss=393.029 rsssum=393.305 cores=1.054 None stages={'ds_s': 6.982}
+  julia          med=18.629 iqr=18.532-18.69 p95=18.818 first=18.888 vcpu=20.738 per1M=11.071 maxrss=728.33 rsssum=727.352 cores=1.115 None stages={'ds_s': 8.749}
+== ds|w8
+  rust           med=0.233 iqr=0.215-0.245 p95=0.264 first=0.189 vcpu=0.232 per1M=0.124 maxrss=174.59 rsssum=164.871 cores=0.996 None stages={'ds_s': 0.222}
+  go             med=0.33 iqr=0.326-0.333 p95=0.353 first=0.332 vcpu=0.397 per1M=0.212 maxrss=169.299 rsssum=170.0 cores=1.209 None stages={'ds_s': 0.315}
+  dotnet         med=0.688 iqr=0.681-0.697 p95=0.709 first=0.67 vcpu=0.754 per1M=0.403 maxrss=220.787 rsssum=210.816 cores=1.095 None stages={'ds_s': 0.604}
+  python-A       med=1.383 iqr=1.314-1.462 p95=1.572 first=1.355 vcpu=4.526 per1M=2.416 maxrss=268.32 rsssum=268.775 cores=3.375 None stages={'ds_s': 1.23}
+  python-B       med=1.39 iqr=1.319-1.443 p95=1.471 first=1.413 vcpu=4.61 per1M=2.461 maxrss=268.359 rsssum=269.025 cores=3.3 None stages={'ds_s': 1.239}
+  java           med=1.747 iqr=1.714-1.773 p95=2.205 first=1.741 vcpu=4.252 per1M=2.27 maxrss=497.877 rsssum=494.906 cores=2.426 None stages={'ds_s': 1.655}
+  python-native  med=7.17 iqr=7.112-7.24 p95=7.285 first=7.283 vcpu=8.027 per1M=4.285 maxrss=404.592 rsssum=405.219 cores=1.115 None stages={'ds_s': 6.951}
+  julia          med=18.626 iqr=18.548-18.806 p95=19.255 first=18.886 vcpu=23.214 per1M=12.393 maxrss=716.17 rsssum=712.738 cores=1.234 None stages={'ds_s': 8.766}
+== etl|w1
+  rust           med=58.277 iqr=57.99-58.689 p95=59.043 first=57.941 vcpu=57.737 per1M=30.824 maxrss=649.018 rsssum=642.832 cores=0.991 {'sonic-rs': 10} stages={'gold_s': 1.276, 'hours_wall_s': 57.025, 'parse_s': 10.061, 'read_gunzip_s': 19.457, 'transform_validate_s': 11.583, 'write_parquet_s': 17.323}
+  dotnet         med=61.512 iqr=61.179-62.056 p95=63.802 first=61.593 vcpu=60.961 per1M=32.545 maxrss=1646.152 rsssum=1641.438 cores=0.991 {'System.Text.Json Utf8JsonReader': 10} stages={'read_gunzip_s': 10.891, 'parse_s': 23.955, 'transform_validate_s': 1.542, 'write_parquet_s': 25.471, 'gold_s': 2.202, 'hours_wall_s': 59.188}
+  java           med=73.079 iqr=72.464-73.288 p95=74.136 first=72.825 vcpu=72.732 per1M=38.829 maxrss=2537.145 rsssum=2536.48 cores=0.996 {'jackson-streaming': 10} stages={'read_gunzip_s': 16.431, 'parse_s': 16.547, 'transform_validate_s': 30.43, 'write_parquet_s': 1.314, 'gold_s': 6.1, 'hours_wall_s': 66.459}
+  python-A       med=93.575 iqr=93.163-93.925 p95=94.393 first=93.875 vcpu=93.424 per1M=49.876 maxrss=1506.668 rsssum=1506.348 cores=0.999 {'simdjson': 10} stages={'read_gunzip_s': 19.213, 'parse_s': 30.603, 'transform_validate_s': 17.168, 'write_parquet_s': 27.836, 'gold_s': 1.237, 'hours_wall_s': 91.914}
+  python-B       med=93.751 iqr=92.788-94.047 p95=94.2 first=92.339 vcpu=93.635 per1M=49.988 maxrss=1506.529 rsssum=1506.709 cores=0.999 {'simdjson': 10} stages={'read_gunzip_s': 19.205, 'parse_s': 30.817, 'transform_validate_s': 17.21, 'write_parquet_s': 27.623, 'gold_s': 1.243, 'hours_wall_s': 92.222}
+  go             med=98.102 iqr=97.872-98.345 p95=98.559 first=98.465 vcpu=97.589 per1M=52.099 maxrss=1090.064 rsssum=1087.58 cores=0.994 {'encoding/json': 10} stages={'gold_s': 1.905, 'hours_wall_s': 96.142, 'parse_s': 20.784, 'read_gunzip_s': 26.828, 'transform_validate_s': 25.491, 'write_parquet_s': 26.163}
+  python-native  med=150.314 iqr=150.015-151.109 p95=152.837 first=153.41 vcpu=150.226 per1M=80.2 maxrss=1469.748 rsssum=1469.9 cores=0.999 {'stdlib': 10} stages={'read_gunzip_s': 19.265, 'parse_s': 43.633, 'transform_validate_s': 51.277, 'write_parquet_s': 24.916, 'gold_s': 10.109, 'hours_wall_s': 140.016}
+  julia          med=206.958 iqr=204.385-208.125 p95=209.305 first=203.676 vcpu=206.768 per1M=110.385 maxrss=2319.887 rsssum=2295.688 cores=0.999 {'native-julia-parser': 10} stages={'gold_s': 13.118, 'hours_wall_s': 183.967, 'parse_s': 79.76, 'read_gunzip_s': 40.36, 'transform_validate_s': 9.36, 'write_parquet_s': 57.071}
+== etl|w2
+  rust           med=30.116 iqr=29.961-30.394 p95=31.231 first=31.804 vcpu=57.587 per1M=30.743 maxrss=1040.838 rsssum=1024.82 cores=1.909 {'sonic-rs': 10} stages={'gold_s': 1.149, 'hours_wall_s': 28.928, 'parse_s': 10.146, 'read_gunzip_s': 19.624, 'transform_validate_s': 11.075, 'write_parquet_s': 17.291}
+  dotnet         med=33.81 iqr=33.516-33.938 p95=34.508 first=34.616 vcpu=59.961 per1M=32.011 maxrss=2563.67 rsssum=2563.967 cores=1.778 {'System.Text.Json Utf8JsonReader': 10} stages={'read_gunzip_s': 10.83, 'parse_s': 22.758, 'transform_validate_s': 1.472, 'write_parquet_s': 26.248, 'gold_s': 1.832, 'hours_wall_s': 31.843}
+  java           med=39.01 iqr=38.62-39.29 p95=39.917 first=40.298 vcpu=74.244 per1M=39.636 maxrss=3019.025 rsssum=3018.887 cores=1.915 {'jackson-streaming': 10} stages={'read_gunzip_s': 17.003, 'parse_s': 17.328, 'transform_validate_s': 30.836, 'write_parquet_s': 1.246, 'gold_s': 3.64, 'hours_wall_s': 35.035}
+  python-A       med=48.295 iqr=47.92-48.695 p95=49.097 first=49.399 vcpu=94.084 per1M=50.228 maxrss=1472.59 rsssum=2928.686 cores=1.95 {'simdjson': 10} stages={'read_gunzip_s': 19.369, 'parse_s': 30.752, 'transform_validate_s': 17.166, 'write_parquet_s': 28.194, 'gold_s': 0.908, 'hours_wall_s': 47.094}
+  python-B       med=48.376 iqr=48.101-48.874 p95=49.603 first=49.815 vcpu=93.941 per1M=50.152 maxrss=1472.578 rsssum=2947.098 cores=1.941 {'simdjson': 10} stages={'read_gunzip_s': 19.322, 'parse_s': 30.564, 'transform_validate_s': 17.097, 'write_parquet_s': 27.877, 'gold_s': 0.892, 'hours_wall_s': 47.096}
+  go             med=51.124 iqr=50.785-51.252 p95=51.456 first=51.483 vcpu=97.6 per1M=52.105 maxrss=1837.449 rsssum=1835.76 cores=1.912 {'encoding/json': 10} stages={'gold_s': 1.729, 'hours_wall_s': 49.347, 'parse_s': 21.014, 'read_gunzip_s': 26.873, 'transform_validate_s': 25.331, 'write_parquet_s': 26.708}
+  python-native  med=81.69 iqr=80.917-82.107 p95=83.652 first=84.676 vcpu=151.265 per1M=80.755 maxrss=1443.664 rsssum=2908.289 cores=1.856 {'stdlib': 10} stages={'read_gunzip_s': 19.376, 'parse_s': 43.665, 'transform_validate_s': 51.203, 'write_parquet_s': 25.124, 'gold_s': 10.021, 'hours_wall_s': 71.459}
+  julia          med=128.606 iqr=125.757-129.153 p95=130.043 first=129.857 vcpu=213.817 per1M=114.148 maxrss=3232.539 rsssum=3229.219 cores=1.666 {'native-julia-parser': 10} stages={'gold_s': 11.353, 'hours_wall_s': 107.26, 'parse_s': 82.735, 'read_gunzip_s': 42.488, 'transform_validate_s': 10.745, 'write_parquet_s': 61.536}
+== etl|w4
+  rust           med=16.008 iqr=15.823-16.399 p95=16.639 first=15.808 vcpu=58.266 per1M=31.106 maxrss=1822.42 rsssum=1807.553 cores=3.617 {'sonic-rs': 10} stages={'gold_s': 1.152, 'hours_wall_s': 14.85, 'parse_s': 10.307, 'read_gunzip_s': 19.799, 'transform_validate_s': 11.248, 'write_parquet_s': 17.566}
+  dotnet         med=19.282 iqr=19.195-19.427 p95=19.524 first=19.525 vcpu=64.365 per1M=34.362 maxrss=4229.541 rsssum=4221.572 cores=3.341 {'System.Text.Json Utf8JsonReader': 10} stages={'read_gunzip_s': 11.681, 'parse_s': 25.459, 'transform_validate_s': 1.761, 'write_parquet_s': 27.886, 'gold_s': 1.559, 'hours_wall_s': 17.536}
+  java           med=21.686 iqr=21.443-22.123 p95=22.288 first=22.267 vcpu=77.805 per1M=41.537 maxrss=3584.26 rsssum=3583.834 cores=3.581 {'jackson-streaming': 10} stages={'read_gunzip_s': 17.381, 'parse_s': 17.514, 'transform_validate_s': 31.928, 'write_parquet_s': 1.186, 'gold_s': 3.166, 'hours_wall_s': 18.132}
+  python-B       med=25.942 iqr=25.745-26.225 p95=26.288 first=26.107 vcpu=97.0 per1M=51.784 maxrss=1486.406 rsssum=5333.348 cores=3.743 {'simdjson': 10} stages={'read_gunzip_s': 19.674, 'parse_s': 30.877, 'transform_validate_s': 17.186, 'write_parquet_s': 30.023, 'gold_s': 0.625, 'hours_wall_s': 25.019}
+  python-A       med=25.981 iqr=25.844-26.196 p95=26.434 first=26.021 vcpu=97.159 per1M=51.869 maxrss=1486.029 rsssum=5327.717 cores=3.744 {'simdjson': 10} stages={'read_gunzip_s': 19.682, 'parse_s': 30.514, 'transform_validate_s': 17.206, 'write_parquet_s': 30.835, 'gold_s': 0.666, 'hours_wall_s': 25.028}
+  go             med=27.512 iqr=27.315-27.597 p95=28.151 first=27.197 vcpu=97.728 per1M=52.173 maxrss=3367.934 rsssum=3365.158 cores=3.56 {'encoding/json': 10} stages={'gold_s': 1.632, 'hours_wall_s': 25.881, 'parse_s': 21.374, 'read_gunzip_s': 27.849, 'transform_validate_s': 26.044, 'write_parquet_s': 26.944}
+  python-native  med=46.876 iqr=46.426-47.668 p95=48.302 first=46.045 vcpu=153.238 per1M=81.808 maxrss=1455.154 rsssum=5003.621 cores=3.268 {'stdlib': 10} stages={'read_gunzip_s': 19.695, 'parse_s': 43.642, 'transform_validate_s': 51.252, 'write_parquet_s': 26.273, 'gold_s': 9.976, 'hours_wall_s': 36.703}
+  julia          med=86.333 iqr=85.505-87.103 p95=88.171 first=87.11 vcpu=232.542 per1M=124.145 maxrss=4297.549 rsssum=4269.143 cores=2.689 {'native-julia-parser': 10} stages={'gold_s': 11.026, 'hours_wall_s': 65.79, 'parse_s': 100.782, 'read_gunzip_s': 54.084, 'transform_validate_s': 12.931, 'write_parquet_s': 74.78}
+== etl|w8
+  rust           med=11.303 iqr=11.126-11.65 p95=11.911 first=11.599 vcpu=60.223 per1M=32.151 maxrss=3068.223 rsssum=3049.549 cores=5.334 {'sonic-rs': 10} stages={'gold_s': 1.164, 'hours_wall_s': 10.072, 'parse_s': 10.628, 'read_gunzip_s': 20.453, 'transform_validate_s': 12.013, 'write_parquet_s': 18.637}
+  dotnet         med=13.674 iqr=12.919-14.447 p95=15.315 first=15.137 vcpu=72.637 per1M=38.778 maxrss=7699.156 rsssum=7693.277 cores=5.318 {'System.Text.Json Utf8JsonReader': 10} stages={'read_gunzip_s': 13.418, 'parse_s': 31.855, 'transform_validate_s': 2.306, 'write_parquet_s': 31.021, 'gold_s': 1.53, 'hours_wall_s': 11.884}
+  java           med=15.548 iqr=15.22-15.931 p95=16.447 first=16.401 vcpu=84.301 per1M=45.005 maxrss=3910.113 rsssum=3909.588 cores=5.433 {'jackson-streaming': 10} stages={'read_gunzip_s': 18.5, 'parse_s': 18.78, 'transform_validate_s': 34.295, 'write_parquet_s': 1.314, 'gold_s': 2.918, 'hours_wall_s': 12.199}
+  python-A       med=18.381 iqr=17.671-19.181 p95=19.39 first=19.207 vcpu=101.877 per1M=54.388 maxrss=1471.291 rsssum=9105.381 cores=5.543 {'simdjson': 10} stages={'read_gunzip_s': 21.531, 'parse_s': 33.03, 'transform_validate_s': 18.482, 'write_parquet_s': 33.455, 'gold_s': 0.579, 'hours_wall_s': 17.523}
+  python-B       med=18.499 iqr=17.814-18.821 p95=19.317 first=18.766 vcpu=102.04 per1M=54.475 maxrss=1470.021 rsssum=9077.48 cores=5.559 {'simdjson': 10} stages={'read_gunzip_s': 21.601, 'parse_s': 32.9, 'transform_validate_s': 18.461, 'write_parquet_s': 34.756, 'gold_s': 0.569, 'hours_wall_s': 17.524}
+  go             med=19.342 iqr=19.112-19.752 p95=20.045 first=19.832 vcpu=100.903 per1M=53.868 maxrss=6175.83 rsssum=6176.721 cores=5.259 {'encoding/json': 10} stages={'gold_s': 1.713, 'hours_wall_s': 17.467, 'parse_s': 22.897, 'read_gunzip_s': 29.741, 'transform_validate_s': 28.266, 'write_parquet_s': 28.29}
+  python-native  med=36.256 iqr=34.999-36.819 p95=37.129 first=35.91 vcpu=157.936 per1M=84.316 maxrss=1444.367 rsssum=9282.459 cores=4.366 {'stdlib': 10} stages={'read_gunzip_s': 22.377, 'parse_s': 47.911, 'transform_validate_s': 56.207, 'write_parquet_s': 29.651, 'gold_s': 10.017, 'hours_wall_s': 25.909}
+  julia          med=74.786 iqr=72.857-75.179 p95=76.543 first=69.962 vcpu=266.042 per1M=142.029 maxrss=7284.516 rsssum=7285.377 cores=3.578 {'native-julia-parser': 10} stages={'gold_s': 10.966, 'hours_wall_s': 53.713, 'parse_s': 130.173, 'read_gunzip_s': 67.763, 'transform_validate_s': 18.02, 'write_parquet_s': 126.755}
+VERSION w1
+  python-B {'median_wall_s': 1.463, 'p95_wall_s': 1.592, 'median_maxrss_mb': 213.344, 'stdout': '{"lang": "python", "runtime": "3.13.5", "libs": {"polars": "2.2.0", "pyarrow": "26.0.1", "pysimdjson": "8.0.0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pyiceberg": "0.12.0"}}'}
+  rust {'median_wall_s': 0.005, 'p95_wall_s': 0.006, 'median_maxrss_mb': 29.102, 'stdout': '{"lang":"rust","libs":{"arrow":"60.2.0","chrono":"0.4.46","faer":"0.24.4","flate2":"1.1.11","mimalloc":"0.1.52","parquet":"60.2.0","sonic-rs":"0.5.12","zlib-rs":"0.6.9"},"runtime":"rustc 1.100.1 (20ddd0171 2026-11-25)"}'}
+  julia {'median_wall_s': 9.727, 'p95_wall_s': 9.888, 'median_maxrss_mb': 680.045, 'stdout': '{"lang":"julia","libs":{"CodecZlib":"0.7.9","JSON":"1.13.4","Parquet2":"0.2.37"},"runtime":"Julia 1.13.5 (threads=1)"}'}
+  java {'median_wall_s': 0.457, 'p95_wall_s': 0.476, 'median_maxrss_mb': 74.271, 'stdout': '{"lang":"java","runtime":"Temurin-25.0.5.1+2 (OpenJDK 64-Bit Server VM)","libs":{"hadoop-client-api":"3.5.0","hadoop-client-runtime":"3.5.0","iceberg-core":"1.12.0","iceberg-data":"1.12.0","iceberg-parquet":"1.12.0","jackson-core":"2.23.1","jackson-databind":"2.23.1","parquet-column":"1.17.1","parquet-hadoop":"1.17.1","slf4j-nop":"1.7.36","sqlite-jdbc":"3.55.0.0","zstd-jni":"1.5.7-3"}}'}
+  python-A {'median_wall_s': 1.462, 'p95_wall_s': 1.507, 'median_maxrss_mb': 213.215, 'stdout': '{"lang": "python", "runtime": "3.13.5", "libs": {"polars": "2.2.0", "pyarrow": "26.0.1", "pysimdjson": "8.0.0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pyiceberg": "0.12.0"}}'}
+  python-native {'median_wall_s': 0.139, 'p95_wall_s': 0.141, 'median_maxrss_mb': 64.213, 'stdout': '{"lang": "python-native", "runtime": "3.13.5", "libs": {"stdlib json": "3.13.5", "pyarrow (parquet codec only)": "26.0.1", "pyiceberg (table stage)": "0.12.0"}}'}
+  go {'median_wall_s': 0.007, 'p95_wall_s': 0.014, 'median_maxrss_mb': 29.102, 'stdout': '{"arrow-go":"v18.9.0","go":"go1.27.3","gonum":"v0.17.0"}'}
+  dotnet {'median_wall_s': 0.062, 'p95_wall_s': 0.066, 'median_maxrss_mb': 33.023, 'stdout': '{"lang":"dotnet","runtime":".NET 11.0.1 (linux-x64, WorkstationGC, JIT \\u002B TieredPGO)","libs":{"ParquetSharp":"26.0.0","System.Text.Json":"11.0.1"}}'}
+== profile etl
+  go             tuned=19.602 (19.32-20.055) default=19.947 (19.556-20.185) dWall%=-1.729 dCPU%=0.305 vcpu tuned/def=101.766/101.457 
+  rust           tuned=12.212 (11.561-12.709) default=11.75 (11.634-11.98) dWall%=3.933 dCPU%=5.582 vcpu tuned/def=62.708/59.393 
+  python         tuned=18.56 (18.088-19.159) default=18.12 (17.589-19.029) dWall%=2.427 dCPU%=0.998 vcpu tuned/def=103.406/102.384 17.899
+  python-native  tuned=35.872 (35.585-36.2) default=36.466 (35.951-37.15) dWall%=-1.627 dCPU%=-0.219 vcpu tuned/def=159.777/160.127 
+  java           tuned=15.845 (15.386-16.498) default=16.271 (16.037-16.326) dWall%=-2.619 dCPU%=-4.002 vcpu tuned/def=85.276/88.831 
+  dotnet         tuned=13.792 (13.01-14.769) default=24.372 (23.748-25.133) dWall%=-43.412 dCPU%=-2.838 vcpu tuned/def=73.35/75.493 
+  julia          tuned=74.418 (72.998-75.583) default=72.64 (71.376-75.002) dWall%=2.448 dCPU%=0.772 vcpu tuned/def=267.454/265.406 
+== profile ds
+  go             tuned=0.341 (0.337-0.354) default=0.342 (0.337-0.358) dWall%=-0.249 dCPU%=0.282 vcpu tuned/def=0.415/0.413 
+  rust           tuned=0.251 (0.232-0.263) default=0.225 (0.222-0.233) dWall%=11.235 dCPU%=10.501 vcpu tuned/def=0.247/0.223 
+  python         tuned=1.36 (1.322-1.381) default=1.382 (1.346-1.497) dWall%=-1.579 dCPU%=-1.452 vcpu tuned/def=4.446/4.511 1.451
+  python-native  tuned=7.389 (7.282-7.448) default=6.814 (6.763-6.969) dWall%=8.425 dCPU%=8.151 vcpu tuned/def=8.206/7.587 
+  java           tuned=1.857 (1.73-2.256) default=1.813 (1.751-1.92) dWall%=2.461 dCPU%=2.754 vcpu tuned/def=4.618/4.494 
+  dotnet         tuned=0.742 (0.718-0.755) default=0.645 (0.643-0.662) dWall%=15.041 dCPU%=29.408 vcpu tuned/def=0.834/0.644 
+  julia          tuned=19.37 (19.203-19.52) default=19.088 (18.987-19.231) dWall%=1.48 dCPU%=0.549 vcpu tuned/def=23.972/23.841 
+== table|w1
+  rust           med=0.094 iqr=0.09-0.097 p95=0.133 vcpu=0.088 maxrss=48.162 ver={'True': 10} /workspace/go-data-lab/impl/rust/target/release/rsdata-iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/rust_table_w1_r0 --workers 1
+  go             med=0.225 iqr=0.217-0.24 p95=0.352 vcpu=0.223 maxrss=102.035 ver={'True': 10} /workspace/go-data-lab/impl/go/bin/godata-iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/go_table_w1_r0 --workers 1
+  dotnet         med=0.392 iqr=0.373-0.409 p95=0.484 vcpu=0.386 maxrss=109.629 ver={'True': 10} /workspace/go-data-lab/impl/dotnet/dotdata iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/dotnet_table_w1_r0 --workers 1
+  python-native  med=0.84 iqr=0.837-0.855 p95=1.045 vcpu=0.836 maxrss=205.514 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python-native/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-native_table_w1_r0 --workers 1
+  python-B       med=0.858 iqr=0.847-0.888 p95=0.9 vcpu=0.854 maxrss=198.166 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-B_table_w1_r0 --workers 1
+  python-A       med=0.862 iqr=0.849-0.885 p95=1.04 vcpu=0.853 maxrss=204.604 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-A_table_w1_r0 --workers 1
+  java           med=4.439 iqr=4.322-4.762 p95=4.966 vcpu=4.431 maxrss=267.373 ver={'True': 10} /workspace/go-data-lab/impl/java/bin/javadata iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/java_table_w1_r0 --workers 1
+== table|w8
+  rust           med=0.098 iqr=0.096-0.099 p95=0.106 vcpu=0.097 maxrss=50.688 ver={'True': 10} /workspace/go-data-lab/impl/rust/target/release/rsdata-iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/rust_table_w8_r0 --workers 8
+  go             med=0.183 iqr=0.179-0.19 p95=0.192 vcpu=0.287 maxrss=106.795 ver={'True': 10} /workspace/go-data-lab/impl/go/bin/godata-iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/go_table_w8_r0 --workers 8
+  dotnet         med=0.394 iqr=0.388-0.398 p95=0.417 vcpu=0.394 maxrss=99.057 ver={'True': 10} /workspace/go-data-lab/impl/dotnet/dotdata iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/dotnet_table_w8_r0 --workers 8
+  python-B       med=0.856 iqr=0.852-0.884 p95=0.915 vcpu=1.674 maxrss=224.062 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-B_table_w8_r0 --workers 8
+  python-native  med=0.876 iqr=0.865-0.891 p95=0.929 vcpu=1.71 maxrss=223.861 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python-native/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-native_table_w8_r0 --workers 8
+  python-A       med=0.892 iqr=0.868-0.904 p95=0.913 vcpu=1.729 maxrss=225.68 ver={'True': 10} /workspace/go-data-lab/impl/python/.venv/bin/python /workspace/go-data-lab/impl/python/iceberg.py --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/python-A_table_w8_r0 --workers 8
+  java           med=1.862 iqr=1.84-1.901 p95=1.976 vcpu=5.268 maxrss=302.029 ver={'True': 10} /workspace/go-data-lab/impl/java/bin/javadata iceberg --lake /workspace/go-data-lab/data/canonical --out /workspace/go-data-lab/scratch/run_main-table/java_table_w8_r0 --workers 8
+== etl_small|w1
+  rust           med=0.955 iqr=0.926-1.008 p95=1.136 b0=1.01 b1_9=0.948 vcpu=0.946 maxrss=316.072 b0ver=False
+  dotnet         med=1.365 iqr=1.347-1.491 p95=1.823 b0=1.343 b1_9=1.37 vcpu=1.355 maxrss=508.434 b0ver=False
+  go             med=1.421 iqr=1.41-1.44 p95=1.554 b0=1.426 b1_9=1.417 vcpu=1.411 maxrss=412.967 b0ver=False
+  python-A       med=1.505 iqr=1.446-1.623 p95=2.029 b0=1.584 b1_9=1.465 vcpu=1.499 maxrss=522.377 b0ver=False
+  python-B       med=1.608 iqr=1.494-1.834 p95=2.047 b0=1.675 b1_9=1.54 vcpu=1.561 maxrss=522.1 b0ver=False
+  python-native  med=2.147 iqr=2.117-2.208 p95=2.66 b0=2.165 b1_9=2.128 vcpu=2.136 maxrss=467.561 b0ver=False
+  java           med=4.727 iqr=4.617-4.858 p95=5.92 b0=4.693 b1_9=4.731 vcpu=4.716 maxrss=416.984 b0ver=False
+  julia          med=28.238 iqr=28.159-28.75 p95=29.693 b0=28.96 b1_9=28.21 vcpu=28.232 maxrss=1020.684 b0ver=False
+== etl_small|w8
+  rust           med=0.961 iqr=0.939-1.021 p95=1.191 b0=0.97 b1_9=0.953 vcpu=0.949 maxrss=315.1 b0ver=False
+  dotnet         med=1.326 iqr=1.32-1.4 p95=1.534 b0=1.414 b1_9=1.323 vcpu=1.502 maxrss=403.012 b0ver=False
+  go             med=1.4 iqr=1.387-1.423 p95=1.466 b0=1.483 b1_9=1.393 vcpu=1.496 maxrss=419.652 b0ver=False
+  python-A       med=1.569 iqr=1.552-1.716 p95=1.837 b0=1.789 b1_9=1.559 vcpu=2.366 maxrss=446.928 b0ver=False
+  python-B       med=1.627 iqr=1.612-1.635 p95=1.741 b0=1.81 b1_9=1.627 vcpu=2.435 maxrss=446.996 b0ver=False
+  java           med=2.018 iqr=1.968-2.079 p95=2.318 b0=2.349 b1_9=1.981 vcpu=5.219 maxrss=438.252 b0ver=False
+  python-native  med=2.247 iqr=2.173-2.302 p95=2.545 b0=2.491 b1_9=2.232 vcpu=2.73 maxrss=428.631 b0ver=False
+  julia          med=27.058 iqr=26.927-27.623 p95=28.556 b0=28.362 b1_9=27.043 vcpu=30.776 maxrss=967.684 b0ver=False
+{
+"go": {
+"impl/go/godatalab": 52954971,
+"impl/go/bin": 146781179
+},
+"rust": {
+"impl/rust/bin": 337,
+"impl/rust/target/release/rsdata": 15106432,
+"impl/rust/target/sysalloc": 571666146
+},
+"python": {
+"impl/python/.venv": 766237144
+},
+"python-native": {
+"impl/python/.venv": 766237144,
+"/usr/lib/python3.13": 25554908
+},
+"java": {
+"impl/java/target": 104308469,
+"/workspace/toolchains/jdk": 316675383
+},
+"dotnet": {
+"impl/dotnet/artifacts": 26462698,
+"/workspace/toolchains/dotnet": 550601687
+},
+"julia": {
+"impl/julia": 85159,
+"/workspace/toolchains/julia": 1074535698,
+"/workspace/toolchains/julia-depot": 251483851
+},
+"_listings": {
+"impl/rust/bin": {
+"rsdata": 337
+},
+"impl/go/bin": {
+"godata": 52970171,
+"godata-iceberg": 57245856,
+"godata.tuned": 36565152
+},
+"impl/dotnet/artifacts": {
+"Apache.Arrow.Scalars.dll": 41984,
+"Apache.Arrow.dll": 448512,
+"EngineeredWood.Avro.dll": 139776,
+"EngineeredWood.Core.dll": 142848,
+"EngineeredWood.Expressions.dll": 112128,
+"EngineeredWood.Iceberg.dll": 331776,
+"K4os.Compression.LZ4.dll": 70656,
+"ParquetSharp.dll": 271360,
+"ParquetSharpNative.so": 24281728,
+"Snappier.dll": 48640,
+"System.IO.Hashing.dll": 55592,
+"ZstdSharp.dll": 396800,
+"dotdata": 32288,
+"dotdata.deps.json": 7714,
+"dotdata.dll": 80384,
+"dotdata.runtimeconfig.json": 512
+},
+"impl/java/target": {},
+"impl/java/target/lib": {
+"RoaringBitmap-1.6.23.jar": 480836,
+"aircompressor-2.0.2.jar": 254191,
+"avro-1.12.2.jar": 733218,
+"caffeine-3.2.4.jar": 1029147,
+"commons-codec-1.19.0.jar": 374716,
+"commons-compress-1.28.0.jar": 1117221,
+"commons-io-2.20.0.jar": 563971,
+"commons-lang3-3.12.0.jar": 587402,
+"commons-logging-1.3.0.jar": 70816,
+"commons-pool-1.6.jar": 111119,
+"error_prone_annotations-2.49.0.jar": 20255,
+"hadoop-client-api-3.5.0.jar": 19811352,
+"hadoop-client-runtime-3.5.0.jar": 30082430,
+"httpclient5-5.6.4.jar": 1057058,
+"httpcore5-5.4.3.jar": 955121,
+"httpcore5-h2-5.4.3.jar": 263675,
+"iceberg-api-1.12.0.jar": 723109,
+"iceberg-bundled-guava-1.12.0.jar": 1768582,
+"iceberg-common-1.12.0.jar": 31953,
+"iceberg-core-1.12.0.jar": 2667816,
+"iceberg-data-1.12.0.jar": 47974,
+"iceberg-parquet-1.12.0.jar": 453047,
+"jackson-annotations-2.23.jar": 84212,
+"jackson-core-2.23.1.jar": 603591,
+"jackson-databind-2.23.1.jar": 1724153,
+"javax.annotation-api-1.3.2.jar": 26586,
+"jspecify-1.0.0.jar": 3819,
+"jsr305-3.0.2.jar": 19936,
+"jts-core-1.20.0.jar": 1239978,
+"orc-core-1.9.9-nohive.jar": 3286439,
+"orc-shims-1.9.9.jar": 29012,
+"parquet-avro-1.17.1.jar": 2198363,
+"parquet-column-1.17.1.jar": 3350511,
+"parquet-common-1.17.1.jar": 123540,
+"parquet-encoding-1.17.1.jar": 834068,
+"parquet-format-structures-1.17.1.jar": 834047,
+"parquet-hadoop-1.17.1.jar": 1637051,
+"parquet-jackson-1.17.1.jar": 2428664,
+"parquet-variant-1.17.1.jar": 81267,
+"slf4j-api-1.7.33.jar": 41473,
+"slf4j-nop-1.7.36.jar": 3946,
+"snappy-java-1.1.10.7.jar": 2338496,
+"sqlite-jdbc-3.55.0.0.jar": 12391510,
+"threeten-extra-1.7.1.jar": 256667,
+"zstd-jni-1.5.7-3.jar": 7408362
+}
+}
+}

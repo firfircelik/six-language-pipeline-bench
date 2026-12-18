@@ -1,0 +1,117 @@
+[
+ {
+  "file": "2025-09-03-0.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-0.json.gz",
+  "bytes": 80285683,
+  "sha256": "70191ebb3b2e63aa03c2b61b291d89fa12c5f26b7984c42eb5071365c8e5fe2a",
+  "lines": 148622,
+  "rows_ok": 148622,
+  "pr_closed": 5280
+ },
+ {
+  "file": "2025-09-03-1.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-1.json.gz",
+  "bytes": 71222830,
+  "sha256": "00d2f6dd989da1c2826939b8b8a0ede87039610f12aec30d9930782da2d5426f",
+  "lines": 158995,
+  "rows_ok": 158995,
+  "pr_closed": 4800
+ },
+ {
+  "file": "2025-09-03-2.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-2.json.gz",
+  "bytes": 71948108,
+  "sha256": "0860b7f27ba5b127288020b6fbd8f924244a19bd484fe3c268b8def439ec9fe1",
+  "lines": 146301,
+  "rows_ok": 146301,
+  "pr_closed": 4886
+ },
+ {
+  "file": "2025-09-03-3.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-3.json.gz",
+  "bytes": 68431993,
+  "sha256": "09a35a328fcf3580600991015737292b4d1e188a19f4313978fa87277386ad45",
+  "lines": 145498,
+  "rows_ok": 145498,
+  "pr_closed": 4586
+ },
+ {
+  "file": "2025-09-03-4.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-4.json.gz",
+  "bytes": 76140957,
+  "sha256": "943a5d496d4d57f1dbd3cca3cf5a2db02bef23d061936c2f0e544723b78fcfae",
+  "lines": 148992,
+  "rows_ok": 148992,
+  "pr_closed": 4868
+ },
+ {
+  "file": "2025-09-03-5.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-5.json.gz",
+  "bytes": 87567827,
+  "sha256": "48796fcb7ac50360c6684e41be1150a30bbb28a84e6302d36b8e8e382c121202",
+  "lines": 153180,
+  "rows_ok": 153180,
+  "pr_closed": 5621
+ },
+ {
+  "file": "2025-09-03-6.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-6.json.gz",
+  "bytes": 83484608,
+  "sha256": "fee572c498c1a1dbc367847d0549c43f67031745d6af3dd5112d4d3082d31b73",
+  "lines": 159745,
+  "rows_ok": 159745,
+  "pr_closed": 5247
+ },
+ {
+  "file": "2025-09-03-7.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-7.json.gz",
+  "bytes": 93728866,
+  "sha256": "580a0aa57eccc3038994917ab2940df2989f0ef21e8cecfbc89d582f4fb37597",
+  "lines": 161799,
+  "rows_ok": 161799,
+  "pr_closed": 5398
+ },
+ {
+  "file": "2025-09-03-8.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-8.json.gz",
+  "bytes": 99781157,
+  "sha256": "e3bd6d90cc05d9b0740bc1b24bc443db994ea435b3f85012bab8fc0357268652",
+  "lines": 162101,
+  "rows_ok": 162101,
+  "pr_closed": 6329
+ },
+ {
+  "file": "2025-09-03-9.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-9.json.gz",
+  "bytes": 97705172,
+  "sha256": "98130166beccd5164f9a7e1ea3cb764a9ef17e62f14bc8ea8c56cc96d4732b97",
+  "lines": 163687,
+  "rows_ok": 163687,
+  "pr_closed": 6135
+ },
+ {
+  "file": "2025-09-03-10.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-10.json.gz",
+  "bytes": 96146290,
+  "sha256": "c910db02f7ebb7ba41c63582916145330c7a7af384e2ec76cb341c7029999cc4",
+  "lines": 163756,
+  "rows_ok": 163756,
+  "pr_closed": 6007
+ },
+ {
+  "file": "2025-09-03-11.json.gz",
+  "url": "https://data.gharchive.org/2025-09-03-11.json.gz",
+  "bytes": 92790383,
+  "sha256": "6703e020722bb0c6b83997a34fdd3de84fd7a55b33b0d7ae710c6305ea988f7d",
+  "lines": 160472,
+  "rows_ok": 160472,
+  "pr_closed": 6087
+ },
+ {
+  "file": "2026-12-02-15.json.gz",
+  "url": "https://data.gharchive.org/2026-12-02-15.json.gz",
+  "bytes": 5776249,
+  "sha256": "087203501daa88643f36fd9d3f2b87530ea29d84c9d63ffc6d9b44b19d1e1052",
+  "note": "drift demo only"
+ }
+]

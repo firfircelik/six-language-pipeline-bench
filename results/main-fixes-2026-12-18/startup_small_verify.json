@@ -1,0 +1,65 @@
+{
+  "plan": "plans/main_startup_small.toml",
+  "raw_dir": "data/faults",
+  "ref_dir": "reference/gharchive/python-ref-faults",
+  "ts": "2026-12-18T02:49:18+0300",
+  "all_verified": true,
+  "results": [
+    {
+      "row": "go",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 1.351,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "rust",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 0.775,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "python",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 1.411,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "python-native",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 2.045,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "java",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 4.601,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "dotnet",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 1.29,
+      "verified": true,
+      "verify_fail": []
+    },
+    {
+      "row": "julia",
+      "workers": 1,
+      "exit": 0,
+      "wall_s": 26.901,
+      "verified": true,
+      "verify_fail": []
+    }
+  ]
+}

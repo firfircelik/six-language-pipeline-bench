@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# launcher: .NET framework-dependent build (Release, tuned = ServerGC + TieredPGO); DOTNET_PROCESSOR_COUNT = workers bounds ServerGC heaps and the thread pool
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export DOTNET_ROOT="${DOTNET_ROOT:-/workspace/toolchains/dotnet}"
+W=1; prev=""; for a in "$@"; do [[ "$prev" == "--workers" ]] && W="$a"; prev="$a"; done
+export DOTNET_PROCESSOR_COUNT="$W" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+# BENCH_PROFILE=default: workstation GC and runtime JIT defaults (overrides the csproj ServerGarbageCollector/TieredPGO settings).
+# otherwise tuned = current production config (Server GC, TieredPGO).
+DLL="$HERE/artifacts/dotdata.dll"
+if [[ "${BENCH_PROFILE:-tuned}" == "default" ]]; then
+  export DOTNET_gcServer=0 DOTNET_TieredPGO=0
+else
+  export DOTNET_TieredPGO=1 DOTNET_gcServer=1
+fi
+exec "$DOTNET_ROOT/dotnet" "$DLL" "$@"

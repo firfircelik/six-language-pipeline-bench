@@ -1,0 +1,114 @@
+{
+ "crates:arrow@60.2.0": {
+  "latest": "60.2.0",
+  "checked": "60.2.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-21T16:10:22.675957Z",
+  "license": "Apache-2.0"
+ },
+ "crates:parquet@60.2.0": {
+  "latest": "60.2.0",
+  "checked": "60.2.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-21T16:11:21.681954Z",
+  "license": "Apache-2.0"
+ },
+ "crates:sonic-rs@0.5.12": {
+  "latest": "0.5.12",
+  "checked": "0.5.12",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-19T13:49:38.743275Z",
+  "license": "Apache-2.0"
+ },
+ "crates:flate2@1.1.11": {
+  "latest": "1.1.11",
+  "checked": "1.1.11",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-06T09:20:41.620132Z",
+  "license": "MIT OR Apache-2.0"
+ },
+ "crates:zlib-rs@0.6.9": {
+  "latest": "0.6.9",
+  "checked": "0.6.9",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-24T10:21:02.166726Z",
+  "license": "Zlib"
+ },
+ "crates:faer@0.24.4": {
+  "latest": "0.24.4",
+  "checked": "0.24.4",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-06-24T20:47:33.011573Z",
+  "license": "MIT"
+ },
+ "crates:mimalloc@0.1.52": {
+  "latest": "0.1.52",
+  "checked": "0.1.52",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-05-22T13:15:21.565252Z",
+  "license": "MIT"
+ },
+ "crates:chrono@0.4.46": {
+  "latest": "0.4.46",
+  "checked": "0.4.46",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-12-10T16:37:33.175588Z",
+  "license": "MIT OR Apache-2.0"
+ },
+ "crates:iceberg@0.11.0": {
+  "latest": "0.11.0",
+  "checked": "0.11.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-03T23:19:31.309582Z",
+  "license": "Apache-2.0"
+ },
+ "crates:iceberg-catalog-sql@0.11.0": {
+  "latest": "0.11.0",
+  "checked": "0.11.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-03T23:19:33.798605Z",
+  "license": "Apache-2.0"
+ },
+ "crates:libdeflater": {
+  "latest": "1.27.1",
+  "checked": "1.27.1",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-12-12T08:21:34.301733Z",
+  "license": "Apache-2.0"
+ },
+ "crates:simd-json": {
+  "latest": "0.19.0",
+  "checked": "0.19.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-10-27T22:19:36.41957Z",
+  "license": "Apache-2.0 OR MIT"
+ },
+ "crates:linfa": {
+  "latest": "0.9.0",
+  "checked": "0.9.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-23T15:59:25.765974Z",
+  "license": "MIT OR Apache-2.0"
+ },
+ "pypi:pysimdjson@8.0.0": {
+  "latest": "8.0.0",
+  "checked": "8.0.0",
+  "exists": true,
+  "yanked": false,
+  "uploaded": "2026-11-11T13:21:55.328780Z",
+  "license": "MIT"
+ }
+}

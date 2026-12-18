@@ -1,0 +1,567 @@
+{
+ "tables": {
+  "bronze/events": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "type",
+     "string"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "actor_id",
+     "int64"
+    ],
+    [
+     "actor_login",
+     "string"
+    ],
+    [
+     "repo_id",
+     "int64"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "org_login",
+     "string"
+    ],
+    [
+     "public",
+     "bool"
+    ],
+    [
+     "payload",
+     "string"
+    ]
+   ],
+   "rows": 20001,
+   "partitions": {
+    "dt=2025-09-03/hour=11": {
+     "rows": 20001,
+     "sum": 2389451390155973357,
+     "xor": 1521339940209043839
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 2389451390155973357,
+   "xor": 1521339940209043839,
+   "payload_sample": {
+    "n": 196,
+    "sum": 3347534908254168397
+   }
+  },
+  "silver/events": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "type",
+     "string"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "actor_login",
+     "string"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "org_login",
+     "string"
+    ],
+    [
+     "action",
+     "string"
+    ]
+   ],
+   "rows": 20001,
+   "partitions": {
+    "dt=2025-09-03/hour=11": {
+     "rows": 20001,
+     "sum": 6228934850686687673,
+     "xor": 15286418319949545253
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 6228934850686687673,
+   "xor": 15286418319949545253
+  },
+  "silver/pull_requests": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "action",
+     "string"
+    ],
+    [
+     "number",
+     "int64"
+    ],
+    [
+     "merged",
+     "bool"
+    ],
+    [
+     "additions",
+     "int64"
+    ],
+    [
+     "deletions",
+     "int64"
+    ],
+    [
+     "changed_files",
+     "int64"
+    ],
+    [
+     "commits",
+     "int64"
+    ],
+    [
+     "comments",
+     "int64"
+    ],
+    [
+     "review_comments",
+     "int64"
+    ],
+    [
+     "pr_created_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "pr_closed_at",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "draft",
+     "bool"
+    ],
+    [
+     "author_association",
+     "string"
+    ]
+   ],
+   "rows": 1673,
+   "partitions": {
+    "dt=2025-09-03/hour=11": {
+     "rows": 1673,
+     "sum": 17414939027463970300,
+     "xor": 4137840632275859794
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 17414939027463970300,
+   "xor": 4137840632275859794
+  },
+  "gold/repo_activity": {
+   "schema": [
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "push",
+     "int64"
+    ],
+    [
+     "pr",
+     "int64"
+    ],
+    [
+     "issues",
+     "int64"
+    ],
+    [
+     "comment",
+     "int64"
+    ],
+    [
+     "watch",
+     "int64"
+    ],
+    [
+     "fork",
+     "int64"
+    ],
+    [
+     "total",
+     "int64"
+    ]
+   ],
+   "rows": 11762,
+   "partitions": {
+    "_": {
+     "rows": 11762,
+     "sum": 1945424000450975035,
+     "xor": 15768048794349337529
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 1945424000450975035,
+   "xor": 15768048794349337529
+  },
+  "gold/minute_rates": {
+   "schema": [
+    [
+     "minute",
+     "timestamp[us, tz=UTC]"
+    ],
+    [
+     "events",
+     "int64"
+    ]
+   ],
+   "rows": 8,
+   "partitions": {
+    "_": {
+     "rows": 8,
+     "sum": 10281492406501538612,
+     "xor": 17150026994896906820
+    }
+   },
+   "errors": [],
+   "float_cols": [],
+   "sum": 10281492406501538612,
+   "xor": 17150026994896906820
+  },
+  "gold/pr_features": {
+   "schema": [
+    [
+     "id",
+     "int64"
+    ],
+    [
+     "repo_name",
+     "string"
+    ],
+    [
+     "merged",
+     "bool"
+    ],
+    [
+     "additions",
+     "int64"
+    ],
+    [
+     "deletions",
+     "int64"
+    ],
+    [
+     "changed_files",
+     "int64"
+    ],
+    [
+     "commits",
+     "int64"
+    ],
+    [
+     "comments",
+     "int64"
+    ],
+    [
+     "review_comments",
+     "int64"
+    ],
+    [
+     "hours_open",
+     "float64"
+    ],
+    [
+     "hour",
+     "int32"
+    ],
+    [
+     "repo_events",
+     "int64"
+    ],
+    [
+     "is_member",
+     "bool"
+    ],
+    [
+     "draft",
+     "bool"
+    ]
+   ],
+   "rows": 829,
+   "partitions": {
+    "_": {
+     "rows": 829,
+     "sum": 7218680321601755733,
+     "xor": 7621034395383121999
+    }
+   },
+   "errors": [],
+   "float_cols": [
+    "hours_open"
+   ],
+   "sum": 7218680321601755733,
+   "xor": 7621034395383121999
+  }
+ },
+ "dq": {
+  "dt=2025-09-03/hour=11": {
+   "file": "2025-09-03-11.json.gz",
+   "key": "dt=2025-09-03/hour=11",
+   "sha256": "3e0cd71313d6526b706a0f76e7d5d8be8145defa1077064fdde3787232a457e3",
+   "bytes": 12741023,
+   "lines_in": 20019,
+   "rows_ok": 20001,
+   "dup_in_file": 4,
+   "quarantined": {
+    "malformed_json": 5,
+    "missing_required": 4,
+    "out_of_window": 4,
+    "bad_timestamp": 1
+   },
+   "empty_actor_or_repo": 0,
+   "org_null": 14325,
+   "pr_events": 1673,
+   "pr_closed": 830,
+   "pr_closed_missing_features": 1,
+   "pr_ok": true,
+   "type_counts": {
+    "PushEvent": 11378,
+    "PullRequestReviewEvent": 601,
+    "CreateEvent": 2739,
+    "PullRequestEvent": 1673,
+    "WatchEvent": 673,
+    "IssueCommentEvent": 950,
+    "DeleteEvent": 706,
+    "ForkEvent": 161,
+    "ReleaseEvent": 97,
+    "PullRequestReviewCommentEvent": 487,
+    "IssuesEvent": 349,
+    "GollumEvent": 26,
+    "PublicEvent": 77,
+    "CommitCommentEvent": 21,
+    "MemberEvent": 63
+   },
+   "pull_request_keys": [
+    "_links",
+    "active_lock_reason",
+    "additions",
+    "assignee",
+    "assignees",
+    "author_association",
+    "auto_merge",
+    "base",
+    "body",
+    "changed_files",
+    "closed_at",
+    "comments",
+    "comments_url",
+    "commits",
+    "commits_url",
+    "created_at",
+    "deletions",
+    "diff_url",
+    "draft",
+    "head",
+    "html_url",
+    "id",
+    "issue_url",
+    "labels",
+    "locked",
+    "maintainer_can_modify",
+    "merge_commit_sha",
+    "mergeable",
+    "mergeable_state",
+    "merged",
+    "merged_at",
+    "merged_by",
+    "milestone",
+    "node_id",
+    "number",
+    "patch_url",
+    "rebaseable",
+    "requested_reviewers",
+    "requested_teams",
+    "review_comment_url",
+    "review_comments",
+    "review_comments_url",
+    "state",
+    "statuses_url",
+    "title",
+    "updated_at",
+    "url",
+    "user"
+   ],
+   "pr_keys_added_vs_baseline": [],
+   "pr_keys_removed_vs_baseline": [],
+   "checks": {
+    "quarantine_rate_le_1pct": true,
+    "empty_actor_repo_le_0.1pct": true,
+    "closed_pr_features_present_ge_95pct": true,
+    "pr_schema_no_removed_keys": true
+   }
+  }
+ },
+ "state": {
+  "watermark": "2025-09-03T12:00:00Z",
+  "pr_schema_baseline": [
+   "_links",
+   "active_lock_reason",
+   "additions",
+   "assignee",
+   "assignees",
+   "author_association",
+   "auto_merge",
+   "base",
+   "body",
+   "changed_files",
+   "closed_at",
+   "comments",
+   "comments_url",
+   "commits",
+   "commits_url",
+   "created_at",
+   "deletions",
+   "diff_url",
+   "draft",
+   "head",
+   "html_url",
+   "id",
+   "issue_url",
+   "labels",
+   "locked",
+   "maintainer_can_modify",
+   "merge_commit_sha",
+   "mergeable",
+   "mergeable_state",
+   "merged",
+   "merged_at",
+   "merged_by",
+   "milestone",
+   "node_id",
+   "number",
+   "patch_url",
+   "rebaseable",
+   "requested_reviewers",
+   "requested_teams",
+   "review_comment_url",
+   "review_comments",
+   "review_comments_url",
+   "state",
+   "statuses_url",
+   "title",
+   "updated_at",
+   "url",
+   "user"
+  ],
+  "loaded": {
+   "2025-09-03-11.json.gz": {
+    "sha256": "3e0cd71313d6526b706a0f76e7d5d8be8145defa1077064fdde3787232a457e3",
+    "rows_ok": 20001,
+    "pr_ok": true
+   }
+  }
+ },
+ "lake": "/workspace/go-data-lab/scratch/main-fixes/ref_faults_build",
+ "quarantine": {
+  "dt=2025-09-03/hour=11": [
+   [
+    935,
+    "malformed_json",
+    null
+   ],
+   [
+    3481,
+    "malformed_json",
+    null
+   ],
+   [
+    4863,
+    "missing_required",
+    "54187850869"
+   ],
+   [
+    5221,
+    "out_of_window",
+    "54185020783"
+   ],
+   [
+    5283,
+    "malformed_json",
+    null
+   ],
+   [
+    5945,
+    "out_of_window",
+    "54185020797"
+   ],
+   [
+    6018,
+    "bad_timestamp",
+    "990000000001"
+   ],
+   [
+    6248,
+    "malformed_json",
+    null
+   ],
+   [
+    8262,
+    "missing_required",
+    null
+   ],
+   [
+    11217,
+    "missing_required",
+    "abc"
+   ],
+   [
+    13175,
+    "missing_required",
+    null
+   ],
+   [
+    15183,
+    "out_of_window",
+    "54185020647"
+   ],
+   [
+    15647,
+    "out_of_window",
+    "990000000002"
+   ],
+   [
+    15743,
+    "malformed_json",
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+[
+ {
+  "cell": "all cold-cache cells",
+  "reason": "COLD CELLS CANCELLED (cannot drop the page cache); fadvise variant is reported as 'inputs-evicted', never as cold"
+ }
+]

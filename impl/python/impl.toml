@@ -1,0 +1,59 @@
+[impl]
+name = "python"
+lang = "python"
+track = "production"          # Polars (Rust engine) + pysimdjson (C++) do ETL; numpy/scipy/sklearn do DS. This is the 'production stack' reference, not a language-native claim.
+runtime = "CPython 3.13.5"
+
+[build]
+cmd = ["bash", "-c", "cd {root}/impl/python && test -x .venv/bin/python && .venv/bin/python version.py > /dev/null"]   # venv built from requirements.txt (pip freeze)
+
+[stage.version]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python/version.py"]
+[stage.etl]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python/etl.py", "--raw", "{raw}", "--lake", "{lake}", "--workers", "{workers}"]
+force_flag = "--force"
+[stage.ds]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python/ds.py", "--lake", "{canonical}", "--out", "{out}", "--init", "{init}", "--workers", "{workers}"]
+[stage.table]
+cmd = ["{root}/impl/python/.venv/bin/python", "{root}/impl/python/iceberg.py", "--lake", "{canonical}", "--out", "{out}", "--workers", "{workers}"]
+
+[env.all]
+PYTHONHASHSEED = "0"
+[env.w1]
+[env.w8]
+
+[artifact]
+paths = ["impl/python/.venv", "impl/python/etl.py", "impl/python/ds.py", "impl/python/iceberg.py"]
+[loc]
+globs = ["impl/python/*.py"]
+exclude = []
+
+[[lib]]
+name = "polars"
+version = "2.2.0"
+role = "JSON parse, transforms, Parquet write (Rust engine)"
+engine = "Polars (Rust)"
+track = "production"
+license = "MIT"
+[[lib]]
+name = "pysimdjson"
+version = "8.0.0"
+role = "per-line JSON parse (strict UTF-8); lines with >64-bit integers fall back to stdlib json (exact)"
+engine = "simdjson (C++)"
+track = "production"
+license = "MIT"
+note = "replaced orjson 3.13.0 (unpatched vulns 3.10.6-3.13.0) per DECISIONS D2"
+[[lib]]
+name = "numpy/scipy/scikit-learn"
+version = "2.5.5 / 1.18.1 / 1.10.0"
+role = "data science stage"
+engine = "NumPy/SciPy (C/Fortran BLAS), sklearn"
+track = "production"
+license = "BSD-3-Clause"
+[[lib]]
+name = "pyiceberg"
+version = "0.12.0"
+role = "Iceberg (SQL catalog on SQLite via SQLAlchemy 2.1.10)"
+engine = "PyIceberg (Python + pyarrow)"
+track = "format-codec"
+license = "Apache-2.0"

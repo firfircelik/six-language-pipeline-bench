@@ -1,0 +1,38 @@
+{
+ "label": "PILOT, NOT RESULTS",
+ "finished": "2026-12-17T01:51:54+0300",
+ "runs": 70,
+ "by_cell": {
+  "pilot_reduced|done": {
+   "ok": 1
+  },
+  "oversub_w16": {
+   "ok": 4
+  },
+  "oversub_w32": {
+   "ok": 4
+  },
+  "skew_hot": {
+   "ok": 4
+  },
+  "scale48": {
+   "ok": 4
+  },
+  "faults_1pct": {
+   "ok": 4
+  },
+  "faults|phase_error": {
+   "phase_error": 1
+  },
+  "faults_10pct": {
+   "ok": 4
+  },
+  "repeated12h": {
+   "ok": 40
+  },
+  "scale168": {
+   "killed_or_oom": 1,
+   "ok": 3
+  }
+ }
+}

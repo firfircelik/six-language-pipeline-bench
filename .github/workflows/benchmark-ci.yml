@@ -1,0 +1,141 @@
+name: Benchmark CI (build, correctness, smoke sanity)
+
+# Prepared 2026-12-18 (v1 upgrade #2). Not executed on GitHub yet.
+# NOTE: data/ is gitignored. The smoke and faults fixtures must be restored in CI (for example from a release asset
+# or by downloading the two GH Archive hours and rebuilding the references) before the data-dependent steps can run.
+# Until then those steps print a warning and are skipped; the build and syntax steps always run.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Build all rows, verify smoke + small faults fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Go 1.27.3
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+          cache-dependency-path: impl/go/go.sum
+
+      - name: Set up Rust 1.100.1
+        uses: dtolnay/rust-toolchain@1.100.1
+
+      - name: Set up Temurin JDK 25.0.5+2 and Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25.0.5+2"
+          cache: maven
+
+      - name: Set up .NET SDK 11.0.101
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.101"
+
+      - name: Set up Julia 1.13.5
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.5"
+
+      # The launchers and impl.toml build commands hard-code /workspace/toolchains (impl/julia/jldata,
+      # impl/dotnet/dotdata, impl/java/bin/javadata, impl/java|dotnet/impl.toml). Map the setup-* installs there.
+      - name: Map toolchains to /workspace/toolchains
+        run: |
+          sudo mkdir -p /workspace/toolchains
+          sudo chown -R "$USER" /workspace
+          ln -sfn "$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")" /workspace/toolchains/jdk
+          ln -sfn "$(dirname "$(dirname "$(readlink -f "$(command -v dotnet)")")")" /workspace/toolchains/dotnet
+          ln -sfn "$(dirname "$(dirname "$(readlink -f "$(command -v julia)")")")" /workspace/toolchains/julia
+          mkdir -p /workspace/toolchains/julia-depot
+          MVN_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v mvn)")")")"
+          ln -sfn "$MVN_HOME" /workspace/toolchains/maven
+          printf '%s\n' \
+            'export JAVA_HOME=/workspace/toolchains/jdk' \
+            'export PATH=/workspace/toolchains/jdk/bin:/workspace/toolchains/maven/bin:/workspace/toolchains/julia/bin:/workspace/toolchains/dotnet:$PATH' \
+            'export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_ROOT=/workspace/toolchains/dotnet' \
+            'export JULIA_DEPOT_PATH=/workspace/toolchains/julia-depot' > /workspace/toolchains/env.sh
+          source /workspace/toolchains/env.sh
+          go version; rustc -V; java -version; mvn -v | head -1; dotnet --version; julia --version
+          impl/julia/jldata version || true
+
+      - name: Install hash-pinned Python venvs and build all rows
+        run: |
+          python3 -m venv tools/.venv && tools/.venv/bin/pip install -q --require-hashes -r tools/requirements.lock
+          python3 -m venv impl/python/.venv && impl/python/.venv/bin/pip install -q --require-hashes -r impl/python/requirements.lock
+          (cd impl/go && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o bin/godata . && cd iceberg && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o ../bin/godata-iceberg .)
+          (cd impl/rust && cargo build --release --locked --workspace -q)
+          (source /workspace/toolchains/env.sh && cd impl/java && mvn -q -B compile)
+          (source /workspace/toolchains/env.sh && cd impl/dotnet && dotnet build -c Release -o artifacts -v q)
+          JULIA_DEPOT_PATH=/workspace/toolchains/julia-depot /workspace/toolchains/julia/bin/julia --project=impl/julia --startup-file=no -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+          for r in go rust java dotnet julia; do echo "== $r"; done
+          impl/go/bin/godata version; impl/rust/bin/rsdata version; impl/java/bin/javadata version; impl/dotnet/dotdata version; impl/julia/jldata version
+          impl/python/.venv/bin/python impl/python/version.py; impl/python/.venv/bin/python impl/python-native/version.py
+
+      - name: Syntax check harness, verifiers and plans
+        run: |
+          python3 -m py_compile harness/*.py verify/*.py plans/*.py
+          python3 -c 'import glob, tomllib; [tomllib.load(open(p, "rb")) for p in glob.glob("plans/*.toml") + glob.glob("impl/*/impl.toml")]'
+
+      - name: Smoke correctness and A/A sanity (plans/smoke.toml, 2 hours, all labels in the plan)
+        run: |
+          source /workspace/toolchains/env.sh
+          if [ -e data/raw_smoke/2025-09-03-10.json.gz ] && [ -f reference/gharchive/python-ref-hours10-11/manifest.json ]; then
+            python3 harness/run.py --plan plans/smoke.toml --out /tmp/ci-smoke-out
+            cat /tmp/ci-smoke-out/summary.md
+            python3 - <<'PY'
+          import json
+          s = json.load(open("/tmp/ci-smoke-out/summary.json"))
+          assert not s["invalid"], f"invalid cells: {s['invalid']}"
+          bad = [k for k, c in s["cells"].items() if c.get("invalid")]
+          assert not bad, bad
+          print("SMOKE_OK; A/A:", json.dumps(s.get("aa")))
+          PY
+          else
+            echo "::warning::smoke fixture data/raw_smoke or its reference is missing (data/ is gitignored); smoke check skipped"
+          fi
+
+      - name: Verify small faults fixture against reference/gharchive/python-ref-faults (all 7 rows)
+        run: |
+          source /workspace/toolchains/env.sh
+          if [ -d data/faults ] && [ -f reference/gharchive/python-ref-faults/manifest.json ]; then
+            python3 - <<'PY'
+          import json, os, shutil, subprocess, sys
+          sys.path.insert(0, "harness")
+          from common import VERIFY_PY, load_impl, expand, impl_env, run_measured
+          ROOT = os.getcwd()
+          ds = {"canonical": os.path.join(ROOT, "data", "canonical"), "init": os.path.join(ROOT, "data", "canonical", "aux", "kmeans_init.csv")}
+          for row in ("go", "rust", "python", "python-native", "java", "dotnet", "julia"):
+              impl = load_impl(row); cfg = impl["stage"]["etl"]
+              lake = f"/tmp/ci_faults_{row}"
+              shutil.rmtree(lake, ignore_errors=True); os.makedirs(lake, exist_ok=True)
+              cmd = expand(cfg["cmd"], raw="data/faults", lake=lake, out=lake, workers=1, **ds) + [cfg["force_flag"]]
+              m = run_measured(cmd, impl_env(impl, 1), "0", timeout=300)
+              assert m["exit"] == 0, f"{row} failed with exit {m['exit']}"
+              p = subprocess.run([VERIFY_PY, "verify/verify.py", "lake", "--dataset", "gharchive", "--lake", lake,
+                                  "--ref", "reference/gharchive/python-ref-faults", "--oracle", "/nonexistent"], capture_output=True, text=True)
+              rep = json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}
+              assert p.returncode == 0 and rep.get("verdict", "VALID") == "VALID", f"{row} verify failed: {p.stdout[-800:]} {p.stderr[-800:]}"
+              shutil.rmtree(lake, ignore_errors=True)
+              print(f"CI_VERIFY {row}: PASS ({m['wall_s']:.2f}s)")
+          PY
+          else
+            echo "::warning::data/faults or reference/gharchive/python-ref-faults missing; faults verification skipped"
+          fi

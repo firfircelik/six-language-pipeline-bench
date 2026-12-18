@@ -1,0 +1,17 @@
+{
+ "note": "Pre-registered ETL scenarios for gharchive. Hour files are named YYYY-MM-DD-H.json.gz. S1 uses the fault fixture (FAULTS.md).",
+ "base_hours": [
+  "data/raw/2025-09-03-10.json.gz",
+  "data/raw/2025-09-03-11.json.gz"
+ ],
+ "fixture": "data/faults/2025-09-03-11.json.gz",
+ "fixture_expected": "data/faults/expected.json",
+ "drift_file": "data/drift/2026-12-02-15.json.gz",
+ "drift_partition": "dt=2026-12-02/hour=15",
+ "drift_expect": {
+  "pr_keys_removed_min": 40,
+  "expected_removed": 43,
+  "pr_hour_excluded_from_gold": true,
+  "watermark": "2026-12-02T16:00:00Z"
+ }
+}

@@ -1,0 +1,71 @@
+# MAIN measurement plan (prepared 2026-12-17). Profiles: see main_profile.toml (default vs tuned at w8).
+# All seven rows in the same randomized complete blocks (one seeded shuffle per block over all labels), A/A control = python under two labels.
+# workers 1/2/4/8 = scaling curve; 10 reps per cell. Stage "table" is NOT here: julia has no Iceberg stage (exits 3); see main_table.toml.
+name = "main_profile"
+dataset = "gharchive"
+raw_dir = "data/raw"
+seed = 20261218
+reps = 10
+workers = [8]   # default vs tuned factor at w8 (warm: block 0 reported separately as first run)
+stages = ["etl", "ds"]
+verify_all = true
+aa = ["python-A", "python-B"]
+ratios = [["go", "python-A"], ["rust", "python-A"], ["python-native", "python-A"], ["java", "python-A"], ["dotnet", "python-A"], ["julia", "python-A"]]
+cpusets = { "1" = "0", "2" = "0-1", "4" = "0-3", "8" = "0-7" }
+
+[labels.go]
+profile = "tuned"
+impl = "go"
+[labels.rust]
+profile = "tuned"
+impl = "rust"
+[labels.python-A]
+profile = "tuned"
+impl = "python"
+[labels.python-B]
+profile = "tuned"
+impl = "python"
+[labels.python-native]
+profile = "tuned"
+impl = "python-native"
+[labels.java]
+profile = "tuned"
+impl = "java"
+[labels.dotnet]
+profile = "tuned"
+impl = "dotnet"
+[labels.julia]
+profile = "tuned"
+impl = "julia"
+
+[labels.go-default]
+impl = "go"
+profile = "default"
+
+[labels.rust-default]
+impl = "rust"
+profile = "default"
+
+[labels.python-default]
+impl = "python"
+profile = "default"
+
+[labels.python-native-default]
+impl = "python-native"
+profile = "default"
+
+[labels.java-default]
+impl = "java"
+profile = "default"
+
+[labels.dotnet-default]
+impl = "dotnet"
+profile = "default"
+
+[labels.julia-default]
+impl = "julia"
+profile = "default"
+
+# default = runtime defaults: no GC/JIT/allocator flags, no env tuning (Go no GOGC/GOMEMLIMIT, JVM no -Xmx/GC flags,
+# .NET workstation GC + no TieredPGO override, Rust system allocator build, Julia no flags, Python no env incl. PYTHONHASHSEED).
+# tuned = current production config. Thread/parallelism settings (GOMAXPROCS, DOTNET_PROCESSOR_COUNT, thread counts) are kept in both.

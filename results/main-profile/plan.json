@@ -1,0 +1,113 @@
+{
+ "name": "main_profile",
+ "dataset": "gharchive",
+ "raw_dir": "data/raw",
+ "seed": 20261218,
+ "reps": 10,
+ "workers": [
+  8
+ ],
+ "stages": [
+  "etl",
+  "ds"
+ ],
+ "verify_all": true,
+ "aa": [
+  "python-A",
+  "python-B"
+ ],
+ "ratios": [
+  [
+   "go",
+   "python-A"
+  ],
+  [
+   "rust",
+   "python-A"
+  ],
+  [
+   "python-native",
+   "python-A"
+  ],
+  [
+   "java",
+   "python-A"
+  ],
+  [
+   "dotnet",
+   "python-A"
+  ],
+  [
+   "julia",
+   "python-A"
+  ]
+ ],
+ "cpusets": {
+  "1": "0",
+  "2": "0-1",
+  "4": "0-3",
+  "8": "0-7"
+ },
+ "labels": {
+  "go": {
+   "profile": "tuned",
+   "impl": "go"
+  },
+  "rust": {
+   "profile": "tuned",
+   "impl": "rust"
+  },
+  "python-A": {
+   "profile": "tuned",
+   "impl": "python"
+  },
+  "python-B": {
+   "profile": "tuned",
+   "impl": "python"
+  },
+  "python-native": {
+   "profile": "tuned",
+   "impl": "python-native"
+  },
+  "java": {
+   "profile": "tuned",
+   "impl": "java"
+  },
+  "dotnet": {
+   "profile": "tuned",
+   "impl": "dotnet"
+  },
+  "julia": {
+   "profile": "tuned",
+   "impl": "julia"
+  },
+  "go-default": {
+   "impl": "go",
+   "profile": "default"
+  },
+  "rust-default": {
+   "impl": "rust",
+   "profile": "default"
+  },
+  "python-default": {
+   "impl": "python",
+   "profile": "default"
+  },
+  "python-native-default": {
+   "impl": "python-native",
+   "profile": "default"
+  },
+  "java-default": {
+   "impl": "java",
+   "profile": "default"
+  },
+  "dotnet-default": {
+   "impl": "dotnet",
+   "profile": "default"
+  },
+  "julia-default": {
+   "impl": "julia",
+   "profile": "default"
+  }
+ }
+}
