@@ -11,7 +11,7 @@ Tags, firatcelik.tech: data engineering, benchmark, rust, go, python, etl, icebe
 Tags, DEV.to (max 4):  dataengineering, benchmark, rust, python
 Tags, CoderLegion (max 4): dataengineering, benchmark, etl, architecture
 
-Cover: article/cover.png (1600x840)
+Cover: article/cover.jpg (2688x1512)
 Canonical for DEV.to and CoderLegion copies: the own-site URL above ("published elsewhere before" ticked)
 -->
 
@@ -179,6 +179,11 @@ So only the order of production Python and Go is unresolved in the original run.
 
 Two readings matter for cost. First, **vCPU-s / 1M events** is the compute a cloud job pays for, independent of how well it parallelizes. Rust uses 32.15, .NET 38.78 and Java 45.01, while production Python (54.39) and Go (53.87) are close to each other. Second, Python's memory picture depends on the metric: maxrss of the largest single process is about 1.5 GB, but the sampled sum over its multiprocessing workers is about 9.1 GB. Sizing a container from the wrong one of these two numbers is a common mistake.
 
+![Primary cell, ETL at 8 workers: horizontal bars of median wall time in seconds and vCPU-seconds per 1M events for Rust, .NET, Java, Python-A, Go, Python-native and Julia](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/01_primary_etl_w8.png)
+
+*Primary cell, ETL at 8 workers: median wall time (left) and compute cost in vCPU-s per 1M events (right). Rust leads both, and the Python-A vs Go gap sits inside the noise gate.*
+
+
 ## Scaling with workers
 
 ETL median wall seconds, 12 h input, 10 blocks per cell.
@@ -198,6 +203,11 @@ A/A floors: etl w1 1.10%, w2 1.74%, w4 1.52% (all PASS), w8 6.93% (NOISY).
 
 At one worker the order is the same, and the single-thread gaps are wider between the compiled rows and Python: Rust 58.277 s, .NET 61.512 s, Java 73.079 s, Python-A 93.575 s, Go 98.102 s. From 1 to 8 workers, wall time drops by about 5.2x for Rust (58.277 to 11.303) and about 5.1x for Python-A (93.575 to 18.381), but only about 2.8x for Julia (206.958 to 74.786). Julia averaged 3.58 cores at w8, against 5.26 to 5.56 for the other rows. For a platform that pays per core-hour, parallel efficiency is part of the cost, not just single-thread speed.
 
+![Worker scaling: ETL median wall time at 1, 2, 4 and 8 workers for all seven rows on a log scale](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/02_worker_scaling.png)
+
+*ETL wall time from 1 to 8 workers. Rust, .NET and Python-A drop by about 5x, while Julia drops only about 2.8x and averages 3.58 cores at w8.*
+
+
 ### Where the ETL time goes
 
 Stage seconds are sums over hour workers and overlap in wall time. Java writes rows one by one through ParquetWriter, so its row encoding is counted in transform/validate and its write column is only the sink close. Stage columns are therefore not directly comparable across rows. They are useful inside one row.
@@ -213,6 +223,11 @@ Stage seconds are sums over hour workers and overlap in wall time. Java writes r
 | Julia | native Julia parser | 67.763 | 130.173 | 18.020 | 126.755 | 10.966 |
 
 For Julia, decompression, parsing and Parquet writing are all large. For Python-native, parsing and the pure-Python transform dominate, and its gold stage (10.017 s summed) is far above production Python (0.579 s).
+
+![Where the ETL time goes: 100% stacked bars of read/gunzip, parse, transform/validate, write Parquet and gold stage shares at etl w8, with total worker-seconds per row](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/06_etl_stage_breakdown.png)
+
+*Share of summed worker-seconds by ETL stage at w8. In Java, row encoding through ParquetWriter is counted in transform/validate, so its write Parquet segment is only the sink close.*
+
 
 ## Data science stage
 
@@ -247,6 +262,10 @@ Each row ran with runtime defaults and with its production configuration ("tuned
 
 The A/A floors here are 7.49% (etl) and 12.40% (ds), both NOISY. Only .NET shows a difference above the floor. Tuned .NET is 43.41% faster on etl w8 in wall time while vCPU-s changes only -2.84%, so the gain is parallelism, not less work. On ds w8 tuned .NET is 15.04% slower in wall time and uses 29.41% more vCPU-s. The practical lesson: for .NET batch jobs, the GC mode is a first-order setting, and the best choice for a long ETL is not automatically the best for a short DS step. Rust with mimalloc was not measurably faster than the system allocator here.
 
+![Default vs tuned settings at etl w8: dumbbell chart from default to tuned wall seconds for all seven rows, with .NET highlighted](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/07_default_vs_tuned_dumbbell.png)
+
+*Default vs tuned ETL wall time at w8. .NET with Server GC and TieredPGO is the only row whose change exceeds the 7.49% A/A floor, but on ds w8 tuned .NET was 15.04% slower.*
+
 ## Startup and footprint
 
 **Runtime start.** The `version` stage loads the runtime and every library the pipeline uses, without data. Median wall seconds at w1: Rust 0.005, Go 0.007, .NET 0.062, Python-native 0.139, Java 0.457, Python-A 1.462, Python-B 1.463, Julia 9.727. One python-A run at w4 took 92.684 s (p95 51.699 s) against a median of 1.516 s. Version w2, w4 and w8 are A/A NOISY, so treat these as startup indicators only.
@@ -267,6 +286,11 @@ The A/A floors here are 7.49% (etl) and 12.40% (ds), both NOISY. Only .NET shows
 A/A floors: 21.52% (w1) and 7.74% (w8), both NOISY. In the original run, block 0 of this plan was compared with the full 12 h reference because the plan had no `ref_dir`, so all 16 block-0 runs were logged `verified=False`. That was a plan configuration issue, not wrong output. After adding a reference built from `data/faults`, a POST-FIX check verified all 7 rows.
 
 For short-lived jobs, serverless functions or per-file micro-batches, startup dominates. Julia pays about 28 s for a job that takes Rust under 1 s. For a nightly batch of minutes, startup is noise.
+
+![Two panels: cold runtime start in seconds for each row on the left, and data science stage wall time at ds w8 on the right](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/04_startup_and_ds.png)
+
+*Runtime start (left) and the data science stage at w8 (right). Julia pays about 9.7 s to start, and on ds w8 Rust leads while Julia trails at 18.626 s.*
+
 
 **Footprint on disk** (installed-directory sizes, not minimal deployment sizes; venvs and SDKs include packages and tools not used at runtime):
 
@@ -325,6 +349,11 @@ Both rows use the same hand-written open-addressing `LongSet` for gold deduplica
 The fix mixes the hash before masking: `long h = k * C; (int)((h ^ (h >>> 32)) & m)` in Java and the `ulong` equivalent in .NET. Results for 12 h and 48 h do not change, because there the indexing was already in range. Only the .NET and Java scale168 cells were rerun, and both passed verification. This diagnosis came from code inspection plus recorded CPU, RSS and commit ordering. No profiler trace of the hung processes exists.
 
 The lesson for architects is uncomfortable but useful: a scaling cliff that looks like a runtime problem can be one line in shared hand-written code. Scale tests at sizes that cross internal thresholds (here 2^24 slots) are what expose it. A 12 h or 48 h test would never have shown it.
+
+![7-day scale, scale168 at 8 workers: horizontal bars of wall time for all seven rows, with the .NET and Java before and after fix callout](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/03_scale168_before_after.png)
+
+*scale168 (25.1M lines, 8 workers) after the one-line LongSet fix. .NET and Java had hit the 5400 s timeout and now finish in 143.7 s and 140.8 s.*
+
 
 ### The .NET symlink bug at scale48
 
@@ -393,6 +422,11 @@ Caveats that matter for reading this table:
 - A cgroup `memory.max` cap would be the fair cross-runtime method, but it is not available here.
 
 The architect's reading: Java's `-Xmx` gives predictable behaviour under a hard heap cap. Go degrades gracefully under a soft limit (28.295 s at 2 GB vs 19.098 s at 4 GB). If your platform enforces memory with Kubernetes limits, those are cgroup limits on resident memory, which is closer to neither mechanism here. Treat this section as evidence about limit behaviour, not as a memory ranking.
+
+![Architect's reliability matrix: pass, fail, caveat and N/A for each row across memcap 2G and 4G, faults 1% and 10%, scale168 post-fix and Iceberg V2](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/05_stress_memcap_matrix.png)
+
+*Reliability across memory caps, fault injection, 7-day scale after the fixes, and Iceberg V2. Only Java passed both primary heap caps, and Julia still crashes at 10% faults.*
+
 
 ## The etl w8 noise tightening
 
@@ -485,6 +519,11 @@ How I would use this with a customer:
 - **Predictable behaviour under hard memory limits**: Java passed both heap caps with almost unchanged time (16.368 s and 16.484 s).
 - **Short-lived or frequent invocations**: Rust, Go and .NET start fast. Julia's startup cost makes it a poor fit for short jobs.
 - **Iceberg in the write path**: check the maturity of the writer for your language first. Julia had no Iceberg stage here, and .NET relied on an experimental pre-1.0 library with a manifest workaround.
+
+![Architect's trade-off: bubble scatter of disk footprint in MB on a log scale against vCPU-s per 1M events at etl w8, bubble size is peak RSS](https://raw.githubusercontent.com/firfircelik/six-language-pipeline-bench/main/article/charts/08_architect_tradeoff_quadrant.png)
+
+*Deployment footprint against compute per 1M events at etl w8, with bubble size for peak RSS. Rust and Go sit in the compact, low-compute corner, while Julia is both the largest and the most expensive.*
+
 
 ## Limitations and caveats
 
