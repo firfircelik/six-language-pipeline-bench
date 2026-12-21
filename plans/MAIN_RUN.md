@@ -16,7 +16,7 @@ go, rust, python (production), python-native, java, dotnet, julia. A/A control: 
 
 ## Not implemented yet (still to do before the main run is complete)
 - Per-stage time attribution inside ETL (read/gunzip, parse, transform, write, gold). Current reports only give hours_s, gold_s, total_s. Needs timers in all 7 implementations, or an external profiler per stage.
-- In-language parser swap. Needs a second JSON parser switch in each row: go encoding/json vs an alternative, rust sonic-rs vs serde_json, java jackson vs an alternative, dotnet System.Text.Json vs an alternative, julia hand parser vs JSON3, python pysimdjson vs stdlib json (python-native also changes the transforms, so it is not a parser-only swap).
+- In-language parser swap. Needs a second JSON parser switch in each participating row: go encoding/json vs an alternative, rust sonic-rs vs serde_json, java jackson vs an alternative, dotnet System.Text.Json vs an alternative, python pysimdjson vs stdlib json (python-native also changes the transforms, so it is not a parser-only swap). Exclude Julia from new parser comparisons. As of 2026-12-21 it uses JSON.jl only. The hand parser and JSON3 runs are historical.
 - Default vs production-tuned settings. Needs a "default" env profile per row next to the current impl.toml settings, and a decision which settings count as tuned.
 - scale48/scale168 oracle: both oracles refuse the 5 duplicate ids in data/scale/2025-09-04-15.json.gz. Scale cells are still checked against the python reference. Open decision, oracle semantics not changed.
 - Memory cap mechanism for JVM/Go/.NET: decide RLIMIT_AS vs heap caps before running memcap.

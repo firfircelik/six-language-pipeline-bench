@@ -1,7 +1,7 @@
 [impl]
 name = "julia"
 lang = "julia"
-track = "production = language-native"   # strict JSON parser written in Julia (jparse.jl) + CodecZlib (gzip) + Parquet2 (pure Julia parquet)
+track = "production = language-native"   # JSON.jl + CodecZlib (gzip) + Parquet2 (pure Julia parquet)
 runtime = "Julia 1.13.5, --threads = workers, project pinned by Manifest.toml"
 
 [build]
@@ -27,13 +27,13 @@ globs = ["impl/julia/main.jl", "impl/julia/src/*.jl"]
 exclude = []
 
 [[lib]]
-name = "hand-written strict JSON parser"
-version = "n/a"
-role = "RFC 8259 parser over raw bytes; payload kept verbatim from byte offsets; big ints kept as decimal text; rejects NaN/Infinity, lone surrogates"
-engine = "Julia"
+name = "JSON"
+version = "1.13.4"
+role = "Event and payload parsing, quarantine, state and report JSON"
+engine = "JSON.jl"
 track = "language-native"
-license = "n/a"
-note = "JSON.jl 1.13.4 is used only for state/report JSON; its LazyValue offsets were not needed"
+license = "MIT"
+note = "Validate UTF-8 before parsing. JSONText preserves raw payload text."
 [[lib]]
 name = "Parquet2"
 version = "0.2.37"
@@ -50,3 +50,25 @@ engine = "zlib"
 track = "production"
 license = "MIT"
 note = ""
+[[lib]]
+name = "PooledArrays"
+version = "1.4.3"
+role = "Per-row-group string dictionaries for Parquet2"
+engine = "Julia"
+track = "language-native"
+license = "MIT"
+[[lib]]
+name = "LinearAlgebra"
+version = "1.13.0"
+role = "OLS by QR, Newton steps by Cholesky"
+engine = "Julia LinearAlgebra with BLAS and LAPACK"
+track = "production"
+license = "MIT"
+note = "BLAS uses one thread for DS at every worker count."
+[[lib]]
+name = "Statistics"
+version = "1.11.5"
+role = "Descriptive statistics, correlation, standardization and median absolute deviation"
+engine = "Julia"
+track = "language-native"
+license = "MIT"

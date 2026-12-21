@@ -1,14 +1,24 @@
-# impl/julia status (2026-12-17)
+# Julia implementation (2026-12-21)
 
-State: verified for ETL, faults, fixture lake, S1-S5, DS and known-answer set. Iceberg out of scope ("iceberg" exits 3).
-All runs used nice while the pilot driver shared the box, so timings are smoke only, not benchmark results.
+Julia 1.13.5 runs with one Julia thread per worker. The manifest pins the dependencies. Iceberg remains out of scope and exits with status 3.
 
-- Runtime: Julia 1.13.5, JSON 1.13.4, Parquet2 0.2.37, CodecZlib 0.7.9 (Manifest.toml).
-- Faults fixture ETL: rc=0, rows_ok 20001, quarantined 14. verify faults VALID (3 checks).
-- Fixture lake vs Python production reference on data/faults: VALID (36 checks, 0 failed).
-- 12 h ETL, workers 4: rc=0, rows_ok 1,873,148, gold events_deduped 1,873,148, repos 512,322, pr_features 65,244. Internal total_s 78.18 (includes JIT). verify lake VALID (68 checks, 0 failed) vs Python reference and DuckDB oracle.
-- DS on canonical gold: verify ds VALID (32 checks).
-- Known-answer set: 6/6 PASS.
-- Scenarios: S1-S5 PASS (rerun 2026-12-17 after an earlier OOM kill of the batch baseline during an unrelated memory burst).
-- Fixes on 2026-12-17: pq.jl Base.isless for TsUs (Parquet2 statistics); pq.jl column reads via Parquet2.load(ds, name); gold.jl tsval converts DateTime milliseconds to microseconds (x 1,000,000).
-- Registered in tools/bootstrap.sh (Pkg.instantiate + version), CONTRACT.md section 6, DECISIONS.md. tokei LOC: results/meta/loc_tokei_2026-12-17.json (Julia code 1187).
+## Local verification
+
+| Check | Result |
+|---|---|
+| Faults, one worker | 3/3 checks passed with 20,001 accepted rows and 14 rejects |
+| Regenerated fixture lake | 34/36 checks passed. The gzip header time changes the SHA-256 in the DQ report and state file. |
+| 12 hours, eight workers | 68/68 checks against Python and DuckDB, 36/36 against the original Julia lake |
+| DS on canonical gold | 32/32 checks passed |
+
+The 12-hour run yielded 1,873,148 unique events, 512,322 repositories and 65,244 PR feature rows.
+The S1–S5 scenarios and six known-answer checks last passed on the December 17 implementation.
+
+## Implementation notes
+
+- JSON.jl decodes events from slices of a reusable gzip buffer. JSONText preserves the raw payload. The reader rejects invalid UTF-8 before parsing. JSON.jl accepts lone escaped surrogates, which the previous parser rejected.
+- Hour tasks and silver reads use greedy scheduling. Gold consumes partitions in order so the earliest occurrence of an event ID wins. Counts use one dictionary keyed by nullable repository name.
+- Parquet2 writes UTC microseconds with a custom logical type. It reads timestamps as millisecond-resolution DateTime values. Gold converts those milliseconds to microseconds using integer arithmetic. Sub-millisecond precision is lost on read.
+- The writer pools repeated strings per row group. It leaves raw payloads, unique gold repository names and numeric columns plain. A full Bronze row group splits its payload column into 32 pages. Final flushes count once in write time.
+- Parquet2 omits string extrema, dictionary page offsets and the embedded Arrow schema. The verifier checks logical outputs and does not detect these metadata differences. See PROTOCOL.md section 10.
+- DS uses Statistics and single-threaded BLAS. The implementation retains average ranks, Newton iterations and the specified 50 Lloyd iterations with deterministic ties and empty clusters.
