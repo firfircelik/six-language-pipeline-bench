@@ -11,6 +11,7 @@ using PooledArrays: PooledArray, PooledVector
 include("event.jl")
 include("pq.jl")
 include("tables.jl")
+include("reports.jl")
 include("etl.jl")
 include("gold.jl")
 include("run.jl")

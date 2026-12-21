@@ -176,8 +176,8 @@ function build_gold(lake::String, workers::Int)
     close(w)
     pj = Tuple{String, String}[]
     for p in partitions(joinpath(lake, "silver/pull_requests"))
-        dq = JSON.parsefile(joinpath(lake, "_dq", p[1], "dq.json"))
-        get(dq, "pr_ok", false) === true && push!(pj, p)
+        dq = JSON.parsefile(joinpath(lake, "_dq", p[1], "dq.json"), PRStatus)
+        dq.pr_ok && push!(pj, p)
     end
     pseen = Set{Int64}()
     rows = PrRow[]
@@ -210,5 +210,5 @@ function build_gold(lake::String, workers::Int)
         )
     end
     close(w)
-    return Dict{String, Any}("events_in" => events_in, "events_deduped" => dedup, "repos" => emitted, "pr_features" => length(rows))
+    return Dict("events_in" => events_in, "events_deduped" => dedup, "repos" => emitted, "pr_features" => length(rows))
 end

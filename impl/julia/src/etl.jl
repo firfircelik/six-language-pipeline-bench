@@ -304,15 +304,13 @@ function process_hour(path::String, lake::String)
     close(silver)
     close(prs)
     st_write = (bronze.write_ns + silver.write_ns + prs.write_ns) / 1.0e9 + (time_ns() - tc) / 1.0e9
-    srt(d) = Dict(k => d[k] for k in sort!(collect(keys(d))))
-    rep = Dict{String, Any}(
-        "file" => fn, "key" => key, "sha256" => sha256_file(path), "bytes" => filesize(path),
-        "lines_in" => lines_in, "rows_ok" => rows_ok, "dup_in_file" => dup, "quarantined" => srt(quarantined),
-        "empty_actor_or_repo" => empty_ar, "org_null" => org_null, "pr_events" => pr_events, "pr_closed" => pr_closed,
-        "pr_closed_missing_features" => pr_missing, "type_counts" => srt(type_counts),
-        "top_level_keys_sampled" => sort!(collect(top_keys)), "pull_request_keys" => sort!(collect(pr_keys)),
-        "seconds" => time() - t0
+    rep = DQReport(;
+        file = fn, key, sha256 = sha256_file(path), bytes = filesize(path),
+        lines_in, rows_ok, dup_in_file = dup, quarantined,
+        empty_actor_or_repo = empty_ar, org_null, pr_events, pr_closed,
+        pr_closed_missing_features = pr_missing, type_counts,
+        top_level_keys_sampled = sort!(collect(top_keys)), pull_request_keys = sort!(collect(pr_keys)),
+        seconds = time() - t0
     )
-    rep["_stages"] = [st_read, st_parse, st_trans, st_write]
-    return (rep, lo)
+    return HourResult(rep, lo, st_read, st_parse, st_trans, st_write)
 end
