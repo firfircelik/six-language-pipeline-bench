@@ -516,9 +516,9 @@ function process_hour(path::String, lake::String)
     top_keys = Set{String}()
     pr_keys = Set{String}()
     seen = Set{Int64}()
-    bronze = Sink(joinpath(lake, "bronze/events", key, "part.parquet"), BRONZE)
-    silver = Sink(joinpath(lake, "silver/events", key, "part.parquet"), SILVER)
-    prs = Sink(joinpath(lake, "silver/pull_requests", key, "part.parquet"), PR)
+    bronze = ParquetSink(joinpath(lake, "bronze/events", key, "part.parquet"), bronze_columns())
+    silver = ParquetSink(joinpath(lake, "silver/events", key, "part.parquet"), silver_columns())
+    prs = ParquetSink(joinpath(lake, "silver/pull_requests", key, "part.parquet"), pull_request_columns())
     qf = open(qtmp, "w")
     gz = GzipDecompressorStream(open(path))
     rd = LineReader(gz)
@@ -572,7 +572,7 @@ function process_hour(path::String, lake::String)
         now = time_ns()
         st_parse += (now - clk) / 1.0e9
         clk = now
-        wbefore = bronze.wtime + silver.wtime + prs.wtime
+        wbefore = bronze.write_ns + silver.write_ns + prs.write_ns
         for (lb, lnno, pev) in parsed
             b = lb
             s = 1
@@ -617,7 +617,20 @@ function process_hour(path::String, lake::String)
             org_login === nothing && (org_null += 1)
             pub = truthy(ev.pub)
             praw = ev.has_payload && !ev.p_falsy ? ev.p_raw : "{}"
-            put!(bronze, (eid, etype, ts, get_i64(actor, "id", 0), alogin, get_i64(repo, "id", 0), rname, org_login, pub, praw))
+            push!(
+                bronze, (
+                    id = eid,
+                    type = etype,
+                    created_at = ts,
+                    actor_id = get_i64(actor, "id", 0),
+                    actor_login = alogin,
+                    repo_id = get_i64(repo, "id", 0),
+                    repo_name = rname,
+                    org_login = org_login,
+                    public = pub,
+                    payload = praw,
+                )
+            )
             action = (etype != "PushEvent" && ev.p_obj) ? as_str(ev.p_action) : nothing
             if etype == "PullRequestEvent"
                 pr_events += 1
@@ -629,10 +642,24 @@ function process_hour(path::String, lake::String)
                 c2 = as_str(p[9])
                 u1 = c1 === nothing ? NULL_TS : to_us(c1)
                 u2 = c2 === nothing ? NULL_TS : to_us(c2)
-                put!(
+                push!(
                     prs, (
-                        eid, ts, rname, action, ev.p_obj ? as_int(ev.p_number) : nothing, merged, add, as_int(p[3]), as_int(p[4]), as_int(p[5]), as_int(p[6]), as_int(p[7]),
-                        u1 == NULL_TS ? nothing : u1, u2 == NULL_TS ? nothing : u2, as_bool(p[10]), as_str(p[11]),
+                        id = eid,
+                        created_at = ts,
+                        repo_name = rname,
+                        action = action,
+                        number = ev.p_obj ? as_int(ev.p_number) : nothing,
+                        merged = merged,
+                        additions = add,
+                        deletions = as_int(p[3]),
+                        changed_files = as_int(p[4]),
+                        commits = as_int(p[5]),
+                        comments = as_int(p[6]),
+                        review_comments = as_int(p[7]),
+                        pr_created_at = u1 == NULL_TS ? nothing : u1,
+                        pr_closed_at = u2 == NULL_TS ? nothing : u2,
+                        draft = as_bool(p[10]),
+                        author_association = as_str(p[11]),
                     )
                 )
                 if action == "closed"
@@ -640,10 +667,20 @@ function process_hour(path::String, lake::String)
                     (merged === nothing || add === nothing) && (pr_missing += 1)
                 end
             end
-            put!(silver, (eid, etype, ts, alogin, rname, org_login, action))
+            push!(
+                silver, (
+                    id = eid,
+                    type = etype,
+                    created_at = ts,
+                    actor_login = alogin,
+                    repo_name = rname,
+                    org_login = org_login,
+                    action = action,
+                )
+            )
         end
         now = time_ns()
-        st_trans += (now - clk) / 1.0e9 - (bronze.wtime + silver.wtime + prs.wtime - wbefore) / 1.0e9
+        st_trans += (now - clk) / 1.0e9 - (bronze.write_ns + silver.write_ns + prs.write_ns - wbefore) / 1.0e9
         clk = now
     end
     close(gz)
@@ -651,10 +688,10 @@ function process_hour(path::String, lake::String)
     close(qf)
     mv(qtmp, qpath; force = true)
     tc = time_ns()
-    close_sink!(bronze)
-    close_sink!(silver)
-    close_sink!(prs)
-    st_write = (bronze.wtime + silver.wtime + prs.wtime) / 1.0e9 + (time_ns() - tc) / 1.0e9
+    close(bronze)
+    close(silver)
+    close(prs)
+    st_write = (bronze.write_ns + silver.write_ns + prs.write_ns) / 1.0e9 + (time_ns() - tc) / 1.0e9
     srt(d) = Dict(k => d[k] for k in sort!(collect(keys(d))))
     rep = Dict{String, Any}(
         "file" => fn, "key" => key, "sha256" => sha256_file(path), "bytes" => filesize(path),

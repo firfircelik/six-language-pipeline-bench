@@ -8,6 +8,7 @@ import Parquet2
 
 include("jparse.jl")
 include("pq.jl")
+include("tables.jl")
 include("etl.jl")
 include("gold.jl")
 include("run.jl")

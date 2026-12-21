@@ -6,7 +6,7 @@ end
 struct ParqTsUs <: Parquet2.ParquetLogicalType end
 Parquet2.juliatype(::ParqTsUs) = TsUs
 Parquet2.encodedtype(::ParqTsUs) = Int64
-Parquet2.parqtype(t::Type{<:Union{Missing, TsUs}}; kw...) = ParqTsUs()
+Parquet2.parqtype(::Type{<:Union{Missing, TsUs}}; kw...) = ParqTsUs()
 
 function Parquet2.Metadata.SchemaElement(name::AbstractString, t::ParqTsUs, hasnulls::Bool = false)
     return Parquet2.Metadata.SchemaElement(name, t, hasnulls; logicalType = Parquet2.Metadata.TimestampType(isAdjustedToUTC = true, unit = Parquet2.Metadata.TimeUnit(MICROS = Parquet2.Metadata.MicroSeconds())))
@@ -15,79 +15,65 @@ end
 Parquet2.encodevalue(::ParqTsUs, ::Parquet2.ParqInt64, x::TsUs) = x.us
 Base.isless(a::TsUs, b::TsUs) = isless(a.us, b.us)
 
-# column kinds: :i64 :i32 :f64 :str :ts :bool
 const BATCH = 65536
 
-mutable struct Sink
-    path::String
-    tmp::String
-    names::Vector{String}
-    kinds::Vector{Symbol}
-    cols::Vector{Any}
-    n::Int
-    io::IO
-    fw::Any
-    wrote::Bool
-    wtime::Int
+"""
+    ParquetSink(path, columns)
+
+Row-at-a-time Parquet writer. `columns` is a table's empty columns (see tables.jl); rows are pushed as
+NamedTuples with the same names in the same order, and every `BATCH` rows are written as one row group.
+The file is written to `path * ".tmp"` and renamed to `path` by `close`.
+"""
+mutable struct ParquetSink{C <: NamedTuple}
+    const path::String
+    const tmp::String
+    const io::IOStream
+    const writer::Parquet2.FileWriter{IOStream}
+    const columns::C
+    nrows::Int
+    wrote_rows::Bool
+    write_ns::UInt64  # time spent in Parquet2, for the stage attribution
 end
 
-function Sink(path::String, spec::Vector{Pair{String, Symbol}})
+function ParquetSink(path::String, columns::NamedTuple)
     mkpath(dirname(path))
-    names = [p.first for p in spec]
-    kinds = [p.second for p in spec]
     tmp = path * ".tmp"
     io = open(tmp, "w")
-    fw = Parquet2.FileWriter(io, tmp; compression_codec = :zstd, compute_statistics = true)
-    return Sink(path, tmp, names, kinds, [mkcol(k) for k in kinds], 0, io, fw, false, 0)
+    writer = Parquet2.FileWriter(io, tmp; compression_codec = :zstd, compute_statistics = true)
+    return ParquetSink(path, tmp, io, writer, columns, 0, false, UInt64(0))
 end
 
-mkcol(k::Symbol) = k == :i64 ? Union{Int64, Missing}[] : k == :i32 ? Union{Int32, Missing}[] : k == :f64 ? Union{Float64, Missing}[] :
-    k == :str ? Union{String, Missing}[] : k == :ts ? Union{TsUs, Missing}[] : Union{Bool, Missing}[]
+push_cell!(column::AbstractVector, ::Nothing) = push!(column, missing)
+push_cell!(column::AbstractVector, x) = push!(column, x)
+push_cell!(column::AbstractVector{Union{Missing, TsUs}}, us::Int64) = push!(column, TsUs(us))
 
-function put!(s::Sink, vals::Tuple)
-    n = s.n + 1
-    @inbounds for i in eachindex(vals)
-        v = vals[i]
-        c = s.cols[i]
-        if v === nothing
-            push!(c, missing)
-        elseif s.kinds[i] == :ts
-            push!(c, TsUs(v))
-        elseif s.kinds[i] == :i32
-            push!(c, Int32(v))
-        else
-            push!(c, v)
-        end
-    end
-    s.n = n
-    return n == BATCH && flush_sink!(s)
+function Base.push!(sink::ParquetSink{C}, row::NamedTuple) where {C}
+    # map over two NamedTuples requires the same names in the same order, so a misnamed row is an error
+    map(push_cell!, sink.columns, row)
+    sink.nrows += 1
+    sink.nrows == BATCH && flush(sink)
+    return sink
 end
 
-function flush_sink!(s::Sink)
-    s.n == 0 && return
+function Base.flush(sink::ParquetSink)
+    sink.nrows == 0 && return sink
     t0 = time_ns()
-    tbl = NamedTuple{Tuple(Symbol.(s.names))}(Tuple(s.cols))
-    Parquet2.writetable!(s.fw, tbl)
-    s.wrote = true
-    for c in s.cols
-        empty!(c)
-    end
-    s.n = 0
-    return s.wtime += time_ns() - t0
+    Parquet2.writetable!(sink.writer, sink.columns)
+    sink.wrote_rows = true
+    map(empty!, sink.columns)
+    sink.nrows = 0
+    sink.write_ns += time_ns() - t0
+    return sink
 end
 
-function close_sink!(s::Sink)
-    flush_sink!(s)
-    if !s.wrote   # empty file: write an empty table with the schema
-        tbl = NamedTuple{Tuple(Symbol.(s.names))}(Tuple(s.cols))
-        Parquet2.writetable!(s.fw, tbl)
-    end
-    Parquet2.finalize!(s.fw)
-    close(s.io)
-    open(s.tmp, "r") do f
-        flush(f)
-    end
-    return mv(s.tmp, s.path; force = true)
+function Base.close(sink::ParquetSink)
+    flush(sink)
+    # a table with no rows still gets a file with the schema
+    sink.wrote_rows || Parquet2.writetable!(sink.writer, sink.columns)
+    Parquet2.finalize!(sink.writer)
+    close(sink.io)
+    mv(sink.tmp, sink.path; force = true)
+    return nothing
 end
 
 # read a column as Vector (missing for null). Timestamps are returned as DateTime (millisecond resolution in Julia;

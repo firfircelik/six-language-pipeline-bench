@@ -1,12 +1,4 @@
 # Gold tables rebuilt from ALL silver partitions (dedupe by id across hours: earliest partition wins, then file order).
-const BRONZE = ["id" => :i64, "type" => :str, "created_at" => :ts, "actor_id" => :i64, "actor_login" => :str, "repo_id" => :i64, "repo_name" => :str, "org_login" => :str, "public" => :bool, "payload" => :str]
-const SILVER = ["id" => :i64, "type" => :str, "created_at" => :ts, "actor_login" => :str, "repo_name" => :str, "org_login" => :str, "action" => :str]
-
-const PR = [
-    "id" => :i64, "created_at" => :ts, "repo_name" => :str, "action" => :str, "number" => :i64, "merged" => :bool, "additions" => :i64, "deletions" => :i64, "changed_files" => :i64,
-    "commits" => :i64, "comments" => :i64, "review_comments" => :i64, "pr_created_at" => :ts, "pr_closed_at" => :ts, "draft" => :bool, "author_association" => :str,
-]
-
 type_code(t) = t == "PushEvent" ? 1 : t == "PullRequestEvent" ? 2 : t == "IssuesEvent" ? 3 : t == "IssueCommentEvent" ? 4 : t == "WatchEvent" ? 5 : t == "ForkEvent" ? 6 : 7
 tsval(x) = x isa TsUs ? x.us : x isa DateTime ? round(Int64, Dates.datetime2unix(x) * 1_000_000) : x
 
@@ -158,19 +150,30 @@ function build_gold(lake::String, workers::Int)
     ord = collect(1:n_names)
     sort!(ord, lt = (a, b) -> a == 1 ? (b == 1 ? false : true) : b == 1 ? false : name_list[a] < name_list[b])
     emitted = 0
-    w = Sink(joinpath(lake, "gold/repo_activity.parquet"), ["repo_name" => :str, "push" => :i64, "pr" => :i64, "issues" => :i64, "comment" => :i64, "watch" => :i64, "fork" => :i64, "total" => :i64])
+    w = ParquetSink(joinpath(lake, "gold/repo_activity.parquet"), repo_activity_columns())
     for gi in ord
         (gi == 1 && cnt[7, 1] == 0) && continue
         emitted += 1
-        put!(w, (name_list[gi], cnt[1, gi], cnt[2, gi], cnt[3, gi], cnt[4, gi], cnt[5, gi], cnt[6, gi], cnt[7, gi]))
+        push!(
+            w, (
+                repo_name = name_list[gi],
+                push = cnt[1, gi],
+                pr = cnt[2, gi],
+                issues = cnt[3, gi],
+                comment = cnt[4, gi],
+                watch = cnt[5, gi],
+                fork = cnt[6, gi],
+                total = cnt[7, gi],
+            )
+        )
     end
-    close_sink!(w)
+    close(w)
     mk = sort!(collect(keys(minute)))
-    w = Sink(joinpath(lake, "gold/minute_rates.parquet"), ["minute" => :ts, "events" => :i64])
+    w = ParquetSink(joinpath(lake, "gold/minute_rates.parquet"), minute_rates_columns())
     for m in mk
-        put!(w, (m, minute[m]))
+        push!(w, (minute = m, events = minute[m]))
     end
-    close_sink!(w)
+    close(w)
     pj = Tuple{String, String}[]
     for p in partitions(joinpath(lake, "silver/pull_requests"))
         dq = JSON.parsefile(joinpath(lake, "_dq", p[1], "dq.json"))
@@ -184,16 +187,28 @@ function build_gold(lake::String, workers::Int)
         push!(rows, r)
     end
     sort!(rows, by = r -> r.id)
-    w = Sink(
-        joinpath(lake, "gold/pr_features.parquet"), [
-            "id" => :i64, "repo_name" => :str, "merged" => :bool, "additions" => :i64, "deletions" => :i64, "changed_files" => :i64,
-            "commits" => :i64, "comments" => :i64, "review_comments" => :i64, "hours_open" => :f64, "hour" => :i32, "repo_events" => :i64, "is_member" => :bool, "draft" => :bool,
-        ]
-    )
+    w = ParquetSink(joinpath(lake, "gold/pr_features.parquet"), pr_features_columns())
     for r in rows
         gi = r.repo === missing ? 1 : get(names, r.repo, -1)
-        put!(w, (r.id, r.repo, r.merged, r.ints[1], r.ints[2], r.ints[3], r.ints[4], r.ints[5], r.ints[6], r.hours, r.hour, gi < 0 ? 0 : cnt[7, gi], r.member, r.draft))
+        push!(
+            w, (
+                id = r.id,
+                repo_name = r.repo,
+                merged = r.merged,
+                additions = r.ints[1],
+                deletions = r.ints[2],
+                changed_files = r.ints[3],
+                commits = r.ints[4],
+                comments = r.ints[5],
+                review_comments = r.ints[6],
+                hours_open = r.hours,
+                hour = r.hour,
+                repo_events = gi < 0 ? 0 : cnt[7, gi],
+                is_member = r.member,
+                draft = r.draft,
+            )
+        )
     end
-    close_sink!(w)
+    close(w)
     return Dict{String, Any}("events_in" => events_in, "events_deduped" => dedup, "repos" => emitted, "pr_features" => length(rows))
 end
