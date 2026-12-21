@@ -28,19 +28,34 @@ mutable struct ParquetSink{C <: NamedTuple}
     const path::String
     const tmp::String
     const io::IOStream
-    const writer::Parquet2.FileWriter{IOStream}
+    writer::Union{Nothing, Parquet2.FileWriter{IOStream}}
     columns::C
     nrows::Int
-    wrote_rows::Bool
-    write_ns::UInt64  # time spent in Parquet2, for the stage attribution
+    write_ns::UInt64  # flush time before close, which is timed separately
 end
 
 function ParquetSink(path::String, columns::NamedTuple)
     mkpath(dirname(path))
     tmp = path * ".tmp"
     io = open(tmp, "w")
-    writer = Parquet2.FileWriter(io, tmp; compression_codec = :zstd, compute_statistics = true)
-    return ParquetSink(path, tmp, io, writer, columns, 0, false, UInt64(0))
+    return ParquetSink(path, tmp, io, nothing, columns, 0, UInt64(0))
+end
+
+function write_group!(sink::ParquetSink)
+    writer = sink.writer
+    if writer === nothing
+        # A full bronze group can exceed 200 MiB of payload text. Parquet2
+        # buffers and compresses a page at a time, so split just this column.
+        pages = max(1, cld(sink.nrows, 2048))
+        # Parquet2 computes extrema for statistics, which fails on empty tables.
+        writer = Parquet2.FileWriter(
+            sink.io, sink.tmp; compression_codec = :zstd, compute_statistics = sink.nrows > 0,
+            npages = Dict("payload" => pages)
+        )
+        sink.writer = writer
+    end
+    Parquet2.writetable!(writer, sink.columns)
+    return writer
 end
 
 push_cell!(column::AbstractVector, ::Nothing) = push!(column, missing)
@@ -63,8 +78,7 @@ end
 function Base.flush(sink::ParquetSink)
     sink.nrows == 0 && return sink
     t0 = time_ns()
-    Parquet2.writetable!(sink.writer, sink.columns)
-    sink.wrote_rows = true
+    write_group!(sink)
     sink.columns = map(renew, sink.columns)
     sink.nrows = 0
     sink.write_ns += time_ns() - t0
@@ -72,10 +86,12 @@ function Base.flush(sink::ParquetSink)
 end
 
 function Base.close(sink::ParquetSink)
-    flush(sink)
-    # a table with no rows still gets a file with the schema
-    sink.wrote_rows || Parquet2.writetable!(sink.writer, sink.columns)
-    Parquet2.finalize!(sink.writer)
+    # Write a partial group or an empty table with its schema. No buffers need renewing.
+    writer = sink.writer
+    if writer === nothing || sink.nrows > 0
+        writer = write_group!(sink)
+    end
+    Parquet2.finalize!(writer)
     publish_file(sink.io, sink.tmp, sink.path)
     return nothing
 end

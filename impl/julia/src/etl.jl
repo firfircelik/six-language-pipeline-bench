@@ -297,11 +297,13 @@ function process_hour(path::String, lake::String)
     end
     close(gz)
     publish_file(qf, qtmp, qpath)
+    # Count full groups here and the final partial groups only in the close interval.
+    flushed_ns = bronze.write_ns + silver.write_ns + prs.write_ns
     tc = time_ns()
     close(bronze)
     close(silver)
     close(prs)
-    st_write = (bronze.write_ns + silver.write_ns + prs.write_ns) / 1.0e9 + (time_ns() - tc) / 1.0e9
+    st_write = (flushed_ns + (time_ns() - tc)) / 1.0e9
     rep = DQReport(;
         file = fn, key, sha256 = sha256_file(path), bytes = filesize(path),
         lines_in, rows_ok, dup_in_file = dup, quarantined,
