@@ -29,7 +29,7 @@ mutable struct ParquetSink{C <: NamedTuple}
     const tmp::String
     const io::IOStream
     const writer::Parquet2.FileWriter{IOStream}
-    const columns::C
+    columns::C
     nrows::Int
     wrote_rows::Bool
     write_ns::UInt64  # time spent in Parquet2, for the stage attribution
@@ -47,6 +47,11 @@ push_cell!(column::AbstractVector, ::Nothing) = push!(column, missing)
 push_cell!(column::AbstractVector, x) = push!(column, x)
 push_cell!(column::AbstractVector{Union{Missing, TsUs}}, us::Int64) = push!(column, TsUs(us))
 
+# Empty a column for the next row group. A pooled column gets a new pool, because Parquet2 writes the whole pool as
+# the row group's dictionary page (empty! would keep the earlier row groups' values in it).
+renew(column::Vector) = empty!(column)
+renew(::PooledVector{T}) where {T} = PooledArray(T[])
+
 function Base.push!(sink::ParquetSink{C}, row::NamedTuple) where {C}
     # map over two NamedTuples requires the same names in the same order, so a misnamed row is an error
     map(push_cell!, sink.columns, row)
@@ -60,7 +65,7 @@ function Base.flush(sink::ParquetSink)
     t0 = time_ns()
     Parquet2.writetable!(sink.writer, sink.columns)
     sink.wrote_rows = true
-    map(empty!, sink.columns)
+    sink.columns = map(renew, sink.columns)
     sink.nrows = 0
     sink.write_ns += time_ns() - t0
     return sink

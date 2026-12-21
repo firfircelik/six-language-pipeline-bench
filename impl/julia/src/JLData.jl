@@ -5,6 +5,7 @@ using Dates: Dates, @dateformat_str, Date, DateTime
 using SHA: sha256
 import JSON
 import Parquet2
+using PooledArrays: PooledArray, PooledVector
 
 include("jparse.jl")
 include("pq.jl")

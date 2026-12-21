@@ -1,37 +1,44 @@
 # Output table schemas (dataset.toml): each function returns the empty columns of one table, in contract order.
 # A NamedTuple of vectors is a Tables.jl column table, so it is written to Parquet as is. Every column is nullable,
 # as in the other rows.
+#
+# Parquet2 dictionary-encodes exactly the columns that are PooledArrays. The frozen settings turn dictionary
+# encoding on, and arrow-rs and pyarrow keep a column's dictionary until it outgrows 1 MiB, then fall back to plain.
+# So string columns are pooled, except where that fallback always applies: the raw `payload` JSON (nearly unique per
+# row) and `repo_activity.repo_name` (unique per row). Numeric columns stay plain: Parquet2 can only dictionary-encode
+# them through a pool, and their zstd-compressed plain encoding is about as small.
 
 nullable(::Type{T}) where {T} = Union{Missing, T}[]
+pooled(::Type{T}) where {T} = PooledArray(Union{Missing, T}[])
 
 bronze_columns() = (
     id = nullable(Int64),
-    type = nullable(String),
+    type = pooled(String),
     created_at = nullable(TsUs),
     actor_id = nullable(Int64),
-    actor_login = nullable(String),
+    actor_login = pooled(String),
     repo_id = nullable(Int64),
-    repo_name = nullable(String),
-    org_login = nullable(String),
+    repo_name = pooled(String),
+    org_login = pooled(String),
     public = nullable(Bool),
     payload = nullable(String),
 )
 
 silver_columns() = (
     id = nullable(Int64),
-    type = nullable(String),
+    type = pooled(String),
     created_at = nullable(TsUs),
-    actor_login = nullable(String),
-    repo_name = nullable(String),
-    org_login = nullable(String),
-    action = nullable(String),
+    actor_login = pooled(String),
+    repo_name = pooled(String),
+    org_login = pooled(String),
+    action = pooled(String),
 )
 
 pull_request_columns() = (
     id = nullable(Int64),
     created_at = nullable(TsUs),
-    repo_name = nullable(String),
-    action = nullable(String),
+    repo_name = pooled(String),
+    action = pooled(String),
     number = nullable(Int64),
     merged = nullable(Bool),
     additions = nullable(Int64),
@@ -43,7 +50,7 @@ pull_request_columns() = (
     pr_created_at = nullable(TsUs),
     pr_closed_at = nullable(TsUs),
     draft = nullable(Bool),
-    author_association = nullable(String),
+    author_association = pooled(String),
 )
 
 repo_activity_columns() = (
@@ -64,7 +71,7 @@ minute_rates_columns() = (
 
 pr_features_columns() = (
     id = nullable(Int64),
-    repo_name = nullable(String),
+    repo_name = pooled(String),
     merged = nullable(Bool),
     additions = nullable(Int64),
     deletions = nullable(Int64),
