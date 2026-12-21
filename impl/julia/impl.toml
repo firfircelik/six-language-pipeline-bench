@@ -5,7 +5,7 @@ track = "production = language-native"   # JSON.jl + CodecZlib (gzip) + Parquet2
 runtime = "Julia 1.13.5, --threads = workers, project pinned by Manifest.toml"
 
 [build]
-cmd = ["bash", "-c", "test -f {root}/impl/julia/Manifest.toml"]
+cmd = ["{root}/impl/julia/jldata", "build"]
 
 [stage.version]
 cmd = ["{root}/impl/julia/jldata", "version"]
@@ -70,5 +70,13 @@ name = "Statistics"
 version = "1.11.5"
 role = "Descriptive statistics, correlation, standardization and median absolute deviation"
 engine = "Julia"
+track = "language-native"
+license = "MIT"
+
+[[lib]]
+name = "PrecompileTools"
+version = "1.4.0"
+role = "Build-time ETL and DS workload on deterministic synthetic inputs"
+engine = "Julia package precompilation"
 track = "language-native"
 license = "MIT"

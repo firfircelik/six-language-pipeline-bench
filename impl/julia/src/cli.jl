@@ -21,9 +21,10 @@ function main(args)
     local res
     try
         if cmd == "version"
+            libs = (JSON, Parquet2, CodecZlib, PooledArrays, LinearAlgebra, Statistics, PrecompileTools)
             res = Dict(
                 "lang" => "julia", "runtime" => "Julia " * string(VERSION) * " (threads=" * string(Threads.nthreads()) * ")",
-                "libs" => Dict("JSON" => string(pkgversion(JSON)), "Parquet2" => string(pkgversion(Parquet2)), "CodecZlib" => string(pkgversion(CodecZlib)))
+                "libs" => Dict(string(nameof(lib)) => string(pkgversion(lib)) for lib in libs)
             )
         elseif cmd == "etl"
             res = run_etl(need(args, "--raw"), need(args, "--lake"), w, "--force" in args)

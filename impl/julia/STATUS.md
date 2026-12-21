@@ -22,3 +22,9 @@ The S1–S5 scenarios and six known-answer checks last passed on the December 17
 - The writer pools repeated strings per row group. It leaves raw payloads, unique gold repository names and numeric columns plain. A full Bronze row group splits its payload column into 32 pages. Final flushes count once in write time.
 - Parquet2 omits string extrema, dictionary page offsets and the embedded Arrow schema. The verifier checks logical outputs and does not detect these metadata differences. See PROTOCOL.md section 10.
 - DS uses Statistics and single-threaded BLAS. The implementation retains average ranks, Newton iterations and the specified 50 Lloyd iterations with deterministic ties and empty clusters.
+
+## Build and startup
+
+Run `impl/julia/jldata build` with the benchmark toolchain. It instantiates the pinned project and precompiles JLData. For a local Julia 1.13.5 installation, use `julia +1.13.5 --project=impl/julia --startup-file=no -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'`.
+
+PrecompileTools runs ETL and DS on three synthetic hours in a temporary directory. A fixed seed makes the inputs reproducible. The build reads no benchmark data. Subsequent processes import the cached package. Use the same depot for build and execution, and record whether the build cache was warm.

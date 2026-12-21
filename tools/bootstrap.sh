@@ -60,8 +60,7 @@ else echo "[bootstrap] dotnet toolchain missing: run /workspace/toolchains/insta
 
 echo "[bootstrap] julia row (Julia 1.13.5 from /workspace/toolchains; packages pinned by impl/julia/Manifest.toml)"
 if [[ -x /workspace/toolchains/julia/bin/julia ]]; then
-  inst_julia() { JULIA_DEPOT_PATH=/workspace/toolchains/julia-depot /workspace/toolchains/julia/bin/julia --project=impl/julia --startup-file=no -e 'using Pkg; Pkg.instantiate()'; }
-  t inst_julia
+  t impl/julia/jldata build
   impl/julia/jldata version
 else echo "[bootstrap] julia toolchain missing: run /workspace/toolchains/install_toolchains.sh"; fi
 

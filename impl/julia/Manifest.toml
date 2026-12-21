@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "3476e15a1597883392e392e35284a8b6b608bc3d"
+project_hash = "4ad29e3dfea25695f29b05db8d9381c2d73b8fe5"
 
 [[deps.AbstractTrees]]
 git-tree-sha1 = "2d9c9a55f9c93e8887ad391fbae72f8ef55e1177"
@@ -332,6 +332,12 @@ git-tree-sha1 = "a3f24677c21f5bbe9d2a714f95dcd58337fb2856"
 registries = "General"
 uuid = "82899510-4779-5014-852e-03e436cf321d"
 version = "1.0.0"
+
+[[deps.JLData]]
+deps = ["CodecZlib", "Dates", "JSON", "LinearAlgebra", "Parquet2", "PooledArrays", "PrecompileTools", "Random", "SHA", "Statistics"]
+path = "."
+uuid = "7052bbf3-ebe2-46f4-9fed-cfd3e6e62fe6"
+version = "0.1.0"
 
 [[deps.JLLWrappers]]
 deps = ["Artifacts", "Preferences"]

@@ -99,3 +99,5 @@ Prepared, not launched (pilot still running): plans/main_full.toml (7 rows + A/A
 The published Julia measurements describe the December 17 implementation. Keep the existing results and parser comparison tied to that revision. Rerun on the benchmark VM before updating the README or article.
 
 Julia now uses JSON.jl alone, typed Parquet columns, pooled string dictionaries, greedy scheduling and ordered deduplication. Write timings count the final flush once. The DS stage uses Statistics and LinearAlgebra with single-threaded BLAS, QR for OLS and Cholesky for the Newton step. The 12-hour lake matches the original logical digests and all canonical DS checks pass locally. See impl/julia/STATUS.md for the fixture checksum and Parquet metadata limitations.
+
+Julia now uses a PrecompileTools workload at package build time. The build includes compilation of ETL and DS on synthetic data. Report package precompilation in the build column and include remaining JIT work in each timed process. This configuration uses the standard Julia system image.
