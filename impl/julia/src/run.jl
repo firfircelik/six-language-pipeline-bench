@@ -1,4 +1,3 @@
-using JSON
 
 fsync_path(p) = try; open(p, "r") do f; ccall(:fsync, Cint, (Cint,), fd(f)); end; catch; end
 function write_json_atomic(p, v)

@@ -1,4 +1,3 @@
-using Parquet2
 
 # UTC microsecond timestamp column type: Parquet2 writes DateTime as millis with isAdjustedToUTC=false, so a custom logical type is registered.
 struct TsUs; us::Int64; end

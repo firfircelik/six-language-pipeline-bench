@@ -23,7 +23,7 @@ cmd = ["{root}/impl/julia/jldata", "ds", "--lake", "{canonical}", "--out", "{out
 [artifact]
 paths = ["impl/julia"]
 [loc]
-globs = ["impl/julia/*.jl"]
+globs = ["impl/julia/main.jl", "impl/julia/src/*.jl"]
 exclude = []
 
 [[lib]]
