@@ -96,16 +96,17 @@ function Base.close(sink::ParquetSink)
     return nothing
 end
 
-# read a column as Vector (missing for null). Timestamps are returned as DateTime (millisecond resolution in Julia;
-# GH Archive created_at values are whole seconds, checked on the fixtures) and converted by tsval().
-function read_cols(path::String, names::Vector{String})
+function with_dataset(f, path)
     ds = Parquet2.Dataset(path)
-    out = Dict{String, Any}()
-    for nm in names
-        out[nm] = collect(Parquet2.load(ds, nm))
+    try
+        return f(ds)
+    finally
+        close(ds)
     end
-    close(ds)
-    return out
+end
+
+function column(ds, name, ::Type{T}) where {T}
+    return collect(T, Parquet2.load(ds, name))::Vector{T}
 end
 
 function partitions(dir::String)

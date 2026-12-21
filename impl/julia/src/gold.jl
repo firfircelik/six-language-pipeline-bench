@@ -5,10 +5,6 @@ tsval(t::DateTime) = div(t - DateTime(1970), Dates.Millisecond(1)) * 1000
 
 const RepoName = Union{Missing, String}
 
-function column(ds, name, ::Type{T}) where {T}
-    return collect(T, Parquet2.load(ds, name))::Vector{T}
-end
-
 struct FileData
     id::Vector{Int64}
     created_at::Vector{DateTime}
@@ -17,14 +13,11 @@ struct FileData
 end
 
 function read_events(path::String)
-    ds = Parquet2.Dataset(path)
-    try
+    return with_dataset(path) do ds
         return FileData(
             column(ds, "id", Int64), column(ds, "created_at", DateTime),
             column(ds, "type", String), column(ds, "repo_name", RepoName)
         )
-    finally
-        close(ds)
     end
 end
 
@@ -42,8 +35,7 @@ end
 const PR_COUNTS = ("additions", "deletions", "changed_files", "commits", "comments", "review_comments")
 
 function read_pr(path::String)
-    ds = Parquet2.Dataset(path)
-    try
+    return with_dataset(path) do ds
         ids = column(ds, "id", Int64)
         created = column(ds, "created_at", DateTime)
         repos = column(ds, "repo_name", RepoName)
@@ -67,8 +59,6 @@ function read_pr(path::String)
             push!(out, PrRow(ids[i], repos[i], mg, x, hours, Dates.hour(created[i]), member, draft[i] === true))
         end
         return out
-    finally
-        close(ds)
     end
 end
 
