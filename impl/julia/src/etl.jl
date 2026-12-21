@@ -4,41 +4,6 @@ const NULL_TS = typemin(Int64)
 const NAME_RE = r"^(\d{4}-\d{2}-\d{2})-(\d{1,2})\.json\.gz$"
 
 # ---------- helpers ----------
-function valid_utf8(b::Vector{UInt8}, s::Int, e::Int)
-    i = s
-    @inbounds while i <= e
-        c0 = b[i]
-        if c0 < 0x80
-            i += 1
-            continue
-        end
-        if 0xc2 <= c0 <= 0xdf
-            (i + 1 <= e && (b[i + 1] & 0xc0) == 0x80) || return false
-            i += 2
-        elseif 0xe0 <= c0 <= 0xef
-            i + 2 <= e || return false
-            c1 = b[i + 1]
-            c2 = b[i + 2]
-            ((c1 & 0xc0) == 0x80 && (c2 & 0xc0) == 0x80) || return false
-            (c0 == 0xe0 && c1 < 0xa0) && return false
-            (c0 == 0xed && c1 >= 0xa0) && return false
-            i += 3
-        elseif 0xf0 <= c0 <= 0xf4
-            i + 3 <= e || return false
-            c1 = b[i + 1]
-            c2 = b[i + 2]
-            c3 = b[i + 3]
-            ((c1 & 0xc0) == 0x80 && (c2 & 0xc0) == 0x80 && (c3 & 0xc0) == 0x80) || return false
-            (c0 == 0xf0 && c1 < 0x90) && return false
-            (c0 == 0xf4 && c1 >= 0x90) && return false
-            i += 4
-        else
-            return false
-        end
-    end
-    return true
-end
-
 function dig(s::AbstractString, at::Int, len::Int)  # 1-based at
     v = 0
     for i in 0:(len - 1)
@@ -109,290 +74,6 @@ end
 
 fmt_us(us::Integer) = Dates.format(Dates.unix2datetime(fld(us, 1_000_000)), "yyyy-mm-ddTHH:MM:SS") * "Z"
 
-truthy(v) = v === nothing ? false : v isa Bool ? v : v isa AbstractString ? !isempty(v) : v isa Int64 ? v != 0 :
-    v isa JBig ? !(v.s == "0" || v.s == "-0") : v isa Float64 ? v != 0.0 : v isa JObj ? !isempty(v.d) : v isa JArr ? !isempty(v.v) : true
-
-as_int(v) = v isa Int64 ? v : nothing
-as_bool(v) = v isa Bool ? v : nothing
-as_str(v) = v isa String ? v : nothing
-
-function get_str(m, k, dflt)
-    (m isa JObj && haskey(m.d, k)) || return dflt
-    return as_str(m.d[k])
-end
-
-function get_i64(m, k, dflt)
-    (m isa JObj && haskey(m.d, k)) || return dflt
-    return as_int(m.d[k])
-end
-
-function quote_json(s::AbstractString)
-    io = IOBuffer()
-    write(io, '"')
-    for c in s
-        if c == '"'
-            write(io, "\\\"")
-        elseif c == '\\'
-            write(io, "\\\\")
-        elseif c == '\n'
-            write(io, "\\n")
-        elseif c == '\r'
-            write(io, "\\r")
-        elseif c == '\t'
-            write(io, "\\t")
-        elseif c < '\x20'
-            write(io, "\\u" * string(UInt32(c), base = 16, pad = 4))
-        else
-            write(io, c)
-        end
-    end
-    write(io, '"')
-    return String(take!(io))
-end
-
-# ---------- event ----------
-mutable struct Ev
-    id::Any
-    type::Any
-    created_at::Any
-    actor::Any
-    repo::Any
-    org::Any
-    pub::Any
-    has_payload::Bool
-    p_falsy::Bool
-    p_obj::Bool
-    p_raw::String
-    p_action::Any
-    p_number::Any
-    pr_keys::Vector{String}
-    pr::Vector{Any}
-    keys::Vector{String}
-    Ev() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, true, false, "", nothing, nothing, String[], Any[nothing for _ in 1:11], String[])
-end
-
-function pr_slot(k::String)
-    return k == "merged" ? 1 : k == "additions" ? 2 : k == "deletions" ? 3 : k == "changed_files" ? 4 : k == "commits" ? 5 : k == "comments" ? 6 :
-        k == "review_comments" ? 7 : k == "created_at" ? 8 : k == "closed_at" ? 9 : k == "draft" ? 10 : k == "author_association" ? 11 : 0
-end
-
-function read_pr!(b, i, e, ev::Ev)
-    empty!(ev.pr_keys)
-    fill!(ev.pr, nothing)
-    if !(i <= e && b[i] == 0x7b)
-        return skip_value(b, i, e)
-    end
-    i = skipws(b, i + 1, e)
-    if i <= e && b[i] == 0x7d
-        return i + 1
-    end
-    while true
-        i = skipws(b, i, e)
-        (i <= e && b[i] == 0x22) || throw(JError("key"))
-        k, i = parse_string(b, i, e)
-        push!(ev.pr_keys, k)
-        i = skipws(b, i, e)
-        (i <= e && b[i] == 0x3a) || throw(JError("colon"))
-        slot = pr_slot(k)
-        if slot > 0
-            v, i = parse_value(b, i + 1, e)
-            ev.pr[slot] = v
-        else
-            i = skip_value(b, i + 1, e)
-        end
-        i = skipws(b, i, e)
-        i > e && throw(JError("obj"))
-        c = b[i]
-        if c == 0x2c
-            i += 1
-        elseif c == 0x7d
-            return i + 1
-        else
-            throw(JError("obj"))
-        end
-    end
-    return
-end
-
-# payload value starts at i (after ws skipped by caller). returns next index
-function read_payload!(b::Vector{UInt8}, i::Int, e::Int, ev::Ev)
-    ev.has_payload = true
-    ev.p_action = ev.p_number = nothing
-    empty!(ev.pr_keys)
-    fill!(ev.pr, nothing)
-    ev.p_obj = false
-    s = i
-    c = b[i]
-    if c == 0x7b
-        any_ = false
-        j = skipws(b, i + 1, e)
-        if !(j <= e && b[j] == 0x7d)
-            while true
-                j = skipws(b, j, e)
-                (j <= e && b[j] == 0x22) || throw(JError("key"))
-                k, j = parse_string(b, j, e)
-                any_ = true
-                j = skipws(b, j, e)
-                (j <= e && b[j] == 0x3a) || throw(JError("colon"))
-                if k == "action"
-                    v, j = parse_value(b, j + 1, e)
-                    ev.p_action = v
-                elseif k == "number"
-                    v, j = parse_value(b, j + 1, e)
-                    ev.p_number = v
-                elseif k == "pull_request"
-                    j = skipws(b, j + 1, e)
-                    j = read_pr!(b, j, e, ev)
-                else
-                    j = skip_value(b, j + 1, e)
-                end
-                j = skipws(b, j, e)
-                j > e && throw(JError("obj"))
-                cc = b[j]
-                if cc == 0x2c
-                    j += 1
-                elseif cc == 0x7d
-                    j += 1
-                    break
-                else
-                    throw(JError("obj"))
-                end
-            end
-        else
-            j += 1
-        end
-        ev.p_raw = String(b[s:(j - 1)])
-        ev.p_falsy = !any_
-        ev.p_obj = true
-        return j
-    elseif c == 0x5b
-        any_ = false
-        j = skipws(b, i + 1, e)
-        if !(j <= e && b[j] == 0x5d)
-            while true
-                any_ = true
-                j = skip_value(b, j, e)
-                j = skipws(b, j, e)
-                j > e && throw(JError("arr"))
-                cc = b[j]
-                if cc == 0x2c
-                    j += 1
-                elseif cc == 0x5d
-                    j += 1
-                    break
-                else
-                    throw(JError("arr"))
-                end
-            end
-        else
-            j += 1
-        end
-        ev.p_raw = String(b[s:(j - 1)])
-        ev.p_falsy = !any_
-        return j
-    elseif c == 0x22
-        t, j = parse_string(b, i, e)
-        ev.p_raw = quote_json(t)
-        ev.p_falsy = isempty(t)
-        return j
-    elseif c == 0x2d || isdigit_(c)
-        _, j = parse_number(b, i, e)
-        txt = String(b[s:(j - 1)])
-        ev.p_raw = txt
-        ev.p_falsy = parse(Float64, txt) == 0.0
-        return j
-    elseif c == 0x74
-        lit(b, i, e, "true") || throw(JError("lit"))
-        ev.p_raw = "true"
-        ev.p_falsy = false
-        return i + 4
-    elseif c == 0x66
-        lit(b, i, e, "false") || throw(JError("lit"))
-        ev.p_raw = "false"
-        ev.p_falsy = true
-        return i + 5
-    elseif c == 0x6e
-        lit(b, i, e, "null") || throw(JError("lit"))
-        ev.p_raw = "null"
-        ev.p_falsy = true
-        return i + 4
-    else
-        throw(JError("payload"))
-    end
-end
-
-"parse one NDJSON line b[s..e]; throws on anything but a single JSON object"
-function parse_line!(b::Vector{UInt8}, s::Int, e::Int, ev::Ev, want_keys::Bool)
-    i = skipws(b, s, e)
-    (i <= e && b[i] == 0x7b) || throw(JError("not object"))
-    i = skipws(b, i + 1, e)
-    if !(i <= e && b[i] == 0x7d)
-        while true
-            i = skipws(b, i, e)
-            (i <= e && b[i] == 0x22) || throw(JError("key"))
-            k, i = parse_string(b, i, e)
-            want_keys && push!(ev.keys, k)
-            i = skipws(b, i, e)
-            (i <= e && b[i] == 0x3a) || throw(JError("colon"))
-            if k == "payload"
-                i = skipws(b, i + 1, e)
-                i > e && throw(JError("end"))
-                i = read_payload!(b, i, e, ev)
-            else
-                v, i = parse_value(b, i + 1, e)
-                if k == "id"
-                    ev.id = v
-                elseif k == "type"
-                    ev.type = v
-                elseif k == "created_at"
-                    ev.created_at = v
-                elseif k == "actor"
-                    ev.actor = v
-                elseif k == "repo"
-                    ev.repo = v
-                elseif k == "org"
-                    ev.org = v
-                elseif k == "public"
-                    ev.pub = v
-                end
-            end
-            i = skipws(b, i, e)
-            i > e && throw(JError("obj"))
-            c = b[i]
-            if c == 0x2c
-                i += 1
-            elseif c == 0x7d
-                i += 1
-                break
-            else
-                throw(JError("obj"))
-            end
-        end
-    else
-        i += 1
-    end
-    i = skipws(b, i, e)
-    i <= e && throw(JError("trailing"))
-    return nothing
-end
-
-# id: str -> int(str), bool -> 0/1, int64, float (finite, |x| < 9.2e18) truncated; anything else -> nothing
-function id_of(v)
-    if v isa String
-        x = tryparse(Int64, strip(v))
-        return x
-    elseif v isa Bool
-        return v ? 1 : 0
-    elseif v isa Int64
-        return v
-    elseif v isa Float64 && isfinite(v) && abs(v) < 9.2e18
-        return trunc(Int64, v)
-    end
-    return nothing
-end
-
-qid(v) = v isa String ? v : (v isa Int64 || v isa JBig) ? (v isa JBig ? v.s : string(v)) : v isa Bool ? (v ? "True" : "False") : nothing
-
 # ---------- line reader over a stream ----------
 mutable struct LineReader
     io::IO
@@ -460,36 +141,14 @@ function parse_name(p::AbstractString)
     return (Int(Dates.days(d - Date(1970, 1, 1))), h, String(m.captures[1]))
 end
 
-function utf8_replace(b::Vector{UInt8}, s::Int, e::Int)
-    valid_utf8(b, s, e) && return String(b[s:e])
-    io = IOBuffer()
-    i = s
-    @inbounds while i <= e
-        c0 = b[i]
-        if c0 < 0x80
-            write(io, c0)
-            i += 1
-        elseif 0xc2 <= c0 <= 0xdf && i + 1 <= e && (b[i + 1] & 0xc0) == 0x80
-            write(io, c0, b[i + 1])
-            i += 2
-        elseif 0xe0 <= c0 <= 0xef && i + 2 <= e && (b[i + 1] & 0xc0) == 0x80 && (b[i + 2] & 0xc0) == 0x80 && !(c0 == 0xe0 && b[i + 1] < 0xa0) && !(c0 == 0xed && b[i + 1] >= 0xa0)
-            write(io, c0, b[i + 1], b[i + 2])
-            i += 3
-        elseif 0xf0 <= c0 <= 0xf4 && i + 3 <= e && (b[i + 1] & 0xc0) == 0x80 && (b[i + 2] & 0xc0) == 0x80 && (b[i + 3] & 0xc0) == 0x80 && !(c0 == 0xf0 && b[i + 1] < 0x90) && !(c0 == 0xf4 && b[i + 1] >= 0x90)
-            write(io, c0, b[i + 1], b[i + 2], b[i + 3])
-            i += 4
-        else
-            write(io, 0xef, 0xbf, 0xbd)
-            i += 1
-        end
-    end
-    return String(take!(io))
-end
-
-function quarantine!(qf, q, reason, ln, b, s, e, id)
-    q[reason] = get(q, reason, 0) + 1
-    raw = utf8_replace(b, s, e)
-    return write(qf, "{\"reason\": " * quote_json(reason) * ", \"id\": " * (id === nothing ? "null" : quote_json(id)) * ", \"line_no\": " * string(ln) * ", \"raw\": " * quote_json(raw) * "}\n")
+# Lines with invalid UTF-8 are quarantined with U+FFFD in place of the bad bytes (the raw text is not compared).
+function quarantine!(qf::IO, counts::Dict{String, Int}, reason::String, line_no::Int, line::Vector{UInt8}, id)
+    counts[reason] = get(counts, reason, 0) + 1
+    raw = String(copy(line))
+    isvalid(raw) || (raw = map(c -> isvalid(c) ? c : '\ufffd', raw))
+    JSON.json(qf, (reason = reason, id = id, line_no = line_no, raw = raw))
+    write(qf, '\n')
+    return nothing
 end
 
 function process_hour(path::String, lake::String)
@@ -542,60 +201,35 @@ function process_hour(path::String, lake::String)
         now = time_ns()
         st_read += (now - clk) / 1.0e9
         clk = now
-        parsed = Tuple{Vector{UInt8}, Int, Any}[]
-        for lb in chunk
-            b = lb
-            s = 1
-            e = length(lb)
-            e < s && continue
+        parsed = Tuple{Vector{UInt8}, Int, Union{Nothing, Event}}[]
+        for line in chunk
+            isempty(line) && continue
             lines_in += 1
-            r = s
-            while r <= e && isws(b[r])
-                r += 1
-            end
-            if r > e
-                push!(parsed, (lb, lines_in, :bad))
-                continue
-            end
-            pev = Ev()
-            ok = b[r] == 0x7b && valid_utf8(b, s, e)
-            if ok
-                try
-                    parse_line!(b, s, e, pev, lines_in <= TOPKEY_SAMPLE)
-                catch ex
-                    (ex isa JError || ex isa ArgumentError) || rethrow()
-                    ok = false
-                end
-            end
-            push!(parsed, (lb, lines_in, ok ? pev : :bad))
+            push!(parsed, (line, lines_in, parse_event(line, lines_in <= TOPKEY_SAMPLE)))
         end
         now = time_ns()
         st_parse += (now - clk) / 1.0e9
         clk = now
         wbefore = bronze.write_ns + silver.write_ns + prs.write_ns
-        for (lb, lnno, pev) in parsed
-            b = lb
-            s = 1
-            e = length(lb)
-            if pev isa Symbol
-                quarantine!(qf, quarantined, "malformed_json", lnno, b, s, e, nothing)
+        for (line, line_no, ev) in parsed
+            if ev === nothing
+                quarantine!(qf, quarantined, "malformed_json", line_no, line, nothing)
                 continue
             end
-            ev = pev::Ev
-            lines_in <= TOPKEY_SAMPLE && union!(top_keys, ev.keys)
-            eid = id_of(ev.id)
-            etype = (ev.type isa String && !isempty(ev.type)) ? ev.type : nothing
-            if eid === nothing || etype === nothing || !truthy(ev.created_at)
-                quarantine!(qf, quarantined, "missing_required", lnno, b, s, e, qid(ev.id))
+            union!(top_keys, ev.top_keys)
+            eid = ev.id
+            etype = ev.type
+            if eid === nothing || etype === nothing || !ev.created_at_truthy
+                quarantine!(qf, quarantined, "missing_required", line_no, line, ev.quarantine_id)
                 continue
             end
-            ts = ev.created_at isa String ? to_us(ev.created_at) : NULL_TS
+            ts = ev.created_at
             if ts == NULL_TS
-                quarantine!(qf, quarantined, "bad_timestamp", lnno, b, s, e, qid(ev.id))
+                quarantine!(qf, quarantined, "bad_timestamp", line_no, line, ev.quarantine_id)
                 continue
             end
             if ts < lo || ts >= hi
-                quarantine!(qf, quarantined, "out_of_window", lnno, b, s, e, qid(ev.id))
+                quarantine!(qf, quarantined, "out_of_window", line_no, line, ev.quarantine_id)
                 continue
             end
             if eid in seen
@@ -605,66 +239,49 @@ function process_hour(path::String, lake::String)
             push!(seen, eid)
             rows_ok += 1
             type_counts[etype] = get(type_counts, etype, 0) + 1
-            actor = ev.actor isa JObj ? ev.actor : nothing
-            repo = ev.repo isa JObj ? ev.repo : nothing
-            org = ev.org isa JObj ? ev.org : nothing
-            alogin = get_str(actor, "login", "")
-            rname = get_str(repo, "name", "")
-            if actor === nothing || !haskey(actor.d, "login") || !truthy(actor.d["login"]) || repo === nothing || !haskey(repo.d, "name") || !truthy(repo.d["name"])
-                empty_ar += 1
-            end
-            org_login = org !== nothing ? get_str(org, "login", "") : nothing
-            org_login === nothing && (org_null += 1)
-            pub = truthy(ev.pub)
-            praw = ev.has_payload && !ev.p_falsy ? ev.p_raw : "{}"
+            ev.empty_actor_or_repo && (empty_ar += 1)
+            ev.org_login === nothing && (org_null += 1)
             push!(
                 bronze, (
                     id = eid,
                     type = etype,
                     created_at = ts,
-                    actor_id = get_i64(actor, "id", 0),
-                    actor_login = alogin,
-                    repo_id = get_i64(repo, "id", 0),
-                    repo_name = rname,
-                    org_login = org_login,
-                    public = pub,
-                    payload = praw,
+                    actor_id = ev.actor_id,
+                    actor_login = ev.actor_login,
+                    repo_id = ev.repo_id,
+                    repo_name = ev.repo_name,
+                    org_login = ev.org_login,
+                    public = ev.public,
+                    payload = ev.payload,
                 )
             )
-            action = (etype != "PushEvent" && ev.p_obj) ? as_str(ev.p_action) : nothing
-            if etype == "PullRequestEvent"
+            pr = ev.pull_request
+            if pr !== nothing
                 pr_events += 1
-                union!(pr_keys, ev.pr_keys)
-                p = ev.pr
-                merged = as_bool(p[1])
-                add = as_int(p[2])
-                c1 = as_str(p[8])
-                c2 = as_str(p[9])
-                u1 = c1 === nothing ? NULL_TS : to_us(c1)
-                u2 = c2 === nothing ? NULL_TS : to_us(c2)
+                union!(pr_keys, pr.keys)
                 push!(
                     prs, (
                         id = eid,
                         created_at = ts,
-                        repo_name = rname,
-                        action = action,
-                        number = ev.p_obj ? as_int(ev.p_number) : nothing,
-                        merged = merged,
-                        additions = add,
-                        deletions = as_int(p[3]),
-                        changed_files = as_int(p[4]),
-                        commits = as_int(p[5]),
-                        comments = as_int(p[6]),
-                        review_comments = as_int(p[7]),
-                        pr_created_at = u1 == NULL_TS ? nothing : u1,
-                        pr_closed_at = u2 == NULL_TS ? nothing : u2,
-                        draft = as_bool(p[10]),
-                        author_association = as_str(p[11]),
+                        repo_name = ev.repo_name,
+                        action = ev.action,
+                        number = ev.number,
+                        merged = pr.merged,
+                        additions = pr.additions,
+                        deletions = pr.deletions,
+                        changed_files = pr.changed_files,
+                        commits = pr.commits,
+                        comments = pr.comments,
+                        review_comments = pr.review_comments,
+                        pr_created_at = pr.created_at,
+                        pr_closed_at = pr.closed_at,
+                        draft = pr.draft,
+                        author_association = pr.author_association,
                     )
                 )
-                if action == "closed"
+                if ev.action == "closed"
                     pr_closed += 1
-                    (merged === nothing || add === nothing) && (pr_missing += 1)
+                    (pr.merged === nothing || pr.additions === nothing) && (pr_missing += 1)
                 end
             end
             push!(
@@ -672,10 +289,10 @@ function process_hour(path::String, lake::String)
                     id = eid,
                     type = etype,
                     created_at = ts,
-                    actor_login = alogin,
-                    repo_name = rname,
-                    org_login = org_login,
-                    action = action,
+                    actor_login = ev.actor_login,
+                    repo_name = ev.repo_name,
+                    org_login = ev.org_login,
+                    action = ev.action,
                 )
             )
         end

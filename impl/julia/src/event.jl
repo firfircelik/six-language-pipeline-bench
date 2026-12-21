@@ -1,0 +1,203 @@
+# JSON input boundary. JSON.jl parses a line into `RawEvent`, whose fields hold whatever JSON value the line has
+# (GH Archive fields are not reliably typed, and the quarantine rules depend on the actual JSON type). `Event` then
+# narrows that, in one place, to the concrete values the pipeline uses, with the same coercions as the Python
+# reference (SEMANTICS.md section 2). Everything after `Event(raw)` is type stable.
+#
+# The payload is kept as raw JSON text (`JSONText`): JSON.jl validates it while skipping over it, and bronze stores it
+# losslessly. Its few used fields are read by a second parse of that text, as in the Rust row, and only when needed.
+
+JSON.@defaults struct RawEvent
+    id::Any = nothing
+    type::Any = nothing
+    created_at::Any = nothing
+    actor::Any = nothing
+    repo::Any = nothing
+    org::Any = nothing
+    public::Any = nothing
+    payload::Union{Nothing, JSONText} = nothing
+end
+
+JSON.@defaults struct RawPayload
+    action::Any = nothing
+    number::Any = nothing
+    pull_request::Any = nothing
+end
+
+"""
+    PullRequest
+
+The `payload.pull_request` fields of a PullRequestEvent that go into silver/pull_requests. A field is `nothing` when
+it is absent, null or of the wrong JSON type; `keys` are the object's keys, for the schema drift check.
+"""
+struct PullRequest
+    keys::Vector{String}
+    merged::Union{Nothing, Bool}
+    additions::Union{Nothing, Int64}
+    deletions::Union{Nothing, Int64}
+    changed_files::Union{Nothing, Int64}
+    commits::Union{Nothing, Int64}
+    comments::Union{Nothing, Int64}
+    review_comments::Union{Nothing, Int64}
+    created_at::Union{Nothing, Int64}  # UTC microseconds
+    closed_at::Union{Nothing, Int64}
+    draft::Union{Nothing, Bool}
+    author_association::Union{Nothing, String}
+end
+
+"""
+    Event
+
+One parsed input line, narrowed to concrete types. `nothing` becomes NULL in Parquet.
+"""
+struct Event
+    id::Union{Nothing, Int64}  # nothing unless the id coerces to an integer (`id_of`)
+    quarantine_id::Union{Nothing, String}  # the id as written to the quarantine file
+    type::Union{Nothing, String}  # nothing unless a non-empty string
+    created_at_truthy::Bool
+    created_at::Int64  # UTC microseconds, NULL_TS when not a valid RFC 3339 string
+    actor_id::Union{Nothing, Int64}
+    actor_login::Union{Nothing, String}
+    repo_id::Union{Nothing, Int64}
+    repo_name::Union{Nothing, String}
+    empty_actor_or_repo::Bool
+    org_login::Union{Nothing, String}
+    public::Bool
+    payload::String  # bronze payload text: the raw JSON, or "{}" when the payload is falsy
+    action::Union{Nothing, String}
+    number::Union{Nothing, Int64}
+    pull_request::Union{Nothing, PullRequest}  # only for PullRequestEvent
+    top_keys::Vector{String}  # top-level keys, only for the sampled lines
+end
+
+# Python truthiness of a parsed JSON value. Numbers beyond Float64 range come back from JSON.jl as BigFloat; Python
+# (and the old parser) read them as Float64, so 1e-400 is 0.0 and falsy.
+truthy(::Nothing) = false
+truthy(x::Bool) = x
+truthy(x::Integer) = !iszero(x)
+truthy(x::AbstractFloat) = !iszero(Float64(x))
+truthy(x::AbstractString) = !isempty(x)
+truthy(x::AbstractDict) = !isempty(x)
+truthy(x::AbstractVector) = !isempty(x)
+
+as_int(x) = x isa Int64 ? x : nothing  # wider integers become NULL, never a float (SEMANTICS.md section 1)
+as_bool(x) = x isa Bool ? x : nothing
+as_str(x) = x isa String ? x : nothing
+
+as_object(x) = x isa AbstractDict ? x : nothing
+
+# Python `obj.get(key, default)` followed by a type check; `obj` is a JSON object or nothing
+get_field(::Nothing, ::String, default) = default
+get_field(obj::AbstractDict, key::String, default) = haskey(obj, key) ? obj[key] : default
+
+# id: str -> int(str), bool -> 0/1, int64, finite float with |x| < 9.2e18 truncated; anything else -> nothing
+id_of(_) = nothing
+id_of(x::String) = tryparse(Int64, strip(x))
+id_of(x::Bool) = Int64(x)
+id_of(x::Int64) = x
+function id_of(x::AbstractFloat)
+    f = Float64(x)
+    return isfinite(f) && abs(f) < 9.2e18 ? trunc(Int64, f) : nothing
+end
+
+# the id as Python's quarantine writes it (str(id) for integers and strings, True/False for bools)
+quarantine_id(_) = nothing
+quarantine_id(x::String) = x
+quarantine_id(x::Bool) = x ? "True" : "False"
+quarantine_id(x::Integer) = string(x)
+
+timestamp(x::String) = (us = to_us(x); us == NULL_TS ? nothing : us)
+timestamp(_) = nothing
+
+isjsonspace(b::UInt8) = b == UInt8(' ') || b == UInt8('\t') || b == UInt8('\n') || b == UInt8('\r')
+
+# Python truthiness of a raw JSON value, from its text (JSON.jl has already validated it)
+function json_truthy(t::String)
+    c = first(t)
+    if c == '{' || c == '['
+        return !all(isjsonspace, view(codeunits(t), 2:(ncodeunits(t) - 1)))
+    elseif c == '"'
+        return t != "\"\""
+    elseif c == 't'
+        return true
+    elseif c == 'f' || c == 'n'
+        return false
+    else
+        return !iszero(parse(Float64, t))
+    end
+end
+
+function PullRequest(pr)
+    obj = as_object(pr)
+    field(key) = get_field(obj, key, nothing)
+    return PullRequest(
+        obj === nothing ? String[] : collect(String, keys(obj)),
+        as_bool(field("merged")),
+        as_int(field("additions")),
+        as_int(field("deletions")),
+        as_int(field("changed_files")),
+        as_int(field("commits")),
+        as_int(field("comments")),
+        as_int(field("review_comments")),
+        timestamp(field("created_at")),
+        timestamp(field("closed_at")),
+        as_bool(field("draft")),
+        as_str(field("author_association")),
+    )
+end
+
+function Event(raw::RawEvent, top_keys::Vector{String})
+    type = raw.type isa String && !isempty(raw.type) ? raw.type : nothing
+    actor = as_object(raw.actor)
+    repo = as_object(raw.repo)
+    org = as_object(raw.org)
+    empty_actor_or_repo = !truthy(get_field(actor, "login", nothing)) || !truthy(get_field(repo, "name", nothing))
+    raw_payload = raw.payload
+    text = raw_payload === nothing ? "null" : raw_payload.value  # an absent payload is like a null one
+    payload_truthy = json_truthy(text)
+    payload_is_object = startswith(text, '{')
+    # the payload fields are only used for the silver action (not for PushEvent) and for PullRequestEvent rows
+    payload = if payload_is_object && type !== nothing && type != "PushEvent"
+        JSON.parse(text, RawPayload)
+    else
+        RawPayload()
+    end
+    is_pr = type == "PullRequestEvent"
+    return Event(
+        id_of(raw.id),
+        quarantine_id(raw.id),
+        type,
+        truthy(raw.created_at),
+        raw.created_at isa String ? to_us(raw.created_at) : NULL_TS,
+        as_int(get_field(actor, "id", 0)),
+        as_str(get_field(actor, "login", "")),
+        as_int(get_field(repo, "id", 0)),
+        as_str(get_field(repo, "name", "")),
+        empty_actor_or_repo,
+        org === nothing ? nothing : as_str(get_field(org, "login", "")),
+        truthy(raw.public),
+        payload_truthy ? text : "{}",
+        payload_is_object && type != "PushEvent" ? as_str(payload.action) : nothing,
+        payload_is_object ? as_int(payload.number) : nothing,
+        is_pr ? PullRequest(payload.pull_request) : nothing,
+        top_keys,
+    )
+end
+
+"""
+    parse_event(line, want_keys) -> Union{Nothing, Event}
+
+Parse one NDJSON line. Returns `nothing` for a malformed line: invalid UTF-8, not valid JSON, or not an object.
+With `want_keys`, the event also records the line's top-level keys.
+"""
+function parse_event(line::AbstractVector{UInt8}, want_keys::Bool)
+    i = findfirst(!isjsonspace, line)
+    (i !== nothing && line[i] == UInt8('{') && isvalid(String, line)) || return nothing
+    raw = try
+        JSON.parse(line, RawEvent)
+    catch ex
+        ex isa ArgumentError || rethrow()
+        return nothing
+    end
+    top_keys = want_keys ? collect(String, keys(JSON.parse(line, Dict{String, JSONText}))) : String[]
+    return Event(raw, top_keys)
+end

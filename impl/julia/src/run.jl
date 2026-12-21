@@ -113,7 +113,7 @@ function run_etl(raw::String, lake::String, workers::Int, force::Bool)
     return Dict{String, Any}(
         "stage" => "etl", "ok" => true, "lang" => "julia", "workers" => workers, "files_seen" => length(todo) + skipped, "files_loaded" => length(todo),
         "files_skipped" => skipped, "rows_ok" => rows_ok, "quarantined" => quarantined, "dq_failed_hours" => failed, "gold" => gold, "hours_s" => t1, "total_s" => time() - t0,
-        "json_parser" => "native-julia-parser",
+        "json_parser" => "JSON.jl",
         "stage_times" => Dict(
             "read_gunzip_s" => round(stg[1], digits = 6), "parse_s" => round(stg[2], digits = 6), "transform_validate_s" => round(stg[3], digits = 6),
             "write_parquet_s" => round(stg[4], digits = 6), "gold_s" => round(time() - t0 - t1, digits = 6), "hours_wall_s" => round(t1, digits = 6),
