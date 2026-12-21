@@ -7,7 +7,8 @@ parser_name() = USE_JSON3 ? "JSON3" : "native-julia-parser"
 
 function j3conv(v)
     if v isa JSON3.Object
-        keys = String[]; d = Dict{String,Any}()
+        keys = String[]
+        d = Dict{String, Any}()
         for (k, x) in pairs(v)
             ks = String(k)
             haskey(d, ks) || push!(keys, ks)
@@ -27,7 +28,7 @@ function j3conv(v)
     elseif v === nothing
         return nothing
     end
-    v
+    return v
 end
 
 function parse_line_json3!(b::Vector{UInt8}, s::Int, e::Int, ev::Ev, want_keys::Bool)
@@ -37,18 +38,25 @@ function parse_line_json3!(b::Vector{UInt8}, s::Int, e::Int, ev::Ev, want_keys::
     for (k, x) in pairs(root)
         ks = String(k)
         want_keys && push!(ev.keys, ks)
-        if ks == "id"; ev.id = j3conv(x)
-        elseif ks == "type"; ev.type = j3conv(x)
-        elseif ks == "created_at"; ev.created_at = j3conv(x)
-        elseif ks == "actor"; ev.actor = j3conv(x)
-        elseif ks == "repo"; ev.repo = j3conv(x)
-        elseif ks == "org"; ev.org = j3conv(x)
-        elseif ks == "public"; ev.pub = j3conv(x)
+        if ks == "id"
+            ev.id = j3conv(x)
+        elseif ks == "type"
+            ev.type = j3conv(x)
+        elseif ks == "created_at"
+            ev.created_at = j3conv(x)
+        elseif ks == "actor"
+            ev.actor = j3conv(x)
+        elseif ks == "repo"
+            ev.repo = j3conv(x)
+        elseif ks == "org"
+            ev.org = j3conv(x)
+        elseif ks == "public"
+            ev.pub = j3conv(x)
         elseif ks == "payload"
             payload_json3!(b, s, e, ev)
         end
     end
-    nothing
+    return nothing
 end
 
 # payload: semantics of read_payload!, raw text taken verbatim from the source via the native scanner (offsets only)
@@ -67,7 +75,11 @@ function payload_json3!(b::Vector{UInt8}, s::Int, e::Int, ev::Ev)
         end
         i = skip_value(b, i, e)
         i = skipws(b, i, e)
-        if i <= e && b[i] == 0x2c; i += 1; else break; end
+        if i <= e && b[i] == 0x2c
+            i += 1
+        else
+            break
+        end
     end
     throw(JError("payload not found"))
 end
