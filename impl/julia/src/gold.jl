@@ -127,7 +127,6 @@ function build_gold(lake::String, workers::Int)
             d.id[i] in seen && continue
             push!(seen, d.id[i])
             dedup += 1
-            gi = 0
             if d.rl[i] < 0
                 gi = 1
             else

@@ -87,14 +87,13 @@ function to_us(s::AbstractString)
             q += 1
         end
         k == 0 && return NULL_TS
-        for z in min(k, 6):5
+        for _ in min(k, 6):5
             frac *= 10
         end
         p = q
     end
     p > n && return NULL_TS
     z = s[p]
-    off = 0
     if (z == 'Z' || z == 'z') && p == n
         off = 0
     elseif (z == '+' || z == '-') && p + 5 == n && s[p + 3] == ':'
@@ -170,18 +169,6 @@ mutable struct Ev
     pr::Vector{Any}
     keys::Vector{String}
     Ev() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, true, false, "", nothing, nothing, String[], Any[nothing for _ in 1:11], String[])
-end
-
-function reset!(ev::Ev)
-    ev.id = ev.type = ev.created_at = ev.actor = ev.repo = ev.org = ev.pub = nothing
-    ev.has_payload = false
-    ev.p_falsy = true
-    ev.p_obj = false
-    ev.p_raw = ""
-    ev.p_action = ev.p_number = nothing
-    empty!(ev.pr_keys)
-    fill!(ev.pr, nothing)
-    return empty!(ev.keys)
 end
 
 function pr_slot(k::String)
@@ -309,7 +296,7 @@ function read_payload!(b::Vector{UInt8}, i::Int, e::Int, ev::Ev)
         ev.p_falsy = isempty(t)
         return j
     elseif c == 0x2d || isdigit_(c)
-        v, j = parse_number(b, i, e)
+        _, j = parse_number(b, i, e)
         txt = String(b[s:(j - 1)])
         ev.p_raw = txt
         ev.p_falsy = parse(Float64, txt) == 0.0
@@ -529,7 +516,6 @@ function process_hour(path::String, lake::String)
     top_keys = Set{String}()
     pr_keys = Set{String}()
     seen = Set{Int64}()
-    ev = Ev()
     bronze = Sink(joinpath(lake, "bronze/events", key, "part.parquet"), BRONZE)
     silver = Sink(joinpath(lake, "silver/events", key, "part.parquet"), SILVER)
     prs = Sink(joinpath(lake, "silver/pull_requests", key, "part.parquet"), PR)
@@ -568,20 +554,16 @@ function process_hour(path::String, lake::String)
                 r += 1
             end
             if r > e
-                push!(parsed, (lb, lines_in, :blank))
+                push!(parsed, (lb, lines_in, :bad))
                 continue
             end
             pev = Ev()
             ok = b[r] == 0x7b && valid_utf8(b, s, e)
             if ok
                 try
-                    if USE_JSON3
-                        parse_line_json3!(b, s, e, pev, lines_in <= TOPKEY_SAMPLE)
-                    else
-                        parse_line!(b, s, e, pev, lines_in <= TOPKEY_SAMPLE)
-                    end
+                    parse_line!(b, s, e, pev, lines_in <= TOPKEY_SAMPLE)
                 catch ex
-                    (ex isa JError || ex isa ArgumentError || ex isa JSON3.Error || ex isa Exception && USE_JSON3) || rethrow()
+                    (ex isa JError || ex isa ArgumentError) || rethrow()
                     ok = false
                 end
             end
