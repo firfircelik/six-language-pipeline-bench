@@ -74,52 +74,56 @@ end
 
 fmt_us(us::Integer) = Dates.format(Dates.unix2datetime(fld(us, 1_000_000)), "yyyy-mm-ddTHH:MM:SS") * "Z"
 
-# ---------- line reader over a stream ----------
-mutable struct LineReader
-    io::IO
+# ---------- chunks of complete lines ----------
+mutable struct ChunkReader{I, L}
+    io::I
     buf::Vector{UInt8}
-    pos::Int
-    lim::Int
-    eof::Bool
+    tail::UnitRange{Int}
+    carry::Vector{UInt8}
+    lines::Vector{L}
 end
 
-LineReader(io::IO) = LineReader(io, Vector{UInt8}(undef, 1 << 20), 1, 0, false)
+function ChunkReader(io::IO, size::Int = 1 << 20)
+    buf = Vector{UInt8}(undef, size)
+    lines = typeof(view(buf, 1:0))[]
+    return ChunkReader(io, buf, 1:0, UInt8[], lines)
+end
 
-"returns (start, end) of next line (without newline) or nothing"
-function next_line!(r::LineReader)
+"Fill r.lines with nonempty lines borrowed until the next call. Return false at EOF."
+function next_chunk!(r::ChunkReader)
+    empty!(r.lines)
+    empty!(r.carry)
+    append!(r.carry, view(r.buf, r.tail))
+    r.tail = 1:0
     while true
-        @inbounds for i in r.pos:r.lim
-            if r.buf[i] == 0x0a
-                s = r.pos
-                e = i - 1
-                r.pos = i + 1
-                return (s, e)
-            end
-        end
-        if r.eof
-            if r.pos <= r.lim
-                s = r.pos
-                e = r.lim
-                r.pos = r.lim + 1
-                return (s, e)
-            end
-            return nothing
-        end
-        if r.pos > 1
-            n = r.lim - r.pos + 1
-            n > 0 && copyto!(r.buf, 1, r.buf, r.pos, n)
-            r.lim = n
-            r.pos = 1
-        end
-        if r.lim == length(r.buf)
-            resize!(r.buf, 2 * length(r.buf))
-        end
-        n = readbytes!(r.io, view(r.buf, (r.lim + 1):length(r.buf)))
+        # TranscodingStreams bulk-reads into a Vector. A view falls back to bytewise reads.
+        n = readbytes!(r.io, r.buf)
         if n == 0
-            r.eof = true
-        else
-            r.lim += n
+            isempty(r.carry) && return false
+            push!(r.lines, view(r.carry, 1:length(r.carry)))
+            return true
         end
+        bytes = view(r.buf, 1:n)
+        pos = 1
+        i = findnext(==(0x0a), bytes, pos)
+        if i === nothing
+            # A single line can span arbitrarily many buffers.
+            append!(r.carry, bytes)
+            continue
+        end
+        while i !== nothing
+            line = view(r.buf, pos:(i - 1))
+            if pos == 1 && !isempty(r.carry)
+                append!(r.carry, line)
+                push!(r.lines, view(r.carry, 1:length(r.carry)))
+            elseif !isempty(line)
+                push!(r.lines, line)
+            end
+            pos = i + 1
+            i = findnext(==(0x0a), bytes, pos)
+        end
+        r.tail = pos:n
+        return true
     end
     return
 end
@@ -142,9 +146,9 @@ function parse_name(p::AbstractString)
 end
 
 # Lines with invalid UTF-8 are quarantined with U+FFFD in place of the bad bytes (the raw text is not compared).
-function quarantine!(qf::IO, counts::Dict{String, Int}, reason::String, line_no::Int, line::Vector{UInt8}, id)
+function quarantine!(qf::IO, counts::Dict{String, Int}, reason::String, line_no::Int, line::AbstractVector{UInt8}, id)
     counts[reason] = get(counts, reason, 0) + 1
-    raw = String(copy(line))
+    raw = String(line)
     isvalid(raw) || (raw = map(c -> isvalid(c) ? c : '\ufffd', raw))
     JSON.json(qf, (reason = reason, id = id, line_no = line_no, raw = raw))
     write(qf, '\n')
@@ -180,38 +184,29 @@ function process_hour(path::String, lake::String)
     prs = ParquetSink(joinpath(lake, "silver/pull_requests", key, "part.parquet"), pull_request_columns())
     qf = open(qtmp, "w")
     gz = GzipDecompressorStream(open(path))
-    rd = LineReader(gz)
+    rd = ChunkReader(gz)
+    parsed = Union{Nothing, Event}[]
     st_read = 0.0
     st_parse = 0.0
     st_trans = 0.0
     clk = time_ns()
-    done = false
-    while !done
-        chunk = Vector{UInt8}[]
-        csize = 0
-        while csize < (1 << 20)
-            ln = next_line!(rd)
-            if ln === nothing
-                done = true
-                break
-            end
-            push!(chunk, rd.buf[ln[1]:ln[2]])
-            csize += ln[2] - ln[1] + 2
-        end
+    while next_chunk!(rd)
         now = time_ns()
         st_read += (now - clk) / 1.0e9
         clk = now
-        parsed = Tuple{Vector{UInt8}, Int, Union{Nothing, Event}}[]
-        for line in chunk
-            isempty(line) && continue
+        previous_lines = lines_in
+        empty!(parsed)
+        for line in rd.lines
             lines_in += 1
-            push!(parsed, (line, lines_in, parse_event(line, lines_in <= TOPKEY_SAMPLE)))
+            push!(parsed, parse_event(line, lines_in <= TOPKEY_SAMPLE))
         end
         now = time_ns()
         st_parse += (now - clk) / 1.0e9
         clk = now
         wbefore = bronze.write_ns + silver.write_ns + prs.write_ns
-        for (line, line_no, ev) in parsed
+        for (i, ev) in enumerate(parsed)
+            line = rd.lines[i]
+            line_no = previous_lines + i
             if ev === nothing
                 quarantine!(qf, quarantined, "malformed_json", line_no, line, nothing)
                 continue
