@@ -85,24 +85,9 @@ function read_pr(f::String)
     return out
 end
 
-function pmap_(f, xs, workers)
-    n = length(xs)
-    out = Vector{Any}(undef, n)
-    if workers <= 1 || n <= 1
-        for i in 1:n
-            out[i] = f(xs[i])
-        end
-    else
-        Threads.@threads :static for i in 1:n
-            out[i] = f(xs[i])
-        end
-    end
-    return out
-end
-
 function build_gold(lake::String, workers::Int)
     parts = partitions(joinpath(lake, "silver/events"))
-    data = pmap_(p -> read_events(p[2]), parts, workers)
+    data = ordered_map(p -> read_events(p[2]), FileData, parts, workers)
     seen = Set{Int64}()
     names = Dict{String, Int}()
     name_list = Union{String, Nothing}[nothing]   # index 1 = NULL repo_name
@@ -111,8 +96,8 @@ function build_gold(lake::String, workers::Int)
     minute = Dict{Int64, Int64}()
     events_in = 0
     dedup = 0
-    for fi in 1:length(data)
-        d = data[fi]
+    while !isempty(data)
+        d = popfirst!(data)
         map_ = fill(-1, length(d.dict))
         for i in eachindex(d.id)
             events_in += 1
@@ -144,7 +129,6 @@ function build_gold(lake::String, workers::Int)
             m = ts - mod(ts, 60_000_000)
             minute[m] = get(minute, m, 0) + 1
         end
-        data[fi] = nothing
     end
     mkpath(joinpath(lake, "gold"))
     ord = collect(1:n_names)
@@ -181,7 +165,7 @@ function build_gold(lake::String, workers::Int)
     end
     pseen = Set{Int64}()
     rows = PrRow[]
-    for l in pmap_(p -> read_pr(p[2]), pj, workers), r in l
+    for l in ordered_map(p -> read_pr(p[2]), Vector{PrRow}, pj, workers), r in l
         r.id in pseen && continue
         push!(pseen, r.id)
         push!(rows, r)

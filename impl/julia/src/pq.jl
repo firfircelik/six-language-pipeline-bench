@@ -76,8 +76,7 @@ function Base.close(sink::ParquetSink)
     # a table with no rows still gets a file with the schema
     sink.wrote_rows || Parquet2.writetable!(sink.writer, sink.columns)
     Parquet2.finalize!(sink.writer)
-    close(sink.io)
-    mv(sink.tmp, sink.path; force = true)
+    publish_file(sink.io, sink.tmp, sink.path)
     return nothing
 end
 

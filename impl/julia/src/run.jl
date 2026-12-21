@@ -1,11 +1,39 @@
-function fsync_path(p)
-    try
-        open(p, "r") do f
-            ccall(:fsync, Cint, (Cint,), fd(f))
+# Workers can finish in any order. Schema baselines and gold deduplication
+# both depend on consuming the results in partition order.
+function ordered_map(f, ::Type{T}, xs::Vector, workers::Int) where {T}
+    out = Vector{T}(undef, length(xs))
+    if workers <= 1 || length(xs) <= 1
+        for i in eachindex(xs)
+            out[i] = f(xs[i])
         end
-    catch
+    else
+        # The launcher sets the pool size to workers. Also respect a smaller
+        # --workers limit when invoked directly from a larger thread pool.
+        slots = Base.Semaphore(workers)
+        Threads.@threads :greedy for i in eachindex(xs)
+            Base.acquire(slots) do
+                out[i] = f(xs[i])
+            end
+        end
     end
+    return out
+end
+
+function sync_file(io::IOStream)
+    flush(io)
+    Base.systemerror("fsync", ccall(:fsync, Cint, (Cint,), fd(io)) != 0)
     return nothing
+end
+
+fsync_path(p) = open(sync_file, p, "r")
+
+function publish_file(io::IOStream, tmp::String, path::String)
+    try
+        sync_file(io)
+    finally
+        close(io)
+    end
+    return mv(tmp, path; force = true)
 end
 
 function write_json_atomic(p, v)
@@ -33,12 +61,12 @@ function commit(reps::Vector{HourResult}, st::LakeState, lake::String)
 end
 
 function fsync_tree(root, since)
-    for (dir, _, files) in walkdir(root)
-        fsync_path(dir)
+    for (dir, _, files) in walkdir(root; topdown = false)
         for f in files
             p = joinpath(dir, f)
             mtime(p) >= since && fsync_path(p)
         end
+        fsync_path(dir)
     end
     return
 end
@@ -62,16 +90,7 @@ function run_etl(raw::String, lake::String, workers::Int, force::Bool)
         push!(todo, f)
     end
     sort!(todo, by = f -> parse_name(f)[1:2])
-    reps = Vector{HourResult}(undef, length(todo))
-    if workers <= 1 || length(todo) <= 1
-        for i in eachindex(todo)
-            reps[i] = process_hour(todo[i], lake)
-        end
-    else
-        Threads.@threads :static for i in eachindex(todo)
-            reps[i] = process_hour(todo[i], lake)
-        end
-    end
+    reps = ordered_map(path -> process_hour(path, lake), HourResult, todo, workers)
     t1 = time() - t0
     rows_ok = sum(h -> h.report.rows_ok, reps; init = 0)
     quarantined = sum(h -> sum(values(h.report.quarantined)), reps; init = 0)

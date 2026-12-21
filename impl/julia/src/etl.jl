@@ -296,9 +296,7 @@ function process_hour(path::String, lake::String)
         clk = now
     end
     close(gz)
-    flush(qf)
-    close(qf)
-    mv(qtmp, qpath; force = true)
+    publish_file(qf, qtmp, qpath)
     tc = time_ns()
     close(bronze)
     close(silver)

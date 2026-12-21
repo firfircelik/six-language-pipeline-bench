@@ -174,8 +174,7 @@ num(v) = Float64[ismissing(x) ? NaN : Float64(x) for x in v]
 function write_sync(p, bytes)
     return open(p, "w") do f
         write(f, bytes)
-        flush(f)
-        ccall(:fsync, Cint, (Cint,), fd(f))
+        sync_file(f)
     end
 end
 
