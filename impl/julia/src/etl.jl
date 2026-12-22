@@ -249,17 +249,19 @@ function process_hour(path::String, lake::String)
             ev.empty_actor_or_repo && (empty_ar += 1)
             ev.org_login === nothing && (org_null += 1)
             push!(
-                bronze, (
-                    id = eid,
-                    type = etype,
-                    created_at = ts,
-                    actor_id = ev.actor_id,
-                    actor_login = ev.actor_login,
-                    repo_id = ev.repo_id,
-                    repo_name = ev.repo_name,
-                    org_login = ev.org_login,
-                    public = ev.public,
-                    payload = ev.payload,
+                bronze, BronzeRow(
+                    (
+                        id = eid,
+                        type = etype,
+                        created_at = ts,
+                        actor_id = ev.actor_id,
+                        actor_login = ev.actor_login,
+                        repo_id = ev.repo_id,
+                        repo_name = ev.repo_name,
+                        org_login = ev.org_login,
+                        public = ev.public,
+                        payload = ev.payload,
+                    )
                 )
             )
             pr = ev.pull_request
@@ -267,23 +269,25 @@ function process_hour(path::String, lake::String)
                 pr_events += 1
                 union!(pr_keys, pr.keys)
                 push!(
-                    prs, (
-                        id = eid,
-                        created_at = ts,
-                        repo_name = ev.repo_name,
-                        action = ev.action,
-                        number = ev.number,
-                        merged = pr.merged,
-                        additions = pr.additions,
-                        deletions = pr.deletions,
-                        changed_files = pr.changed_files,
-                        commits = pr.commits,
-                        comments = pr.comments,
-                        review_comments = pr.review_comments,
-                        pr_created_at = pr.created_at,
-                        pr_closed_at = pr.closed_at,
-                        draft = pr.draft,
-                        author_association = pr.author_association,
+                    prs, PullRequestRow(
+                        (
+                            id = eid,
+                            created_at = ts,
+                            repo_name = ev.repo_name,
+                            action = ev.action,
+                            number = ev.number,
+                            merged = pr.merged,
+                            additions = pr.additions,
+                            deletions = pr.deletions,
+                            changed_files = pr.changed_files,
+                            commits = pr.commits,
+                            comments = pr.comments,
+                            review_comments = pr.review_comments,
+                            pr_created_at = pr.created_at,
+                            pr_closed_at = pr.closed_at,
+                            draft = pr.draft,
+                            author_association = pr.author_association,
+                        )
                     )
                 )
                 if ev.action == "closed"
@@ -292,14 +296,16 @@ function process_hour(path::String, lake::String)
                 end
             end
             push!(
-                silver, (
-                    id = eid,
-                    type = etype,
-                    created_at = ts,
-                    actor_login = ev.actor_login,
-                    repo_name = ev.repo_name,
-                    org_login = ev.org_login,
-                    action = ev.action,
+                silver, SilverRow(
+                    (
+                        id = eid,
+                        type = etype,
+                        created_at = ts,
+                        actor_login = ev.actor_login,
+                        repo_name = ev.repo_name,
+                        org_login = ev.org_login,
+                        action = ev.action,
+                    )
                 )
             )
         end

@@ -34,6 +34,35 @@ import SHA
     @test JLData.parse_event(line("IssuesEvent", """{"ignored":[1,]}"""), false) === nothing
 end
 
+@testset "Actor, repo and org fields" begin
+    parse_fields(text) = JLData.parse_event(codeunits("""{"type":"PushEvent",$text}"""), false)
+    ev = parse_fields(""" "actor":{"id":1,"login":"a","extra":[{}]},"repo":{"name":"o/r","id":2},"org":{"id":3,"login":"o"} """)
+    @test (ev.actor_id, ev.actor_login, ev.repo_id, ev.repo_name, ev.org_login) == (1, "a", 2, "o/r", "o")
+    @test !ev.empty_actor_or_repo
+    # An absent key takes its default, but an explicit null or a value of the wrong type becomes NULL.
+    for value in ("{}", "null", "[]", "\"x\"", "3")
+        ev = parse_fields(""" "actor":$value,"repo":$value """)
+        @test (ev.actor_id, ev.actor_login, ev.repo_id, ev.repo_name) == (0, "", 0, "")
+        @test ev.empty_actor_or_repo
+        @test parse_fields(""" "org":$value """).org_login === (value == "{}" ? "" : nothing)
+    end
+    ev = parse_fields(""" "actor":{"id":null,"login":null},"repo":{"id":"2","name":7},"org":{"login":null} """)
+    @test all(isnothing, (ev.actor_id, ev.actor_login, ev.repo_id, ev.repo_name, ev.org_login))
+    @test ev.empty_actor_or_repo
+    @test parse_fields(""" "actor":{"id":1,} """) === nothing
+end
+
+@testset "Rows match their tables" begin
+    for (row, columns) in (
+            (JLData.BronzeRow, JLData.bronze_columns()),
+            (JLData.SilverRow, JLData.silver_columns()),
+            (JLData.PullRequestRow, JLData.pull_request_columns()),
+        )
+        @test fieldnames(row) == keys(columns)
+        @test isconcretetype(row)
+    end
+end
+
 @testset "Streaming input checksums" begin
     mktempdir() do dir
         path = joinpath(dir, "input")

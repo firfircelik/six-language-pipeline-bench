@@ -3,18 +3,30 @@
 # narrows that, in one place, to the concrete values the pipeline uses, with the same coercions as the Python
 # reference (SEMANTICS.md section 2). Everything after `Event(raw)` is type stable.
 #
-# The payload is kept as raw JSON text (`JSONText`): JSON.jl validates it while skipping over it, and bronze stores it
-# losslessly. Its few used fields are read by a second parse of that text, as in the Rust row, and only when needed.
+# Objects are kept as raw JSON text (`JSONText`), which JSON.jl validates while skipping over it. A second parse of that
+# text reads only the fields the pipeline uses, as the Rust row does for the payload, and only when needed. Bronze
+# stores the payload text losslessly.
 
 JSON.@defaults struct RawEvent
     id::Any = nothing
     type::Any = nothing
     created_at::Any = nothing
-    actor::Any = nothing
-    repo::Any = nothing
-    org::Any = nothing
+    actor::Union{Nothing, JSONText} = nothing
+    repo::Union{Nothing, JSONText} = nothing
+    org::Union{Nothing, JSONText} = nothing
     public::Any = nothing
     payload::Union{Nothing, JSONText} = nothing
+end
+
+# The used fields of the actor and org objects. The defaults stand in for absent keys, as in the Python reference.
+JSON.@defaults struct RawAccount
+    id::Any = 0
+    login::Any = ""
+end
+
+JSON.@defaults struct RawRepo
+    id::Any = 0
+    name::Any = ""
 end
 
 JSON.@defaults struct RawAction
@@ -87,11 +99,9 @@ as_int(x) = x isa Int64 ? x : nothing  # wider integers become NULL, never a flo
 as_bool(x) = x isa Bool ? x : nothing
 as_str(x) = x isa String ? x : nothing
 
-as_object(x) = x isa AbstractDict ? x : nothing
-
-# Python `obj.get(key, default)` followed by a type check; `obj` is a JSON object or nothing
-get_field(::Nothing, ::String, default) = default
-get_field(obj::AbstractDict, key::String, default) = haskey(obj, key) ? obj[key] : default
+# Decode the fields of `T` from a JSON object; any other value counts as an object without keys.
+is_object(x::Union{Nothing, JSONText}) = x !== nothing && startswith(x.value, '{')
+decode_object(::Type{T}, x::Union{Nothing, JSONText}) where {T} = is_object(x) ? JSON.parse(x.value, T) : T()
 
 # id: str -> int(str), bool -> 0/1, int64, finite float with |x| < 9.2e18 truncated; anything else -> nothing
 id_of(_) = nothing
@@ -163,10 +173,9 @@ end
 
 function Event(raw::RawEvent, top_keys::Vector{String})
     type = raw.type isa String && !isempty(raw.type) ? raw.type : nothing
-    actor = as_object(raw.actor)
-    repo = as_object(raw.repo)
-    org = as_object(raw.org)
-    empty_actor_or_repo = !truthy(get_field(actor, "login", nothing)) || !truthy(get_field(repo, "name", nothing))
+    actor = decode_object(RawAccount, raw.actor)
+    repo = decode_object(RawRepo, raw.repo)
+    empty_actor_or_repo = !truthy(actor.login) || !truthy(repo.name)
     raw_payload = raw.payload
     text = raw_payload === nothing ? "null" : raw_payload.value  # an absent payload is like a null one
     payload_truthy = json_truthy(text)
@@ -186,12 +195,12 @@ function Event(raw::RawEvent, top_keys::Vector{String})
         type,
         truthy(raw.created_at),
         raw.created_at isa String ? to_us(raw.created_at) : NULL_TS,
-        as_int(get_field(actor, "id", 0)),
-        as_str(get_field(actor, "login", "")),
-        as_int(get_field(repo, "id", 0)),
-        as_str(get_field(repo, "name", "")),
+        as_int(actor.id),
+        as_str(actor.login),
+        as_int(repo.id),
+        as_str(repo.name),
         empty_actor_or_repo,
-        org === nothing ? nothing : as_str(get_field(org, "login", "")),
+        is_object(raw.org) ? as_str(decode_object(RawAccount, raw.org).login) : nothing,
         truthy(raw.public),
         payload_truthy ? text : "{}",
         payload_is_object && type != "PushEvent" ? as_str(payload.action) : nothing,

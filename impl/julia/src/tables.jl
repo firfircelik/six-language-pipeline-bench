@@ -85,3 +85,50 @@ pr_features_columns() = (
     is_member = nullable(Bool),
     draft = nullable(Bool),
 )
+
+# Row types of the tables written per input event. An unannotated NamedTuple literal takes its type from the runtime
+# value of each field, so a row with nullable fields would have no single concrete type and every push! would
+# allocate and dispatch dynamically. `nothing` is written as NULL.
+const Nullable{T} = Union{Nothing, T}
+
+const BronzeRow = @NamedTuple begin
+    id::Int64
+    type::String
+    created_at::Int64
+    actor_id::Nullable{Int64}
+    actor_login::Nullable{String}
+    repo_id::Nullable{Int64}
+    repo_name::Nullable{String}
+    org_login::Nullable{String}
+    public::Bool
+    payload::String
+end
+
+const SilverRow = @NamedTuple begin
+    id::Int64
+    type::String
+    created_at::Int64
+    actor_login::Nullable{String}
+    repo_name::Nullable{String}
+    org_login::Nullable{String}
+    action::Nullable{String}
+end
+
+const PullRequestRow = @NamedTuple begin
+    id::Int64
+    created_at::Int64
+    repo_name::Nullable{String}
+    action::Nullable{String}
+    number::Nullable{Int64}
+    merged::Nullable{Bool}
+    additions::Nullable{Int64}
+    deletions::Nullable{Int64}
+    changed_files::Nullable{Int64}
+    commits::Nullable{Int64}
+    comments::Nullable{Int64}
+    review_comments::Nullable{Int64}
+    pr_created_at::Nullable{Int64}
+    pr_closed_at::Nullable{Int64}
+    draft::Nullable{Bool}
+    author_association::Nullable{String}
+end
