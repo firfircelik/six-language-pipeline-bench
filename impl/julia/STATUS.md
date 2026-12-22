@@ -18,6 +18,7 @@ The S1–S5 scenarios and six known-answer checks last passed on the December 17
 
 - JSON.jl decodes events from slices of a reusable gzip buffer. JSONText preserves the raw payload. The reader rejects invalid UTF-8 before parsing. JSON.jl accepts lone escaped surrogates, which the previous parser rejected.
 - JSON.lazy visits all sampled event keys and all pull-request keys for schema drift. Only PullRequestEvent rows decode PR fields, and only the fields used by silver are materialized. Other non-push events read just the action.
+- CodecZlibNG streams the gzip input through zlib-ng in 128 KiB buffers.
 - JSON.jl keeps actor, repo and org as raw text, and a second parse decodes only the ID and name fields.
 - Rows for the bronze and silver tables have one concrete NamedTuple type per table, so appending a row allocates nothing beyond column growth.
 - Input checksums use the OpenSSL.jl streaming SHA-256 API with a reusable 1 MiB buffer per file. Run `julia +1.13.5 --project=impl/julia --startup-file=no impl/julia/test/runtests.jl` for JSON projection and checksum regression tests.

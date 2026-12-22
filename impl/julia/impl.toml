@@ -1,7 +1,7 @@
 [impl]
 name = "julia"
 lang = "julia"
-track = "production = language-native"   # JSON.jl + CodecZlib (gzip) + Parquet2 (pure Julia parquet)
+track = "production = language-native"   # JSON.jl + CodecZlibNG (gzip) + Parquet2 (pure Julia parquet)
 runtime = "Julia 1.13.5, --threads = workers, project pinned by Manifest.toml"
 
 [build]
@@ -43,13 +43,13 @@ track = "production"
 license = "MIT"
 note = "DateTime is written as millis with isAdjustedToUTC=false by default; a custom logical type TsUs writes TIMESTAMP(MICROS, isAdjustedToUTC=true). Reads return DateTime (millisecond resolution)."
 [[lib]]
-name = "CodecZlib"
-version = "0.7.9"
+name = "CodecZlibNG"
+version = "0.2.0"
 role = "gzip read"
-engine = "zlib"
+engine = "zlib-ng"
 track = "production"
 license = "MIT"
-note = ""
+note = "Wraps zlib-ng 2.3.3 from ZlibNG_jll. The Rust row uses zlib-rs."
 [[lib]]
 name = "PooledArrays"
 version = "1.4.3"

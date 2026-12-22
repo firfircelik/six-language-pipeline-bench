@@ -195,7 +195,8 @@ function process_hour(path::String, lake::String)
     silver = ParquetSink(joinpath(lake, "silver/events", key, "part.parquet"), silver_columns())
     prs = ParquetSink(joinpath(lake, "silver/pull_requests", key, "part.parquet"), pull_request_columns())
     qf = open(qtmp, "w")
-    gz = GzipDecompressorStream(open(path))
+    # The default 16 KiB stream buffers cost about a fifth of the decompression time.
+    gz = GzipDecompressorStream(open(path); bufsize = 1 << 17)
     rd = ChunkReader(gz)
     parsed = Union{Nothing, Event}[]
     st_read = 0.0

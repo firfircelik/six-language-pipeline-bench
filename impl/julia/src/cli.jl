@@ -21,7 +21,7 @@ function main(args)
     local res
     try
         if cmd == "version"
-            libs = (JSON, Parquet2, CodecZlib, OpenSSL, PooledArrays, LinearAlgebra, Statistics, PrecompileTools)
+            libs = (JSON, Parquet2, CodecZlibNG, OpenSSL, PooledArrays, LinearAlgebra, Statistics, PrecompileTools)
             res = Dict(
                 "lang" => "julia", "runtime" => "Julia " * string(VERSION) * " (threads=" * string(Threads.nthreads()) * ")",
                 "libs" => Dict(string(nameof(lib)) => string(pkgversion(lib)) for lib in libs)

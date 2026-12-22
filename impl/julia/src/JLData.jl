@@ -2,7 +2,7 @@ module JLData
 
 public main
 
-using CodecZlib: CodecZlib, GzipDecompressorStream
+using CodecZlibNG: CodecZlibNG, GzipDecompressorStream
 using Dates: Dates, @dateformat_str, Date, DateTime
 import OpenSSL
 using LinearAlgebra: LinearAlgebra, BLAS, Symmetric, cholesky, diag, qr

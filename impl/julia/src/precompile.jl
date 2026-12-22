@@ -30,7 +30,7 @@ function workload_inputs(dir)
         println(io, JSON.json((id = 1000 + hour, type = "PushEvent", created_at = "2025-01-01T0$(hour):00:00Z")))
         println(io, JSON.json((id = 2000 + hour, type = "IssuesEvent", created_at = "2025-01-01T0$(hour):00:00Z", payload = (action = "opened",))))
         println(io, "{}")
-        write(joinpath(raw, "2025-01-01-$hour.json.gz"), transcode(CodecZlib.GzipCompressor, take!(io)))
+        write(joinpath(raw, "2025-01-01-$hour.json.gz"), transcode(CodecZlibNG.GzipCompressor, take!(io)))
     end
     init = joinpath(dir, "centers.csv")
     write(init, join(("$x,0,0,0,0,0" for x in -2:2), "\n"))
