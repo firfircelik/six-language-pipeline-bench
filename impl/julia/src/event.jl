@@ -17,10 +17,14 @@ JSON.@defaults struct RawEvent
     payload::Union{Nothing, JSONText} = nothing
 end
 
+JSON.@defaults struct RawAction
+    action::Any = nothing
+end
+
 JSON.@defaults struct RawPayload
     action::Any = nothing
     number::Any = nothing
-    pull_request::Any = nothing
+    pull_request::Union{Nothing, JSONText} = nothing
 end
 
 """
@@ -126,11 +130,23 @@ function json_truthy(t::String)
     end
 end
 
-function PullRequest(pr)
-    obj = as_object(pr)
-    field(key) = get_field(obj, key, nothing)
+# Schema drift uses every PR key, but only the silver fields need decoded values.
+const PR_FIELDS = Set(String(name) for name in fieldnames(PullRequest) if name != :keys)
+
+function PullRequest(pr::Union{Nothing, JSONText})
+    names = String[]
+    fields = Dict{String, Any}()
+    if pr !== nothing && startswith(pr.value, '{')
+        foreach(JSON.lazy(pr.value)) do (key, value)
+            push!(names, key)
+            if key in PR_FIELDS
+                fields[key] = JSON.parse(value)
+            end
+        end
+    end
+    field(key) = get(fields, key, nothing)
     return PullRequest(
-        obj === nothing ? String[] : collect(String, keys(obj)),
+        names,
         as_bool(field("merged")),
         as_int(field("additions")),
         as_int(field("deletions")),
@@ -156,12 +172,14 @@ function Event(raw::RawEvent, top_keys::Vector{String})
     payload_truthy = json_truthy(text)
     payload_is_object = startswith(text, '{')
     # the payload fields are only used for the silver action (not for PushEvent) and for PullRequestEvent rows
-    payload = if payload_is_object && type !== nothing && type != "PushEvent"
+    is_pr = type == "PullRequestEvent"
+    payload = if payload_is_object && is_pr
         JSON.parse(text, RawPayload)
+    elseif payload_is_object && type !== nothing && type != "PushEvent"
+        RawPayload(JSON.parse(text, RawAction).action)
     else
         RawPayload()
     end
-    is_pr = type == "PullRequestEvent"
     return Event(
         id_of(raw.id),
         quarantine_id(raw.id),
@@ -198,6 +216,11 @@ function parse_event(line::AbstractVector{UInt8}, want_keys::Bool)
         ex isa ArgumentError || rethrow()
         return nothing
     end
-    top_keys = want_keys ? collect(String, keys(JSON.parse(line, Dict{String, JSONText}))) : String[]
+    top_keys = String[]
+    if want_keys
+        foreach(JSON.lazy(line)) do (key, _)
+            push!(top_keys, key)
+        end
+    end
     return Event(raw, top_keys)
 end

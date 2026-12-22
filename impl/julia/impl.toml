@@ -80,3 +80,12 @@ role = "Build-time ETL and DS workload on deterministic synthetic inputs"
 engine = "Julia package precompilation"
 track = "language-native"
 license = "MIT"
+
+[[lib]]
+name = "OpenSSL"
+version = "1.7.1"
+role = "Streaming SHA-256 for input files"
+engine = "OpenSSL libcrypto"
+track = "production"
+license = "MIT"
+note = "OpenSSL.jl wraps libcrypto from OpenSSL_jll."

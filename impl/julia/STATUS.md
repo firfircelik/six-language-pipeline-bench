@@ -17,6 +17,8 @@ The S1–S5 scenarios and six known-answer checks last passed on the December 17
 ## Implementation notes
 
 - JSON.jl decodes events from slices of a reusable gzip buffer. JSONText preserves the raw payload. The reader rejects invalid UTF-8 before parsing. JSON.jl accepts lone escaped surrogates, which the previous parser rejected.
+- JSON.lazy visits all sampled event keys and all pull-request keys for schema drift. Only PullRequestEvent rows decode PR fields, and only the fields used by silver are materialized. Other non-push events read just the action.
+- Input checksums use the OpenSSL.jl streaming SHA-256 API with a reusable 1 MiB buffer per file. Run `julia +1.13.5 --project=impl/julia --startup-file=no impl/julia/test/runtests.jl` for JSON projection and checksum regression tests.
 - Hour tasks and silver reads use greedy scheduling. Gold consumes partitions in order so the earliest occurrence of an event ID wins. Counts use one dictionary keyed by nullable repository name.
 - Parquet2 writes UTC microseconds with a custom logical type. It reads timestamps as millisecond-resolution DateTime values. Gold converts those milliseconds to microseconds using integer arithmetic. Sub-millisecond precision is lost on read.
 - The writer pools repeated strings per row group. It leaves raw payloads, unique gold repository names and numeric columns plain. A full Bronze row group splits its payload column into 32 pages. Final flushes count once in write time.
@@ -27,4 +29,4 @@ The S1–S5 scenarios and six known-answer checks last passed on the December 17
 
 Run `impl/julia/jldata build` with the benchmark toolchain. It instantiates the pinned project and precompiles JLData. For a local Julia 1.13.5 installation, use `julia +1.13.5 --project=impl/julia --startup-file=no -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'`.
 
-PrecompileTools runs ETL and DS on three synthetic hours in a temporary directory. A fixed seed makes the inputs reproducible. The build reads no benchmark data. Subsequent processes import the cached package. Use the same depot for build and execution, and record whether the build cache was warm.
+PrecompileTools runs threaded ETL and DS on three synthetic hours in a temporary directory. It also exercises dictionary-encoded numeric and timestamp columns across multiple synthetic row groups. A fixed seed makes the inputs reproducible. The build reads no benchmark data. Subsequent processes import the cached package. Use the same depot for build and execution, and record whether the build cache was warm.

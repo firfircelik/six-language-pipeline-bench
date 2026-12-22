@@ -129,7 +129,19 @@ function next_chunk!(r::ChunkReader)
 end
 
 sha256_file(p) = open(p) do f
-    bytes2hex(sha256(f))
+    ctx = OpenSSL.EvpDigestContext()
+    try
+        OpenSSL.digest_init(ctx, OpenSSL.EvpSHA256())
+        buf = Vector{UInt8}(undef, 1 << 20)
+        while !eof(f)
+            n = readbytes!(f, buf)
+            resize!(buf, n)
+            OpenSSL.digest_update(ctx, buf)
+        end
+        return bytes2hex(OpenSSL.digest_final(ctx))
+    finally
+        finalize(ctx)
+    end
 end
 
 function parse_name(p::AbstractString)

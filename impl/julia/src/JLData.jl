@@ -4,7 +4,7 @@ public main
 
 using CodecZlib: CodecZlib, GzipDecompressorStream
 using Dates: Dates, @dateformat_str, Date, DateTime
-using SHA: sha256
+import OpenSSL
 using LinearAlgebra: LinearAlgebra, BLAS, Symmetric, cholesky, diag, qr
 using Statistics: Statistics, mean, median, quantile, cor, std
 import JSON

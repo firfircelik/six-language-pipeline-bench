@@ -28,6 +28,7 @@ function workload_inputs(dir)
             println(io, JSON.json(event))
         end
         println(io, JSON.json((id = 1000 + hour, type = "PushEvent", created_at = "2025-01-01T0$(hour):00:00Z")))
+        println(io, JSON.json((id = 2000 + hour, type = "IssuesEvent", created_at = "2025-01-01T0$(hour):00:00Z", payload = (action = "opened",))))
         println(io, "{}")
         write(joinpath(raw, "2025-01-01-$hour.json.gz"), transcode(CodecZlib.GzipCompressor, take!(io)))
     end
@@ -36,13 +37,38 @@ function workload_inputs(dir)
     return raw, init
 end
 
+# Canonical DS inputs also use dictionary-encoded numbers and timestamps,
+# and span multiple row groups. Exercise those readers without benchmark data.
+function workload_columns(path)
+    group = (;
+        count = PooledArray(Union{Missing, Int64}[1, 2]),
+        hour = PooledArray(Union{Missing, Int32}[1, 2]),
+        elapsed = PooledArray(Union{Missing, Float64}[1, 2]),
+        minute = PooledArray(Union{Missing, TsUs}[TsUs(0), TsUs(60000000)]),
+        name = Union{Missing, String}["a", "b"],
+    )
+    open(path, "w") do io
+        Parquet2.writeiterable!(Parquet2.FileWriter(io, path; compression_codec = :zstd), (group, group))
+    end
+    return with_dataset(path) do ds
+        column(ds, "count", Int64)
+        column(ds, "count", Float64)
+        column(ds, "hour", Float64)
+        column(ds, "elapsed", Float64)
+        column(ds, "minute", DateTime)
+        column(ds, "name", RepoName)
+    end
+end
+
 @setup_workload begin
     mktempdir() do dir
         raw, init = workload_inputs(dir)
         lake = joinpath(dir, "lake")
         out = joinpath(dir, "out")
         @compile_workload begin
-            JSON.json(run_etl(raw, lake, 1, false))
+            precompile(main, (Vector{String},))
+            JSON.json(run_etl(raw, lake, 2, false))
+            workload_columns(joinpath(dir, "columns.parquet"))
             JSON.json(run_ds(lake, out, init))
         end
     end
