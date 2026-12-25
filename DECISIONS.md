@@ -93,3 +93,11 @@ Prepared, not launched (pilot still running): plans/main_full.toml (7 rows + A/A
 - Stage attribution caveat: Java writes rows one by one through ParquetWriter, so row encoding is counted in transform_validate_s and write_parquet_s is only sink close. Parallel hour workers report summed worker seconds, which overlap in wall time. DS reports stage_times {ds_s}.
 - Memory caps: MEMCAP_MODE=heap is primary (GOMEMLIMIT, -Xmx, DOTNET_GCHeapHardLimit, Julia --heap-size-hint, RLIMIT_AS for python/python-native/rust); RLIMIT_AS rerun as secondary for go/java/dotnet/julia; cap_mechanism and cap_role are recorded per row.
 - Main measurement runs sequentially via plans/main_chain.sh: main_full, main_profile, main_table, main_startup_small, main_stress (log results/main-chain/chain.log), so plans do not share the box.
+
+## Julia implementation revision (2026-12-21)
+
+The published Julia measurements describe the December 17 implementation. Keep the existing results and parser comparison tied to that revision. Rerun on the benchmark VM before updating the README or article.
+
+Julia now uses JSON.jl alone, typed Parquet columns, pooled string dictionaries, greedy scheduling and ordered deduplication. Write timings count the final flush once. The DS stage uses Statistics and LinearAlgebra with single-threaded BLAS, QR for OLS and Cholesky for the Newton step. The 12-hour lake matches the original logical digests and all canonical DS checks pass locally. See impl/julia/STATUS.md for the fixture checksum and Parquet metadata limitations.
+
+Julia now uses a PrecompileTools workload at package build time. The build includes compilation of ETL and DS on synthetic data. Report package precompilation in the build column and include remaining JIT work in each timed process. This configuration uses the standard Julia system image.

@@ -80,6 +80,8 @@ Scorecard per implementation (printed next to results): number of direct and tra
 | Input | the same bytes, `results/data_manifest.json` sha256 | |
 | Workers | 1 or 8, pinned | |
 | Per-language tuning | only in impl.toml `[env.*]`, recorded | GC, heap, JIT flags |
+Julia revision (2026-12-21) uses single-threaded BLAS and 65,536-row groups. Parquet2 uses dictionaries for pooled string columns and splits a full Bronze payload column into 32 pages. It omits string min/max statistics, dictionary page offsets and the required embedded Arrow schema. Record this deviation when comparing physical output sizes and write times. The published runs used the earlier implementation.
+
 Rust build (part of the fairness record): rustc 1.100.1 pinned in rust-toolchain.toml, release profile lto=fat, codegen-units=1, panic=abort, strip; target-cpu=x86-64-v3 (AVX2/FMA/BMI2) in impl/rust/.cargo/config.toml, deliberately NOT native: results must not depend on this VM's AVX-512 and the binary must run on readers' machines. Global allocator mimalloc. Linear algebra single-threaded (faer Par::Seq) for determinism, like the Go row.
 Tuning log (what was changed and why, 2026-12-14): Go and Python batch size was first 1,048,576 rows; Python with 8 workers was OOM-killed (a whole hour buffered), so the common batch became 65,536 for every language. Go uses GOGC=100 (default) and GOMAXPROCS = workers. Python uses PYTHONHASHSEED=0 and multiprocessing for hour-level parallelism. No other tuning has been applied. All tuning must be done before the freeze commit; tuning after seeing results of a language voids its results.
 
