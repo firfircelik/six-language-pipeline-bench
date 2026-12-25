@@ -1,0 +1,39 @@
+# Example community submission: an optimized Julia implementation for Workload A.
+# Modeled on the Part 1 community PR by jakobnissen, which made the Julia implementation about 3.7x faster.
+
+[submission]
+id = "julia-example-optimized"
+author = "your-github-handle"
+date = "2026-12-24"
+workload = "workload_a_wikipedia_scd2"
+kind = "optimized_existing"
+
+[impl]
+name = "julia-example-optimized"
+lang = "julia"
+track = "language-native"
+runtime = "Julia 1.13.5, --threads = workers, project pinned by Manifest.toml"
+
+[build]
+cmd = ["bash", "-c", "test -f {root}/impl/julia-example-optimized/Manifest.toml"]
+
+[stage.version]
+cmd = ["{root}/impl/julia-example-optimized/jldata-p2", "version"]
+
+[stage.run]
+cmd = ["{root}/impl/julia-example-optimized/jldata-p2", "run", "--input", "{input}", "--out", "{out}", "--workers", "{workers}"]
+force_flag = "--force"
+
+[env.all]
+
+[env.w8]
+
+[disclosure]
+changes = "Describe what changed versus the baseline Julia implementation."
+libraries = ["stdlib only"]
+unsafe_or_native = false
+
+[[lib]]
+name = "Parquet2"
+version = "0.2.37"
+role = "Parquet output"

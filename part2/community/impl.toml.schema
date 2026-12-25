@@ -1,0 +1,40 @@
+# Schema for community benchmark submissions (impl.toml), six-language data pipeline benchmark series.
+# Format: TOML. This file documents the schema in TOML itself so it can be read without extra tooling.
+# community/verifier/verify.py enforces the rules below.
+
+[schema]
+version = "1.0"
+applies_to = ["workload_a_wikipedia_scd2", "workload_b_openalex_joins", "workload_c_streaming_sigkill", "ext_s3_lakehouse", "ext_p99_serving", "ext_cgroup_oom"]
+
+[required.submission]
+id = "string, unique, [a-z0-9_-]+, e.g. julia-tuned-gc"
+author = "string, GitHub handle of the submitter"
+date = "string, ISO date YYYY-MM-DD"
+workload = "string, one of schema.applies_to"
+kind = "string, one of: new_language, optimized_existing, alternative_engine"
+
+[required.impl]
+name = "string, short implementation name"
+lang = "string, language name (e.g. rust, go, python, java, dotnet, julia, or a new language)"
+track = "string, one of: language-native, production, engine"
+runtime = "string, exact runtime and version plus important flags"
+
+[required.build]
+cmd = "array of strings, build command; placeholders {root}"
+
+[required.stage]
+note = "at least one [stage.<name>] table with cmd = [...] using the placeholders of the target workload ({input}, {out}, {workers}, ...)"
+
+[optional.env]
+note = "[env.all] and [env.wN] tables with string values; thread counts must be passed through {workers} where relevant"
+
+[required.disclosure]
+changes = "string, what changed versus the baseline implementation (or 'new implementation')"
+libraries = "array of strings, third-party libraries with versions, or ['stdlib only']"
+unsafe_or_native = "boolean, true if the submission uses unsafe code, FFI or native engines"
+
+[rules]
+correctness_first = "A submission is only ranked if it passes the workload verifier on every measured run."
+same_contract = "Outputs must follow the workload SEMANTICS/PROTOCOL exactly; no precomputed outputs, no caching across runs."
+same_hardware = "Leaderboard numbers are re-measured by the maintainers on the reference host; self-reported numbers are not ranked."
+repeat = "1 warmup + 3 measured runs minimum; medians are reported."
