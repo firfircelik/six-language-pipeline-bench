@@ -210,6 +210,27 @@ function Event(raw::RawEvent, top_keys::Vector{String})
     )
 end
 
+# JSON.jl checks escape syntax but allows unpaired surrogates. Check the original
+# escapes so this also covers keys and values skipped by the selective parser.
+function valid_surrogate_pairs(line)
+    i = findfirst(==(0x5c), line)
+    while i !== nothing
+        if line[i + 1] == UInt8('u') && line[i + 2] in (UInt8('d'), UInt8('D'))
+            digit = line[i + 3] | 0x20  # lowercase A-F
+            if UInt8('8') <= digit <= UInt8('b')  # D800-DBFF
+                i += 6
+                i + 5 <= lastindex(line) && line[i] == 0x5c && line[i + 1] == UInt8('u') &&
+                    line[i + 2] in (UInt8('d'), UInt8('D')) &&
+                    UInt8('c') <= (line[i + 3] | 0x20) <= UInt8('f') || return false
+            elseif digit >= UInt8('c')  # DC00-DFFF without a high surrogate
+                return false
+            end
+        end
+        i = findnext(==(0x5c), line, i + 2)  # skip escaped backslashes
+    end
+    return true
+end
+
 """
     parse_event(line, want_keys) -> Union{Nothing, Event}
 
@@ -225,6 +246,7 @@ function parse_event(line::AbstractVector{UInt8}, want_keys::Bool)
         ex isa ArgumentError || rethrow()
         return nothing
     end
+    valid_surrogate_pairs(line) || return nothing
     top_keys = String[]
     if want_keys
         foreach(JSON.lazy(line)) do (key, _)

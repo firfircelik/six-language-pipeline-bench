@@ -34,6 +34,19 @@ import SHA
     @test JLData.parse_event(line("IssuesEvent", """{"ignored":[1,]}"""), false) === nothing
 end
 
+@testset "JSON surrogate escapes" begin
+    parse_line(s) = JLData.parse_event(codeunits(s), false)
+    for escape in (raw"\ud800", raw"\uDC00", raw"\ud800\u0041", raw"\uDBFF\ud800", raw"\udc00\ud800")
+        @test parse_line("""{"actor":{"login":"$escape"}}""") === nothing
+        @test parse_line("""{"type":"PushEvent","payload":{"ignored":["$escape"]}}""") === nothing
+        @test parse_line("""{"$escape":1}""") === nothing
+    end
+    @test parse_line(raw"""{"type":"\uD83d\ude00"}""").type == "😀"
+    @test parse_line(raw"""{"type":"\\ud800"}""").type == raw"\ud800"
+    @test parse_line(raw"""{"type":"\\\ud800"}""") === nothing
+    @test parse_line(raw"""{"type":"\ud7ff\ue000"}""").type == "\ud7ff\ue000"
+end
+
 @testset "Actor, repo and org fields" begin
     parse_fields(text) = JLData.parse_event(codeunits("""{"type":"PushEvent",$text}"""), false)
     ev = parse_fields(""" "actor":{"id":1,"login":"a","extra":[{}]},"repo":{"name":"o/r","id":2},"org":{"id":3,"login":"o"} """)
